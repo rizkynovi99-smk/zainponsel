@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4D BIM & Sipil — Kantor (12x13m) + Workshop WF 250 (13x60m) PT Riau Andalan Jaya</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --panel: rgba(255, 255, 255, 0.95);
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0284c7;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { overflow: hidden; background: #cfe2f3; color: var(--text); user-select: none; }
+    #canvas-container { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
+
+    /* Top Header */
+    .top-bar {
+      position: fixed; top: 14px; left: 14px; z-index: 20;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow);
+      backdrop-filter: blur(8px); max-width: 600px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .top-bar h1 { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: 0.2px; }
+    .top-bar p { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .badge {
+      font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 5px;
+      background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
+    }
+
+    /* Master Hide/Show Button */
+    .master-toggle {
+      position: fixed; top: 14px; right: 14px; z-index: 30;
+      display: flex; gap: 8px;
+    }
+    .btn-master {
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 8px; padding: 9px 14px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; box-shadow: var(--shadow); transition: background 0.2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-master:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--panel); color: #0f172a; border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 12px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; box-shadow: var(--shadow);
+    }
+    .btn-secondary:hover { background: #f8fafc; }
+
+    /* Left Control Drawer */
+    .control-panel {
+      position: fixed; top: 96px; left: 14px; bottom: 138px; width: 318px; z-index: 20;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow); backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: transform 0.28s ease, opacity 0.25s ease;
+    }
+    .control-panel.collapsed { transform: translateX(-348px); opacity: 0; pointer-events: none; }
+    .panel-header {
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: #f8fafc;
+    }
+    .panel-header span { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .panel-body { padding: 12px 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+    .section-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--muted); margin-bottom: 7px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;
+    }
+
+    .toggle-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 0; font-size: 12.2px; color: var(--text); cursor: pointer;
+    }
+    .toggle-item input { width: 15px; height: 15px; accent-color: var(--primary); cursor: pointer; }
+
+    .slider-group { margin-top: 4px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; color: var(--text); }
+    .slider-group input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .spec-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 9px 10px; font-size: 11.3px; line-height: 1.48; color: #334155;
+    }
+    .spec-box strong { color: #0f172a; }
+
+    /* 4D Timeline Bar (Above Camera Bar) */
+    .timeline-bar {
+      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 22;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 9px 14px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
+      width: min(780px, 95vw); transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .timeline-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .timeline-controls { display: flex; align-items: center; gap: 6px; }
+    .btn-play {
+      background: var(--primary); color: #fff; border: none; border-radius: 6px;
+      padding: 5px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-play:hover { background: var(--primary-hover); }
+    .btn-step {
+      background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px;
+      padding: 5px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .btn-step:hover { background: #e2e8f0; }
+    .phase-readout { font-size: 12px; font-weight: 700; color: #0f172a; }
+    .phase-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .timeline-slider { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .phase-pills {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px;
+    }
+    .phase-pill {
+      font-size: 10px; font-weight: 600; text-align: center; padding: 3px 4px;
+      border-radius: 5px; background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .phase-pill.done { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .phase-pill.current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Bottom Camera Presets */
+    .camera-bar {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 20;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 5px;
+      max-width: 96vw; transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .cam-btn {
+      background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1;
+      border-radius: 6px; padding: 5px 9px; font-size: 11px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .cam-btn:hover { background: #e2e8f0; }
+    .cam-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Hide all UI state */
+    body.ui-hidden .top-bar,
+    body.ui-hidden .control-panel,
+    body.ui-hidden .timeline-bar,
+    body.ui-hidden .camera-bar,
+    body.ui-hidden #btn-drawer-toggle {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-container"></div>
+
+  <!-- Header Info -->
+  <div class="top-bar" id="top-bar">
+    <h1>SIMULASI 4D BIM — KANTOR (12×13m) & WORKSHOP WF 250 (13×60m)</h1>
+    <p>3D + Timeline Pelaksanaan | 24 Pancang | Cakar Ayam 1,5×1,5m | Dinding 7m | Nok 12m</p>
+    <div class="badge-row">
+      <span class="badge">Mode 4D Timeline Aktif</span>
+      <span class="badge">Kantor: 12 × 13 m</span>
+      <span class="badge">Total Pancang: 24 Titik</span>
+      <span class="badge">WF 250 + Pedestal 1,0 m</span>
+    </div>
+  </div>
+
+  <!-- Master Hide / Show Buttons -->
+  <div class="master-toggle">
+    <button class="btn-secondary" id="btn-drawer-toggle" onclick="toggleDrawer()">Panel Layer</button>
+    <button class="btn-master" id="btn-master-ui" onclick="toggleAllUI()">
+      <span id="ui-icon">👁️</span> <span id="ui-text">Sembunyikan Menu</span>
+    </button>
+  </div>
+
+  <!-- Left Control Panel -->
+  <aside class="control-panel" id="control-panel">
+    <div class="panel-header">
+      <span>Kontrol Layer & Potongan BIM</span>
+      <button onclick="toggleDrawer()" style="border:none;background:none;font-size:15px;cursor:pointer;color:#64748b;">✕</button>
+    </div>
+    <div class="panel-body">
+      <div>
+        <div class="section-title">Visibilitas Komponen</div>
+        <label class="toggle-item">
+          <span>Logo & Signage PT Riau Andalan Jaya</span>
+          <input type="checkbox" checked onchange="toggleLayer('signage', this.checked)" />
+        </label>
+        <label class="toggle-item">
+          <span>Atap Spandek Kantor & Workshop (12 m)</span>
+          <input type="checkbox" checked onchange="toggleLayer('roof', this.checked)" />
+        </label>
+        <label class="toggle-item">
+          <span>Portal WF 250 & Pedestal WS (1,0 m)</span>
+          <input type="checkbox" checked onchange="toggleLayer('truss', this.checked)" />
+        </label>
+        <label class="toggle-item">
+          <span>Dinding 7m, Pintu & Jendela Geser</span>
+          <input type="checkbox" checked onchange="toggleLayer('facade', this.checked)" />
+        </label>
+        <label class="toggle-item">
+          <span>Mode X-Ray Dinding (Transparan)</span>
+          <input type="checkbox" onchange="toggleXRay(this.checked)" />
+        </label>
+        <label class="toggle-item">
+          <span>Interior Kantor (12×13m) & Lantai WS</span>
+          <input type="checkbox" checked onchange="toggleLayer('interior', this.checked)" />
+        </label>
+        <label class="toggle-item">
+          <span>Struktur Beton Kantor (7,0 m)</span>
+          <input type="checkbox" checked onchange="toggleLayer('structure', this.checked)" />
+        </label>
+        <label class="toggle-item">
+          <span>Cakar Ayam 1,5×1,5m & 24 Titik Pancang</span>
+          <input type="checkbox" checked onchange="toggleLayer('foundation', this.checked)" />
+        </label>
+        <label class="toggle-item">
+          <span>Halaman Parkir, Jalan Akses & Pagar</span>
+          <input type="checkbox" checked onchange="toggleLayer('site', this.checked)" />
+        </label>
+      </div>
+
+      <div>
+        <div class="section-title">Potongan Bangunan (Section Cut)</div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Potongan Melintang (Lebar 13m)</span>
+            <span id="val-cut-x">100%</span>
+          </div>
+          <input type="range" min="0" max="100" value="100" oninput="updateSectionX(this.value)" />
+        </div>
+        <div class="slider-group" style="margin-top:8px;">
+          <div class="slider-label">
+            <span>Potongan Memanjang (Panjang 72m)</span>
+            <span id="val-cut-z">100%</span>
+          </div>
+          <input type="range" min="0" max="100" value="100" oninput="updateSectionZ(this.value)" />
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">Ringkasan Jadwal 4D</div>
+        <div class="spec-box">
+          • <strong>Tahap 1 (Mgg 1–2):</strong> Site, pagar, & 24 pancang 24 m.<br/>
+          • <strong>Tahap 2 (Mgg 3–4):</strong> Cakar ayam 1,5×1,5 m, sloof & pedestal WS 1,0 m.<br/>
+          • <strong>Tahap 3 (Mgg 5–7):</strong> Beton kantor 7 m & lantai kerja workshop.<br/>
+          • <strong>Tahap 4 (Mgg 8–10):</strong> Erection kolom & rafter WF 250 + gording.<br/>
+          • <strong>Tahap 5 (Mgg 11–12):</strong> Dinding 7 m (Kantor Hebel; WS 1m Hebel + 6m Spandek), 4 pintu & jendela geser.<br/>
+          • <strong>Tahap 6 (Mgg 13):</strong> Atap spandek nok +12,0 m & interior.<br/>
+          • <strong>Tahap 7 (Mgg 14):</strong> Logo PT Riau Andalan Jaya, signage & finishing.
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 4D Timeline Bar -->
+  <div class="timeline-bar" id="timeline-bar">
+    <div class="timeline-top">
+      <div class="timeline-controls">
+        <button class="btn-play" id="btn-play" onclick="togglePlay4D()">▶ Putar 4D</button>
+        <button class="btn-step" onclick="stepPhase(-1)">◀ Tahap</button>
+        <button class="btn-step" onclick="stepPhase(1)">Tahap ▶</button>
+        <button class="btn-step" onclick="setProgress4D(100)">100% Selesai</button>
+      </div>
+      <div>
+        <span class="phase-readout" id="phase-title">Tahap 7/7: Logo, Signage & Serah Terima (100%)</span>
+        <span class="phase-sub" id="phase-week">• Minggu ke-14</span>
+      </div>
+    </div>
+    <input type="range" class="timeline-slider" id="slider-4d" min="0" max="100" value="100" oninput="setProgress4D(this.value)" />
+    <div class="phase-pills" id="phase-pills">
+      <div class="phase-pill" onclick="jumpToPhase(0)">1. Site & 24 Pancang</div>
+      <div class="phase-pill" onclick="jumpToPhase(1)">2. Cakar Ayam & Pedestal</div>
+      <div class="phase-pill" onclick="jumpToPhase(2)">3. Beton Kantor & Lantai</div>
+      <div class="phase-pill" onclick="jumpToPhase(3)">4. Rangka WF 250</div>
+      <div class="phase-pill" onclick="jumpToPhase(4)">5. Dinding 7m & Pintu</div>
+      <div class="phase-pill" onclick="jumpToPhase(5)">6. Atap (+12m) & Interior</div>
+      <div class="phase-pill" onclick="jumpToPhase(6)">7. Logo & Finishing</div>
+    </div>
+  </div>
+
+  <!-- Bottom Camera Bar -->
+  <div class="camera-bar" id="camera-bar">
+    <button class="cam-btn active" onclick="setCameraView('ref', this)">1. Perspektif Depan</button>
+    <button class="cam-btn" onclick="setCameraView('aerial', this)">2. Perspektif Utuh (72m)</button>
+    <button class="cam-btn" onclick="setCameraView('side_r', this)">3. Samping Kanan</button>
+    <button class="cam-btn" onclick="setCameraView('side_l', this)">4. Samping Kiri</button>
+    <button class="cam-btn" onclick="setCameraView('ws_rear', this)">5. Belakang WS</button>
+    <button class="cam-btn" onclick="setCameraView('ws_int', this)">6. Interior WF 250</button>
+    <button class="cam-btn" onclick="setCameraView('found', this)">7. 24 Pancang & Cakar Ayam</button>
+  </div>
+
+  <!-- Three.js & OrbitControls UMD r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    // --- 1. SCENE, CAMERA & RENDERER SETUP ---
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xcbe0f5);
+    scene.fog = new THREE.FogExp2(0xcbe0f5, 0.0040);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.2, 450);
+    camera.position.set(-19.5, 11.0, 25.0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.localClippingEnabled = true;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.68;
+    controls.target.set(0, 4.2, -6.0);
+
+    // Clipping Planes
+    const clipPlaneX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 14);
+    const clipPlaneZ = new THREE.Plane(new THREE.Vector3(0, 0, -1), 14);
+    const activeClips = [clipPlaneX, clipPlaneZ];
+
+    // --- 2. LIGHTING ---
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 0.9);
+    hemiLight.position.set(0, 45, -28);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.05);
+    dirLight.position.set(-28, 42, 22);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 160;
+    const d = 60;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
+
+    // --- 3. PROCEDURAL TEXTURES & COMPANY LOGO ---
+    function drawCompanyLogoVector(ctx, cx, cy, radius) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, Math.PI * 0.56, Math.PI * 1.46, false);
+      ctx.quadraticCurveTo(cx - radius * 0.18, cy, cx - radius * 0.14, cy + radius * 0.98);
+      ctx.closePath();
+      ctx.fillStyle = '#65b32e';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - radius * 0.46, cy - radius * 0.35);
+      ctx.quadraticCurveTo(cx - radius * 0.58, cy + radius * 0.25, cx - radius * 0.22, cy + radius * 0.88);
+      ctx.lineWidth = radius * 0.045;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(cx - radius * 0.14, cy - radius * 1.25, radius * 1.45, radius * 2.5);
+      ctx.clip();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.96, 0, Math.PI * 2);
+      ctx.fillStyle = '#e60000';
+      ctx.fill();
+
+      const teethAngles = [-0.28 * Math.PI, -0.08 * Math.PI, 0.12 * Math.PI, 0.32 * Math.PI];
+      teethAngles.forEach(ang => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#e60000';
+        ctx.fillRect(radius * 0.86, -radius * 0.13, radius * 0.26, radius * 0.26);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 0.64, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#07377a';
+      ctx.font = `900 ${Math.round(radius * 1.48)}px Georgia, "Times New Roman", serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('R', cx + radius * 0.04, cy + radius * 0.05);
+      ctx.restore();
+    }
+
+    function createFacadeSignageTexture() {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      const logoRadius = 175;
+      const logoX = 250;
+      const logoY = 256;
+
+      ctx.beginPath();
+      ctx.arc(logoX, logoY, logoRadius + 18, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fill();
+
+      drawCompanyLogoVector(ctx, logoX, logoY, logoRadius);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(480, 105, 6, 302);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+
+      ctx.fillStyle = '#e60000';
+      ctx.font = '800 54px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('PT', 530, 175);
+
+      ctx.fillStyle = '#65b32e';
+      ctx.fillRect(615, 152, 95, 12);
+      ctx.fillStyle = '#07377a';
+      ctx.fillRect(720, 152, 220, 12);
+
+      ctx.fillStyle = '#07377a';
+      ctx.font = '900 116px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('RIAU ANDALAN JAYA', 526, 295);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '700 42px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('GENERAL CONTRACTOR • ENGINEERING • SUPPLIER', 530, 368);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createMonumentSignTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.fillStyle = '#07377a';
+      ctx.fillRect(0, 0, c.width, 36);
+
+      drawCompanyLogoVector(ctx, 256, 260, 155);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#e60000';
+      ctx.font = '800 34px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('PT', 256, 485);
+
+      ctx.fillStyle = '#07377a';
+      ctx.font = '900 48px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('RIAU ANDALAN', 256, 548);
+      ctx.fillText('JAYA', 256, 604);
+
+      ctx.fillStyle = '#65b32e';
+      ctx.fillRect(96, 636, 155, 10);
+      ctx.fillStyle = '#e60000';
+      ctx.fillRect(261, 636, 155, 10);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 24px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('HEAD OFFICE & WORKSHOP', 256, 690);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createDepthScaleTexture() {
+      const c = document.createElement('canvas');
+      c.width = 270;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(28, 20);
+      ctx.lineTo(28, 1000);
+      ctx.stroke();
+
+      ctx.font = 'bold 23px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'left';
+
+      const marks = [
+        { y: 30, label: '+1.00 m (Top Pedestal)' },
+        { y: 78, label: '0.00 m (Muka Tanah)' },
+        { y: 145, label: '-1.50 m (Cakar Ayam 1.5x1.5)' },
+        { y: 320, label: '-6.00 m (Tanah Lunak)' },
+        { y: 530, label: '-13.50 m (Sambung Las)' },
+        { y: 740, label: '-18.00 m (Lempung Keras)' },
+        { y: 970, label: '-25.50 m (Ujung 24 m)' }
+      ];
+      marks.forEach(m => {
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(16, m.y - 3, 24, 6);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(m.label, 48, m.y + 8);
+      });
+
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createMosaicTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 128;
+      const ctx = c.getContext('2d');
+      const cols = 32, rows = 8;
+      const w = c.width / cols, h = c.height / rows;
+      const palette = ['#334155', '#64748b', '#94a3b8', '#cbd5e1', '#f1f5f9', '#1e293b'];
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          ctx.fillStyle = palette[(r * 7 + col * 13) % palette.length];
+          ctx.fillRect(col * w + 1, r * h + 1, w - 2, h - 2);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function createHebelTexture(repeatX = 12, repeatY = 14) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      const rows = 8;
+      const rh = 256 / rows;
+      for (let r = 0; r < rows; r++) {
+        const y = r * rh;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(256, y);
+        ctx.stroke();
+        const offset = (r % 2) * 64;
+        for (let x = offset; x < 256; x += 128) {
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x, y + rh);
+          ctx.stroke();
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeatX, repeatY);
+      return tex;
+    }
+
+    function createCorrugatedRoofTexture(repeatX = 14, repeatY = 64) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let x = 0; x < 256; x += 16) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(x, 0, 7, 256);
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(x + 7, 0, 4, 256);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeatX, repeatY);
+      return tex;
+    }
+
+    function createWorkshopWallCladdingTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let x = 0; x < 256; x += 16) {
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(x, 0, 6, 256);
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(x + 6, 0, 2, 256);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(36, 4);
+      return tex;
+    }
+
+    // --- 4. MATERIALS ---
+    const matHebelOffice = new THREE.MeshStandardMaterial({ map: createHebelTexture(10, 14), roughness: 0.78, clippingPlanes: activeClips });
+    const matHebelBase = new THREE.MeshStandardMaterial({ map: createHebelTexture(40, 2), color: 0xe2e8f0, roughness: 0.8, clippingPlanes: activeClips });
+    const matParapetWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.65, clippingPlanes: activeClips });
+    const matWorkshopCladding = new THREE.MeshStandardMaterial({ map: createWorkshopWallCladdingTexture(), roughness: 0.52, metalness: 0.28, clippingPlanes: activeClips });
+    const matMosaic = new THREE.MeshStandardMaterial({ map: createMosaicTexture(), roughness: 0.5, clippingPlanes: activeClips });
+    const matDarkFrame = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.35, clippingPlanes: activeClips });
+    const matWF250 = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.38, metalness: 0.68, clippingPlanes: activeClips });
+    const matPedestalWS = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.75, clippingPlanes: activeClips });
+    const matSteelTruss = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.42, metalness: 0.6, clippingPlanes: activeClips });
+    const matRoofSheetWS = new THREE.MeshStandardMaterial({ map: createCorrugatedRoofTexture(14, 64), roughness: 0.45, metalness: 0.4, side: THREE.DoubleSide, clippingPlanes: activeClips });
+    const matGlass = new THREE.MeshPhysicalMaterial({
+      color: 0xbae6fd, transparent: true, opacity: 0.48, roughness: 0.1, metalness: 0.1,
+      side: THREE.DoubleSide, clippingPlanes: activeClips
+    });
+    const matSlidingGlassA = new THREE.MeshPhysicalMaterial({
+      color: 0x7dd3fc, transparent: true, opacity: 0.62, roughness: 0.08, metalness: 0.15,
+      side: THREE.DoubleSide, clippingPlanes: activeClips
+    });
+    const matSlidingGlassB = new THREE.MeshPhysicalMaterial({
+      color: 0x38bdf8, transparent: true, opacity: 0.52, roughness: 0.08, metalness: 0.15,
+      side: THREE.DoubleSide, clippingPlanes: activeClips
+    });
+    const matStructure = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85, clippingPlanes: activeClips });
+    const matFoundation = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85, clippingPlanes: activeClips });
+    const matSpunPile = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6, metalness: 0.15, clippingPlanes: activeClips });
+    const matJointPlate = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.7, clippingPlanes: activeClips });
+    const matPileShoe = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.8, clippingPlanes: activeClips });
+    const matFloorTile = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35, clippingPlanes: activeClips });
+    const matWorkshopSlab = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.7, clippingPlanes: activeClips });
+    const matRollupDoor = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5, metalness: 0.2, clippingPlanes: activeClips });
+
+    const facadeMaterials = [matHebelOffice, matHebelBase, matParapetWhite, matWorkshopCladding, matMosaic, matRollupDoor];
+
+    // --- 5. LAYER & 4D SUB-GROUPS ---
+    const groups = {
+      site: new THREE.Group(),
+      foundation: new THREE.Group(),
+      structure: new THREE.Group(),
+      interior: new THREE.Group(),
+      facade: new THREE.Group(),
+      signage: new THREE.Group(),
+      truss: new THREE.Group(),
+      roof: new THREE.Group()
+    };
+    Object.values(groups).forEach(g => scene.add(g));
+
+    // 4D Sub-groups for granular timeline assembly
+    const g4d = {
+      piles: new THREE.Group(),
+      footingsPedestals: new THREE.Group(),
+      officeConcrete: new THREE.Group(),
+      wsSlab: new THREE.Group(),
+      wfPortal: new THREE.Group(),
+      wallsDoorsWin: new THREE.Group(),
+      roofAndInterior: new THREE.Group()
+    };
+    groups.site.add(groups.site.children[0] || new THREE.Group());
+    groups.foundation.add(g4d.piles, g4d.footingsPedestals);
+    groups.structure.add(g4d.officeConcrete);
+    groups.interior.add(g4d.wsSlab, g4d.roofAndInterior);
+    groups.truss.add(g4d.wfPortal);
+    groups.facade.add(g4d.wallsDoorsWin);
+
+    function addBox(group, w, h, d, x, y, z, mat, castShadow = true, receiveShadow = true) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = castShadow;
+      mesh.receiveShadow = receiveShadow;
+      group.add(mesh);
+      return mesh;
+    }
+
+    function createWF250Geometry(length) {
+      const h = 0.25;
+      const b = 0.125;
+      const tf = 0.012;
+      const tw = 0.010;
+
+      const shape = new THREE.Shape();
+      shape.moveTo(-b / 2, -h / 2);
+      shape.lineTo(b / 2, -h / 2);
+      shape.lineTo(b / 2, -h / 2 + tf);
+      shape.lineTo(tw / 2, -h / 2 + tf);
+      shape.lineTo(tw / 2, h / 2 - tf);
+      shape.lineTo(b / 2, h / 2 - tf);
+      shape.lineTo(b / 2, h / 2);
+      shape.lineTo(-b / 2, h / 2);
+      shape.lineTo(-b / 2, h / 2 - tf);
+      shape.lineTo(-tw / 2, h / 2 - tf);
+      shape.lineTo(-tw / 2, -h / 2 + tf);
+      shape.lineTo(-b / 2, -h / 2 + tf);
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: length, bevelEnabled: false });
+      geo.translate(0, 0, -length / 2);
+      return geo;
+    }
+
+    const OFFICE_Z_FRONT = 5.00;
+    const OFFICE_Z_MID = -1.00;
+    const OFFICE_Z_BACK = -7.00;
+    const WS_Z_START = -7.00;
+    const WS_Z_END = -67.00;
+    const WS_Z_CENTER = -37.00;
+    const TOTAL_Z_CENTER = -31.00;
+    const TOTAL_Z_LEN = 72.00;
+
+    // --- 6. SITE, ACCESS ROAD & PERIMETER FENCE ---
+    function buildSite() {
+      const yard = new THREE.Mesh(new THREE.BoxGeometry(44, 0.2, 106), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 }));
+      yard.position.set(0, -0.1, -32);
+      yard.receiveShadow = true;
+      groups.site.add(yard);
+
+      const soilUpper = new THREE.Mesh(
+        new THREE.BoxGeometry(15.5, 12.0, 74.0),
+        new THREE.MeshStandardMaterial({ color: 0x78350f, transparent: true, opacity: 0.14, depthWrite: false })
+      );
+      soilUpper.position.set(0, -6.0, -31.0);
+      groups.site.add(soilUpper);
+
+      const soilLower = new THREE.Mesh(
+        new THREE.BoxGeometry(15.5, 14.0, 74.0),
+        new THREE.MeshStandardMaterial({ color: 0x475569, transparent: true, opacity: 0.12, depthWrite: false })
+      );
+      soilLower.position.set(0, -19.0, -31.0);
+      groups.site.add(soilLower);
+
+      const fenceMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
+      const postMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
+      addBox(groups.site, 0.25, 2.4, 100, -18, 1.2, -32, fenceMat);
+      addBox(groups.site, 36, 2.4, 0.25, 0, 1.2, -82, fenceMat);
+      addBox(groups.site, 0.25, 2.4, 100, 18, 1.2, -32, fenceMat);
+
+      for (let z = -80; z <= 18; z += 4) {
+        addBox(groups.site, 0.35, 2.55, 0.35, -18, 1.27, z, postMat);
+        addBox(groups.site, 0.35, 2.55, 0.35, 18, 1.27, z, postMat);
+      }
+
+      const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      for (let i = 0; i < 4; i++) {
+        addBox(groups.site, 0.12, 0.02, 4.8, -14.5 + i * 2.6, 0.01, 11.5, lineMat, false, false);
+      }
+
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.8 });
+      for (let i = 0; i < 7; i++) {
+        const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32 + (i % 3) * 0.12), leafMat);
+        bush.position.set(0.85 + (i % 2) * 0.35, 0.35 + i * 0.32, 5.25 + (i % 3) * 0.12);
+        bush.castShadow = true;
+        groups.site.add(bush);
+      }
+    }
+
+    // --- 7. TOTAL 24 PILES | ALL CAKAR AYAM 1.5x1.5m | WORKSHOP PEDESTAL 1.00m ---
+    function createFoundationPoint(x, z, hasPile, pedestalTopY) {
+      addBox(g4d.footingsPedestals, 1.50, 0.45, 1.50, x, -1.275, z, matFoundation);
+
+      const pedBottomY = -1.05;
+      const pedHeight = pedestalTopY - pedBottomY;
+      const pedMat = pedestalTopY > 0.1 ? matPedestalWS : matFoundation;
+      addBox(g4d.footingsPedestals, 0.45, pedHeight, 0.45, x, pedBottomY + pedHeight / 2, z, pedMat);
+
+      if (hasPile) {
+        const pileRadius = 0.16;
+        const pileLength = 24.0;
+        const pileTopY = -1.50;
+        const pileBottomY = pileTopY - pileLength;
+
+        const pileMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(pileRadius, pileRadius, pileLength, 14),
+          matSpunPile
+        );
+        pileMesh.position.set(x, pileTopY - pileLength / 2, z);
+        g4d.piles.add(pileMesh);
+
+        const topCollar = new THREE.Mesh(
+          new THREE.CylinderGeometry(pileRadius + 0.02, pileRadius + 0.02, 0.15, 14),
+          matJointPlate
+        );
+        topCollar.position.set(x, -1.55, z);
+        g4d.piles.add(topCollar);
+
+        const midJoint = new THREE.Mesh(
+          new THREE.CylinderGeometry(pileRadius + 0.025, pileRadius + 0.025, 0.35, 14),
+          matJointPlate
+        );
+        midJoint.position.set(x, pileTopY - 12.0, z);
+        g4d.piles.add(midJoint);
+
+        const shoe = new THREE.Mesh(
+          new THREE.ConeGeometry(pileRadius + 0.01, 0.45, 14),
+          matPileShoe
+        );
+        shoe.rotation.x = Math.PI;
+        shoe.position.set(x, pileBottomY - 0.225, z);
+        g4d.piles.add(shoe);
+      }
+    }
+
+    function buildFoundation() {
+      const officeGridX = [-6.325, -1.825, 2.175, 6.325];
+      const officeGridZ = [OFFICE_Z_BACK, OFFICE_Z_MID, OFFICE_Z_FRONT];
+      const officeKeyPiles = new Set([
+        `-6.325,${OFFICE_Z_BACK}`,
+        `6.325,${OFFICE_Z_BACK}`,
+        `-6.325,${OFFICE_Z_FRONT}`,
+        `6.325,${OFFICE_Z_FRONT}`,
+        `-1.825,${OFFICE_Z_MID}`,
+        `2.175,${OFFICE_Z_MID}`
+      ]);
+
+      officeGridX.forEach(x => {
+        officeGridZ.forEach(z => {
+          const isKey = officeKeyPiles.has(`${x},${z}`);
+          createFoundationPoint(x, z, isKey, 0.00);
+        });
+      });
+
+      officeGridZ.forEach(z => addBox(g4d.footingsPedestals, 13.0, 0.4, 0.25, 0, -0.10, z, matFoundation));
+      officeGridX.forEach(x => addBox(g4d.footingsPedestals, 0.25, 0.4, 12.0, x, -0.10, OFFICE_Z_MID, matFoundation));
+
+      const wsGridX = [-6.325, 6.325];
+      const wsGridZ = [];
+      for (let i = 0; i <= 10; i++) {
+        wsGridZ.push(WS_Z_START - i * 6.00);
+      }
+      const wsPileIndices = new Set([0, 1, 2, 3, 5, 7, 8, 9, 10]);
+
+      wsGridZ.forEach((z, idx) => {
+        const hasPile = wsPileIndices.has(idx);
+        wsGridX.forEach(x => createFoundationPoint(x, z, hasPile, 1.00));
+      });
+
+      addBox(g4d.footingsPedestals, 0.3, 0.45, 60.0, -6.325, -0.10, WS_Z_CENTER, matFoundation);
+      addBox(g4d.footingsPedestals, 0.3, 0.45, 60.0, 6.325, -0.10, WS_Z_CENTER, matFoundation);
+      addBox(g4d.footingsPedestals, 13.0, 0.45, 0.3, 0, -0.10, WS_Z_END + 0.15, matFoundation);
+
+      const scaleTex = createDepthScaleTexture();
+      const scaleMat = new THREE.MeshBasicMaterial({ map: scaleTex, transparent: true, side: THREE.DoubleSide });
+      const scaleBoard = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 26.8), scaleMat);
+      scaleBoard.position.set(-8.8, -12.2, OFFICE_Z_FRONT);
+      g4d.piles.add(scaleBoard);
+    }
+
+    // --- 8. REINFORCED CONCRETE STRUCTURE (OFFICE 12x13m, WALL HEIGHT 7.00m) ---
+    function buildStructure() {
+      const gridX = [-6.325, -1.825, 2.175, 6.325];
+      const gridZ = [OFFICE_Z_BACK, OFFICE_Z_MID, OFFICE_Z_FRONT];
+
+      gridX.forEach(x => {
+        gridZ.forEach(z => {
+          addBox(g4d.officeConcrete, 0.35, 7.0, 0.35, x, 3.5, z, matStructure);
+        });
+      });
+
+      addBox(g4d.officeConcrete, 13.0, 0.15, 12.0, 0, 0.075, OFFICE_Z_MID, matStructure);
+
+      gridZ.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.40, 0.25, 0, 3.35, z, matStructure));
+      gridX.forEach(x => addBox(g4d.officeConcrete, 0.25, 0.40, 12.0, x, 3.35, OFFICE_Z_MID, matStructure));
+
+      addBox(g4d.officeConcrete, 13.0, 0.14, 7.5, 0, 3.52, -3.25, matFloorTile);
+      addBox(g4d.officeConcrete, 5.5, 0.14, 4.5, 3.75, 3.52, 2.75, matFloorTile);
+
+      gridZ.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.35, 0.25, 0, 6.825, z, matStructure));
+      gridX.forEach(x => addBox(g4d.officeConcrete, 0.25, 0.35, 12.0, x, 6.825, OFFICE_Z_MID, matStructure));
+    }
+
+    // --- 9. INTERIOR OFFICE (12x13m) & WORKSHOP FLOOR SLAB (13x60m) ---
+    function buildInterior() {
+      addBox(g4d.roofAndInterior, 12.6, 0.03, 11.6, 0, 0.165, OFFICE_Z_MID, matFloorTile);
+      addBox(g4d.roofAndInterior, 0.16, 3.2, 11.6, 1.0, 1.75, OFFICE_Z_MID, matHebelOffice);
+      addBox(g4d.roofAndInterior, 7.2, 3.2, 0.16, -2.8, 1.75, -2.0, matHebelOffice);
+      addBox(g4d.roofAndInterior, 0.16, 3.2, 4.2, -2.2, 1.75, -4.1, matHebelOffice);
+
+      const stepCount = 16;
+      for (let i = 0; i < stepCount; i++) {
+        const sy = 0.18 + (i + 0.5) * (3.34 / stepCount);
+        const sz = 0.5 - i * 0.26;
+        addBox(g4d.roofAndInterior, 1.25, 0.16, 0.28, -5.5, sy, sz, matStructure);
+      }
+
+      addBox(g4d.roofAndInterior, 7.2, 0.06, 0.06, -2.8, 4.55, 1.45, matDarkFrame);
+      addBox(g4d.roofAndInterior, 7.2, 0.90, 0.03, -2.8, 4.05, 1.45, matGlass, false);
+
+      addBox(g4d.roofAndInterior, 0.16, 3.3, 7.2, 1.0, 5.25, -2.3, matHebelOffice);
+      addBox(g4d.roofAndInterior, 5.3, 3.3, 0.16, 3.75, 5.25, 0.5, matHebelOffice);
+
+      const deskMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6, clippingPlanes: activeClips });
+      addBox(g4d.roofAndInterior, 1.8, 0.06, 0.85, -4.2, 0.92, -4.2, deskMat);
+      addBox(g4d.roofAndInterior, 2.4, 0.06, 1.1, 3.8, 4.32, 2.6, deskMat);
+
+      addBox(g4d.wsSlab, 12.7, 0.20, 59.8, 0, 0.10, WS_Z_CENTER, matWorkshopSlab);
+      const yellowLineMat = new THREE.MeshBasicMaterial({ color: 0xeab308, clippingPlanes: activeClips });
+      addBox(g4d.wsSlab, 0.15, 0.01, 58.0, -4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
+      addBox(g4d.wsSlab, 0.15, 0.01, 58.0, 4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
+    }
+
+    function addSlidingWindow(xSide, zCenter, widthZ, heightY, yCenter) {
+      const signX = xSide < 0 ? 1 : -1;
+      const trackThick = 0.09;
+      const panelWidth = widthZ * 0.54;
+      const panelHeight = heightY - 0.10;
+
+      addBox(g4d.wallsDoorsWin, 0.16, trackThick, widthZ + 0.12, xSide, yCenter + heightY / 2, zCenter, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.16, trackThick, widthZ + 0.12, xSide, yCenter - heightY / 2, zCenter, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.14, heightY, trackThick, xSide, yCenter, zCenter + widthZ / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.14, heightY, trackThick, xSide, yCenter, zCenter - widthZ / 2, matDarkFrame);
+
+      const frontZ = zCenter - widthZ * 0.21;
+      addBox(g4d.wallsDoorsWin, 0.03, panelHeight, panelWidth, xSide + signX * 0.02, yCenter, frontZ, matSlidingGlassA, false);
+      addBox(g4d.wallsDoorsWin, 0.07, panelHeight, 0.05, xSide + signX * 0.02, yCenter, frontZ - panelWidth / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, panelHeight, 0.05, xSide + signX * 0.02, yCenter, frontZ + panelWidth / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, 0.05, panelWidth, xSide + signX * 0.02, yCenter + panelHeight / 2, frontZ, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, 0.05, panelWidth, xSide + signX * 0.02, yCenter - panelHeight / 2, frontZ, matDarkFrame);
+
+      const backZ = zCenter + widthZ * 0.21;
+      addBox(g4d.wallsDoorsWin, 0.03, panelHeight, panelWidth, xSide - signX * 0.02, yCenter, backZ, matSlidingGlassB, false);
+      addBox(g4d.wallsDoorsWin, 0.07, panelHeight, 0.05, xSide - signX * 0.02, yCenter, backZ - panelWidth / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, panelHeight, 0.05, xSide - signX * 0.02, yCenter, backZ + panelWidth / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, 0.05, panelWidth, xSide - signX * 0.02, yCenter + panelHeight / 2, backZ, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, 0.05, panelWidth, xSide - signX * 0.02, yCenter - panelHeight / 2, backZ, matDarkFrame);
+    }
+
+    function addSideRollupDoor(xSide, zCenter) {
+      const signX = xSide < 0 ? 1 : -1;
+      addBox(g4d.wallsDoorsWin, 0.08, 4.5, 4.4, xSide + signX * 0.03, 2.45, zCenter, matRollupDoor);
+      for (let ry = 0.45; ry < 4.65; ry += 0.25) {
+        addBox(g4d.wallsDoorsWin, 0.10, 0.02, 4.38, xSide + signX * 0.035, ry, zCenter, matStructure);
+      }
+      addBox(g4d.wallsDoorsWin, 0.26, 4.55, 0.18, xSide, 2.475, zCenter - 2.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.26, 4.55, 0.18, xSide, 2.475, zCenter + 2.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.26, 0.22, 4.68, xSide, 4.75, zCenter, matDarkFrame);
+    }
+
+    // --- 10. WALLS = 7.00m | OFFICE 12x13m FULL HEBEL | WORKSHOP 1m HEBEL + 6m SPANDEK + SLIDING WINDOWS ---
+    function buildFacade() {
+      addBox(g4d.wallsDoorsWin, 7.3, 0.16, 1.1, -2.85, 0.08, 5.45, matParapetWhite);
+
+      addBox(g4d.wallsDoorsWin, 7.7, 0.34, 0.55, -2.75, 6.18, 5.12, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.36, 6.05, 0.55, -6.42, 3.18, 5.12, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.36, 6.05, 0.55, 0.92, 3.18, 5.12, matDarkFrame);
+
+      addBox(g4d.wallsDoorsWin, 7.0, 5.85, 0.05, -2.75, 3.08, 4.95, matGlass, false);
+      for (let i = 0; i <= 7; i++) {
+        const mx = -6.25 + i * 1.0;
+        addBox(g4d.wallsDoorsWin, 0.07, 5.85, 0.14, mx, 3.08, 4.98, matDarkFrame);
+      }
+      [2.35, 3.55, 4.80].forEach(ty => {
+        addBox(g4d.wallsDoorsWin, 7.0, 0.08, 0.14, -2.75, ty, 4.98, matDarkFrame);
+      });
+      addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, -2.82, 1.25, 5.05, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, -2.68, 1.25, 5.05, matDarkFrame);
+
+      addBox(g4d.wallsDoorsWin, 5.2, 0.30, 1.65, -4.35, 3.45, 5.75, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.28, 3.45, 0.28, -6.75, 1.725, 6.35, matDarkFrame);
+
+      addBox(g4d.wallsDoorsWin, 7.6, 0.72, 0.28, -2.75, 6.64, 4.98, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 4.4, 0.36, 0.06, -2.1, 6.66, 5.13, matMosaic);
+
+      addBox(g4d.wallsDoorsWin, 1.4, 3.35, 0.25, 1.75, 1.825, 4.95, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 0.6, 3.35, 0.25, 6.2, 1.825, 4.95, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 3.5, 0.60, 0.25, 4.15, 3.20, 4.95, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 3.4, 2.75, 0.08, 4.15, 1.525, 4.92, matRollupDoor);
+      for (let ry = 0.35; ry < 2.85; ry += 0.22) {
+        addBox(g4d.wallsDoorsWin, 3.36, 0.02, 0.1, 4.15, ry, 4.93, matStructure);
+      }
+
+      addBox(g4d.wallsDoorsWin, 5.65, 0.30, 1.35, 3.75, 3.55, 5.55, matDarkFrame);
+
+      addBox(g4d.wallsDoorsWin, 5.5, 1.15, 0.25, 3.75, 4.275, 4.95, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 5.5, 1.30, 0.25, 3.75, 6.35, 4.95, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 1.0, 0.85, 0.25, 1.5, 5.275, 4.95, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 0.9, 0.85, 0.25, 6.05, 5.275, 4.95, matHebelOffice);
+
+      addBox(g4d.wallsDoorsWin, 3.6, 0.85, 0.06, 3.8, 5.275, 4.95, matGlass, false);
+      addBox(g4d.wallsDoorsWin, 3.64, 0.08, 0.14, 3.8, 5.68, 4.98, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 3.64, 0.08, 0.14, 3.8, 4.88, 4.98, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 0.85, 0.14, 2.02, 5.275, 4.98, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 0.85, 0.14, 5.58, 5.275, 4.98, matDarkFrame);
+
+      addBox(g4d.wallsDoorsWin, 0.22, 7.00, 12.0, -6.45, 3.50, OFFICE_Z_MID, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 0.22, 7.00, 12.0, 6.45, 3.50, OFFICE_Z_MID, matHebelOffice);
+
+      addBox(g4d.wallsDoorsWin, 3.8, 2.35, 0.22, -4.6, 1.175, OFFICE_Z_BACK, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 4.6, 2.35, 0.22, 1.2, 1.175, OFFICE_Z_BACK, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 1.2, 2.35, 0.22, 5.9, 1.175, OFFICE_Z_BACK, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 13.0, 4.65, 0.22, 0, 4.675, OFFICE_Z_BACK, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 1.6, 2.30, 0.08, -1.9, 1.20, OFFICE_Z_BACK, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 1.8, 2.30, 0.08, 4.4, 1.20, OFFICE_Z_BACK, matDarkFrame);
+
+      addBox(g4d.wallsDoorsWin, 0.16, 0.16, 12.2, 6.58, 6.95, OFFICE_Z_MID, matParapetWhite);
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 7.0, 12), matParapetWhite);
+      pipe.position.set(6.58, 3.5, 4.95);
+      g4d.wallsDoorsWin.add(pipe);
+
+      const doorZs = [-22.00, -52.00];
+      const wallSegments = [
+        { z1: -7.00, z2: -19.75 },
+        { z1: -24.25, z2: -49.75 },
+        { z1: -54.25, z2: -67.00 }
+      ];
+
+      [-6.45, 6.45].forEach(xSide => {
+        wallSegments.forEach(seg => {
+          const len = Math.abs(seg.z2 - seg.z1);
+          const zc = (seg.z1 + seg.z2) / 2;
+
+          addBox(g4d.wallsDoorsWin, 0.22, 1.00, len, xSide, 0.50, zc, matHebelBase);
+          addBox(g4d.wallsDoorsWin, 0.14, 3.80, len, xSide, 2.90, zc, matWorkshopCladding);
+          addBox(g4d.wallsDoorsWin, 0.06, 0.90, len, xSide, 5.25, zc, matGlass, false);
+          addBox(g4d.wallsDoorsWin, 0.14, 1.30, len, xSide, 6.35, zc, matWorkshopCladding);
+        });
+
+        doorZs.forEach(dz => {
+          addBox(g4d.wallsDoorsWin, 0.14, 2.20, 4.5, xSide, 5.90, dz, matWorkshopCladding);
+          addSideRollupDoor(xSide, dz);
+        });
+
+        const slidingWinZs = [-13.5, -31.0, -43.0, -60.5];
+        slidingWinZs.forEach(wz => {
+          addSlidingWindow(xSide, wz, 2.80, 1.25, 2.35);
+        });
+      });
+
+      addBox(g4d.wallsDoorsWin, 13.0, 1.00, 0.22, 0, 0.50, WS_Z_END + 0.05, matHebelBase);
+      addBox(g4d.wallsDoorsWin, 13.0, 6.00, 0.14, 0, 4.00, WS_Z_END + 0.05, matWorkshopCladding);
+
+      addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, -6.58, 6.95, WS_Z_CENTER, matParapetWhite);
+      addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
+    }
+
+    // --- 11. COMPANY LOGO & SIGNAGE ---
+    function buildCompanySignage() {
+      const signTex = createFacadeSignageTexture();
+      const signMat = new THREE.MeshStandardMaterial({
+        map: signTex,
+        transparent: true,
+        roughness: 0.35,
+        metalness: 0.15,
+        clippingPlanes: activeClips
+      });
+
+      addBox(groups.signage, 5.15, 1.18, 0.06, 3.75, 6.35, 5.10, matDarkFrame);
+      addBox(groups.signage, 5.05, 1.10, 0.04, 3.75, 6.35, 5.13, matParapetWhite);
+
+      const signPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 1.12), signMat);
+      signPlane.position.set(3.75, 6.35, 5.165);
+      groups.signage.add(signPlane);
+
+      const monumentTex = createMonumentSignTexture();
+      const monumentMat = new THREE.MeshStandardMaterial({
+        map: monumentTex,
+        roughness: 0.4,
+        metalness: 0.1
+      });
+
+      addBox(groups.signage, 1.65, 0.45, 0.55, 8.2, 0.225, 7.5, matDarkFrame);
+      addBox(groups.signage, 1.4, 2.8, 0.32, 8.2, 1.85, 7.5, matParapetWhite);
+      addBox(groups.signage, 0.08, 2.85, 0.38, 7.48, 1.87, 7.5, matDarkFrame);
+      addBox(groups.signage, 0.08, 2.85, 0.38, 8.92, 1.87, 7.5, matDarkFrame);
+
+      const frontPylonFace = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.72), monumentMat);
+      frontPylonFace.position.set(8.2, 1.85, 7.67);
+      groups.signage.add(frontPylonFace);
+
+      const backPylonFace = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.72), monumentMat);
+      backPylonFace.position.set(8.2, 1.85, 7.33);
+      backPylonFace.rotation.y = Math.PI;
+      groups.signage.add(backPylonFace);
+    }
+
+    // --- 12. WF 250 COLUMNS & ROOF RAFTERS (PEAK 12.00m) ---
+    function buildTriangularRoof() {
+      const yEave = 7.00;
+      const yPeak = 12.00;
+      const halfSpan = 6.50;
+      const rise = yPeak - yEave;
+      const slopeLen = Math.hypot(halfSpan, rise);
+      const slopeAngle = Math.atan2(rise, halfSpan);
+
+      [-6.75, -1.00, 4.65].forEach(tz => {
+        addBox(g4d.wfPortal, 13.0, 0.18, 0.12, 0, yEave + 0.09, tz, matSteelTruss);
+
+        const leftRafter = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.18, 0.12), matSteelTruss);
+        leftRafter.position.set(-halfSpan / 2, yEave + rise / 2, tz);
+        leftRafter.rotation.z = slopeAngle;
+        g4d.wfPortal.add(leftRafter);
+
+        const rightRafter = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.18, 0.12), matSteelTruss);
+        rightRafter.position.set(halfSpan / 2, yEave + rise / 2, tz);
+        rightRafter.rotation.z = -slopeAngle;
+        g4d.wfPortal.add(rightRafter);
+
+        addBox(g4d.wfPortal, 0.12, rise - 0.1, 0.1, 0, yEave + rise / 2, tz, matSteelTruss);
+        [-3.25, 3.25].forEach(qx => {
+          const hWeb = (1 - Math.abs(qx) / halfSpan) * rise;
+          addBox(g4d.wfPortal, 0.1, hWeb, 0.09, qx, yEave + hWeb / 2, tz, matSteelTruss);
+        });
+      });
+
+      const pedTopY = 1.00;
+      const colHeight = yEave - pedTopY;
+      const wfColGeo = createWF250Geometry(colHeight);
+      wfColGeo.rotateX(Math.PI / 2);
+
+      const wfRafterGeo = createWF250Geometry(slopeLen + 0.25);
+      wfRafterGeo.rotateY(Math.PI / 2);
+
+      for (let i = 0; i <= 10; i++) {
+        const pz = WS_Z_START - i * 6.00;
+
+        const leftCol = new THREE.Mesh(wfColGeo, matWF250);
+        leftCol.position.set(-6.325, pedTopY + colHeight / 2, pz);
+        leftCol.castShadow = true;
+        g4d.wfPortal.add(leftCol);
+
+        const rightCol = new THREE.Mesh(wfColGeo, matWF250);
+        rightCol.position.set(6.325, pedTopY + colHeight / 2, pz);
+        rightCol.castShadow = true;
+        g4d.wfPortal.add(rightCol);
+
+        addBox(g4d.wfPortal, 0.36, 0.03, 0.36, -6.325, pedTopY + 0.015, pz, matDarkFrame);
+        addBox(g4d.wfPortal, 0.36, 0.03, 0.36, 6.325, pedTopY + 0.015, pz, matDarkFrame);
+
+        const leftRafter = new THREE.Mesh(wfRafterGeo, matWF250);
+        leftRafter.position.set(-halfSpan / 2, yEave + rise / 2, pz);
+        leftRafter.rotation.z = slopeAngle;
+        leftRafter.castShadow = true;
+        g4d.wfPortal.add(leftRafter);
+
+        const rightRafter = new THREE.Mesh(wfRafterGeo, matWF250);
+        rightRafter.position.set(halfSpan / 2, yEave + rise / 2, pz);
+        rightRafter.rotation.z = -slopeAngle;
+        rightRafter.castShadow = true;
+        g4d.wfPortal.add(rightRafter);
+
+        addBox(g4d.wfPortal, 0.45, 0.35, 0.22, 0, yPeak + 0.06, pz, matDarkFrame);
+      }
+
+      for (let i = 1; i <= 5; i++) {
+        const t = i / 6;
+        const px = t * halfSpan;
+        const py = yEave + (1 - t) * rise + 0.16;
+        addBox(g4d.wfPortal, 0.08, 0.14, TOTAL_Z_LEN, -px, py, TOTAL_Z_CENTER, matSteelTruss);
+        addBox(g4d.wfPortal, 0.08, 0.14, TOTAL_Z_LEN, px, py, TOTAL_Z_CENTER, matSteelTruss);
+      }
+
+      const gableShape = new THREE.Shape();
+      gableShape.moveTo(-halfSpan, yEave);
+      gableShape.lineTo(halfSpan, yEave);
+      gableShape.lineTo(0, yPeak);
+      gableShape.closePath();
+
+      const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 0.2, bevelEnabled: false });
+
+      const frontGable = new THREE.Mesh(gableGeo, matHebelOffice);
+      frontGable.position.set(0, 0, OFFICE_Z_FRONT - 0.15);
+      frontGable.castShadow = true;
+      groups.roof.add(frontGable);
+
+      const sharedGable = new THREE.Mesh(gableGeo, matHebelOffice);
+      sharedGable.position.set(0, 0, OFFICE_Z_BACK - 0.1);
+      sharedGable.castShadow = true;
+      groups.roof.add(sharedGable);
+
+      const rearGable = new THREE.Mesh(gableGeo, matWorkshopCladding);
+      rearGable.position.set(0, 0, WS_Z_END - 0.05);
+      rearGable.castShadow = true;
+      groups.roof.add(rearGable);
+
+      const leftRoof = new THREE.Mesh(new THREE.BoxGeometry(slopeLen + 0.35, 0.08, TOTAL_Z_LEN + 0.15), matRoofSheetWS);
+      leftRoof.position.set(-halfSpan / 2 - 0.1, yEave + rise / 2 + 0.24, TOTAL_Z_CENTER);
+      leftRoof.rotation.z = slopeAngle;
+      leftRoof.castShadow = true;
+      leftRoof.receiveShadow = true;
+      groups.roof.add(leftRoof);
+
+      const rightRoof = new THREE.Mesh(new THREE.BoxGeometry(slopeLen + 0.35, 0.08, TOTAL_Z_LEN + 0.15), matRoofSheetWS);
+      rightRoof.position.set(halfSpan / 2 + 0.1, yEave + rise / 2 + 0.24, TOTAL_Z_CENTER);
+      rightRoof.rotation.z = -slopeAngle;
+      rightRoof.castShadow = true;
+      rightRoof.receiveShadow = true;
+      groups.roof.add(rightRoof);
+
+      addBox(groups.roof, 0.45, 0.14, TOTAL_Z_LEN + 0.2, 0, yPeak + 0.26, TOTAL_Z_CENTER, matDarkFrame);
+    }
+
+    buildSite();
+    buildFoundation();
+    buildStructure();
+    buildInterior();
+    buildFacade();
+    buildCompanySignage();
+    buildTriangularRoof();
+
+    // --- 13. 4D TIMELINE ENGINE ---
+    const phases4D = [
+      { min: 0,  max: 15, label: 'Tahap 1/7: Persiapan Lahan & 24 Tiang Pancang', week: 'Minggu ke-1 s/d 2' },
+      { min: 15, max: 30, label: 'Tahap 2/7: Cakar Ayam 1,5×1,5m, Sloof & Pedestal WS 1,0m', week: 'Minggu ke-3 s/d 4' },
+      { min: 30, max: 48, label: 'Tahap 3/7: Struktur Beton Kantor (7,0m) & Lantai Workshop', week: 'Minggu ke-5 s/d 7' },
+      { min: 48, max: 66, label: 'Tahap 4/7: Erection Kolom & Rafter WF 250 + Gording', week: 'Minggu ke-8 s/d 10' },
+      { min: 66, max: 82, label: 'Tahap 5/7: Dinding 7m, 4 Pintu & Jendela Geser Workshop', week: 'Minggu ke-11 s/d 12' },
+      { min: 82, max: 93, label: 'Tahap 6/7: Atap Spandek (+12,0m) & Partisi/Interior', week: 'Minggu ke-13' },
+      { min: 93, max: 100, label: 'Tahap 7/7: Logo PT Riau Andalan Jaya & Finishing', week: 'Minggu ke-14' }
+    ];
+
+    let progress4D = 100;
+    let playing4D = false;
+
+    function apply4DProgress(p) {
+      progress4D = Math.max(0, Math.min(100, Number(p)));
+      document.getElementById('slider-4d').value = progress4D;
+
+      g4d.piles.visible = progress4D >= 5;
+      g4d.footingsPedestals.visible = progress4D >= 16;
+      g4d.officeConcrete.visible = progress4D >= 31;
+      g4d.wsSlab.visible = progress4D >= 38;
+      g4d.wfPortal.visible = progress4D >= 49;
+      g4d.wallsDoorsWin.visible = progress4D >= 67;
+      groups.roof.visible = progress4D >= 83;
+      g4d.roofAndInterior.visible = progress4D >= 86;
+      groups.signage.visible = progress4D >= 94;
+
+      const activeIdx = phases4D.findIndex((ph, idx) =>
+        progress4D >= ph.min && (progress4D < ph.max || idx === phases4D.length - 1)
+      );
+      const currentPhase = phases4D[activeIdx] || phases4D[phases4D.length - 1];
+
+      document.getElementById('phase-title').textContent = `${currentPhase.label} (${Math.round(progress4D)}%)`;
+      document.getElementById('phase-week').textContent = `• ${currentPhase.week}`;
+
+      const pills = document.querySelectorAll('.phase-pill');
+      pills.forEach((pill, i) => {
+        pill.classList.remove('done', 'current');
+        if (i < activeIdx) pill.classList.add('done');
+        else if (i === activeIdx) pill.classList.add('current');
+      });
+    }
+
+    function setProgress4D(val) {
+      apply4DProgress(val);
+    }
+
+    function togglePlay4D() {
+      playing4D = !playing4D;
+      if (playing4D && progress4D >= 100) {
+        apply4DProgress(0);
+      }
+      document.getElementById('btn-play').textContent = playing4D ? '⏸ Jeda 4D' : '▶ Putar 4D';
+    }
+
+    function stepPhase(delta) {
+      playing4D = false;
+      document.getElementById('btn-play').textContent = '▶ Putar 4D';
+      const activeIdx = phases4D.findIndex((ph, idx) =>
+        progress4D >= ph.min && (progress4D < ph.max || idx === phases4D.length - 1)
+      );
+      const nextIdx = Math.max(0, Math.min(phases4D.length - 1, activeIdx + delta));
+      apply4DProgress(phases4D[nextIdx].max);
+    }
+
+    function jumpToPhase(idx) {
+      playing4D = false;
+      document.getElementById('btn-play').textContent = '▶ Putar 4D';
+      apply4DProgress(phases4D[idx].max);
+    }
+
+    // --- 14. INTERACTIVE UI CONTROLS ---
+    let uiHidden = false;
+    function toggleAllUI() {
+      uiHidden = !uiHidden;
+      document.body.classList.toggle('ui-hidden', uiHidden);
+      document.getElementById('ui-text').textContent = uiHidden ? 'Tampilkan Menu' : 'Sembunyikan Menu';
+      document.getElementById('ui-icon').textContent = uiHidden ? '👁️‍🗨️' : '👁️';
+    }
+
+    function toggleDrawer() {
+      document.getElementById('control-panel').classList.toggle('collapsed');
+    }
+
+    function toggleLayer(name, visible) {
+      if (groups[name]) groups[name].visible = visible;
+    }
+
+    function toggleXRay(enabled) {
+      facadeMaterials.forEach(mat => {
+        mat.transparent = enabled;
+        mat.opacity = enabled ? 0.22 : 1.0;
+        mat.needsUpdate = true;
+      });
+    }
+
+    function updateSectionX(val) {
+      document.getElementById('val-cut-x').textContent = val + '%';
+      clipPlaneX.constant = -7.2 + (val / 100) * 21.2;
+    }
+
+    function updateSectionZ(val) {
+      document.getElementById('val-cut-z').textContent = val + '%';
+      clipPlaneZ.constant = -68.0 + (val / 100) * 82.0;
+    }
+
+    let camAnim = null;
+    const cameraPresets = {
+      ref:     { pos: [-19.5, 11.0, 25.0],  target: [0.0, 4.2, -6.0] },
+      aerial:  { pos: [44.0, 29.0, 12.0],   target: [0.0, 4.0, -31.0] },
+      side_r:  { pos: [44.0, 8.5, -37.0],   target: [0.0, 3.8, -37.0] },
+      side_l:  { pos: [-44.0, 8.5, -37.0],  target: [0.0, 3.8, -37.0] },
+      ws_rear: { pos: [-18.0, 11.0, -88.0], target: [0.0, 4.8, -57.0] },
+      ws_int:  { pos: [0.0, 3.2, -12.0],    target: [0.0, 4.0, -47.0] },
+      found:   { pos: [46.0, -7.5, 10.0],   target: [0.0, -10.5, -31.0] }
+    };
+
+    function setCameraView(key, btn) {
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const preset = cameraPresets[key];
+      if (!preset) return;
+      camAnim = {
+        startPos: camera.position.clone(),
+        endPos: new THREE.Vector3(...preset.pos),
+        startTarget: controls.target.clone(),
+        endTarget: new THREE.Vector3(...preset.target),
+        progress: 0
+      };
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (playing4D) {
+        if (progress4D < 100) {
+          apply4DProgress(progress4D + 0.22);
+        } else {
+          playing4D = false;
+          document.getElementById('btn-play').textContent = '▶ Putar 4D';
+        }
+      }
+
+      if (camAnim) {
+        camAnim.progress += 0.045;
+        const t = Math.min(camAnim.progress, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+        if (t >= 1) camAnim = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    apply4DProgress(100);
+    animate();
+  </script>
+</body>
+</html>
