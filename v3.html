@@ -7,13 +7,12 @@
   <style>
     :root {
       --bg: #eef2f6;
-      --panel: rgba(255, 255, 255, 0.95);
+      --panel: rgba(255, 255, 255, 0.96);
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
-      --accent: #0284c7;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14);
     }
 
@@ -58,7 +57,7 @@
 
     /* Left Control Drawer */
     .control-panel {
-      position: fixed; top: 96px; left: 14px; bottom: 168px; width: 318px; z-index: 20;
+      position: fixed; top: 96px; left: 14px; bottom: 172px; width: 318px; z-index: 20;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       box-shadow: var(--shadow); backdrop-filter: blur(8px);
       display: flex; flex-direction: column; overflow: hidden;
@@ -96,7 +95,7 @@
 
     /* 4D Timeline Bar */
     .timeline-bar {
-      position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); z-index: 22;
+      position: fixed; bottom: 98px; left: 50%; transform: translateX(-50%); z-index: 22;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       padding: 8px 14px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
       width: min(820px, 96vw); transition: opacity 0.25s ease, transform 0.25s ease;
@@ -130,7 +129,7 @@
     .phase-pill.done { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
     .phase-pill.current { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Bottom View Bars (2D Views + Foundation Points + 3D Presets) */
+    /* Bottom View Bars */
     .bottom-stack {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 20;
       display: flex; flex-direction: column; align-items: center; gap: 5px;
@@ -155,7 +154,6 @@
     .cam-btn.special { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
     .cam-btn.special.active { background: #0369a1; color: #fff; border-color: #0369a1; }
 
-    /* Hide all UI state */
     body.ui-hidden .top-bar,
     body.ui-hidden .control-panel,
     body.ui-hidden .timeline-bar,
@@ -173,12 +171,12 @@
   <!-- Header Info -->
   <div class="top-bar" id="top-bar">
     <h1>4D BIM & SIPIL — KANTOR (10×13m) + KANOPI 4×4m + WORKSHOP WF 250 (13×60m)</h1>
-    <p>Tampilan 2D (Atas, Depan, Belakang, Kiri, Kanan) & Tampak Titik Pondasi | 24 Pancang | Dinding 7m | Nok 12m</p>
+    <p>2D (Atas, Depan, Belakang, Kiri, Kanan) & Titik Pondasi | 24 Pancang | Cakar Ayam 1,5×1,5m | Dinding 7m | Nok 12m</p>
     <div class="badge-row">
-      <span class="badge">Kantor: 10 × 13 m (Dinding Biasa)</span>
+      <span class="badge">Kantor: 10 × 13 m (Dinding Hebel)</span>
       <span class="badge">Kanopi Parkir: 4 × 4 m</span>
       <span class="badge">24 Pancang + Cakar Ayam 1,5×1,5m</span>
-      <span class="badge">Mode 2D & Titik Pondasi</span>
+      <span class="badge" id="view-mode-badge">Mode: 3D Perspektif</span>
     </div>
   </div>
 
@@ -201,39 +199,39 @@
         <div class="section-title">Visibilitas Komponen</div>
         <label class="toggle-item">
           <span>Logo & Signage PT Riau Andalan Jaya</span>
-          <input type="checkbox" checked onchange="toggleLayer('signage', this.checked)" />
+          <input type="checkbox" id="chk-signage" checked onchange="toggleLayer('signage', this.checked)" />
         </label>
         <label class="toggle-item">
-          <span>Atap Spandek & Kanopi Parkir 4×4m</span>
-          <input type="checkbox" checked onchange="toggleLayer('roof', this.checked)" />
+          <span>Atap Spandek (+12m) & Kanopi 4×4m</span>
+          <input type="checkbox" id="chk-roof" checked onchange="toggleLayer('roof', this.checked)" />
         </label>
         <label class="toggle-item">
           <span>Portal WF 250 & Pedestal WS (1,0 m)</span>
-          <input type="checkbox" checked onchange="toggleLayer('truss', this.checked)" />
+          <input type="checkbox" id="chk-truss" checked onchange="toggleLayer('truss', this.checked)" />
         </label>
         <label class="toggle-item">
           <span>Dinding 7m, Pintu & Jendela Geser</span>
-          <input type="checkbox" checked onchange="toggleLayer('facade', this.checked)" />
+          <input type="checkbox" id="chk-facade" checked onchange="toggleLayer('facade', this.checked)" />
         </label>
         <label class="toggle-item">
           <span>Mode X-Ray Dinding (Transparan)</span>
-          <input type="checkbox" onchange="toggleXRay(this.checked)" />
+          <input type="checkbox" id="chk-xray" onchange="toggleXRay(this.checked)" />
         </label>
         <label class="toggle-item">
           <span>Interior Kantor (10×13m) & Lantai WS</span>
-          <input type="checkbox" checked onchange="toggleLayer('interior', this.checked)" />
+          <input type="checkbox" id="chk-interior" checked onchange="toggleLayer('interior', this.checked)" />
         </label>
         <label class="toggle-item">
           <span>Struktur Beton Kantor (7,0 m)</span>
-          <input type="checkbox" checked onchange="toggleLayer('structure', this.checked)" />
+          <input type="checkbox" id="chk-structure" checked onchange="toggleLayer('structure', this.checked)" />
         </label>
         <label class="toggle-item">
-          <span>Cakar Ayam 1,5×1,5m, Pancang & Penanda Titik</span>
-          <input type="checkbox" checked onchange="toggleLayer('foundation', this.checked)" />
+          <span>Cakar Ayam 1,5×1,5m & 24 Pancang</span>
+          <input type="checkbox" id="chk-foundation" checked onchange="toggleLayer('foundation', this.checked)" />
         </label>
         <label class="toggle-item">
           <span>Halaman Parkir, Jalan Akses & Pagar</span>
-          <input type="checkbox" checked onchange="toggleLayer('site', this.checked)" />
+          <input type="checkbox" id="chk-site" checked onchange="toggleLayer('site', this.checked)" />
         </label>
       </div>
 
@@ -258,7 +256,7 @@
       <div>
         <div class="section-title">Spesifikasi Teknis Terkini</div>
         <div class="spec-box">
-          • <strong>Kantor & Kanopi:</strong> Kantor <strong>10,00 m × 13,00 m</strong> (Z: +5,00 m s/d -5,00 m) dengan dinding bata ringan Hebel biasa (tanpa rolling door), dilengkapi <strong>kanopi parkir 4,00 m × 4,00 m</strong> di depan.<br/>
+          • <strong>Kantor & Kanopi:</strong> Kantor <strong>10,00 m × 13,00 m</strong> (Z: +5,00 m s/d -5,00 m) dengan dinding Hebel biasa (tanpa rolling door) + <strong>kanopi parkir 4,00 m × 4,00 m</strong> di depan.<br/>
           • <strong>Workshop:</strong> <strong>13,00 m × 60,00 m</strong> (Z: -5,00 m s/d -65,00 m), dinding 7,00 m (1m Hebel + 6m Spandek), nok +12,00 m, tanpa kolom gable, 2 pintu kiri & 2 kanan, jendela geser, belakang tertutup.<br/>
           • <strong>Pondasi:</strong> 34 cakar ayam <strong>1,50 × 1,50 m</strong>, <strong>24 tiang pancang 24,00 m</strong> (6 titik kantor + 18 titik workshop), pedestal WS <strong>1,00 m</strong> dari tanah.
         </div>
@@ -296,22 +294,22 @@
   <div class="bottom-stack" id="bottom-stack">
     <div class="view-bar">
       <span class="bar-tag">2D & Pondasi:</span>
-      <button class="cam-btn" onclick="setCameraView('2d_top', this)">Tampak Atas (2D)</button>
-      <button class="cam-btn" onclick="setCameraView('2d_front', this)">Tampak Depan (2D)</button>
-      <button class="cam-btn" onclick="setCameraView('2d_back', this)">Tampak Belakang (2D)</button>
-      <button class="cam-btn" onclick="setCameraView('2d_left', this)">Tampak Samping Kiri (2D)</button>
-      <button class="cam-btn" onclick="setCameraView('2d_right', this)">Tampak Samping Kanan (2D)</button>
-      <button class="cam-btn special" onclick="setCameraView('pondasi_points', this)">Tampak Titik Pondasi</button>
+      <button class="cam-btn" id="btn-2d_top" onclick="setCameraView('2d_top', this)">Tampak Atas (2D)</button>
+      <button class="cam-btn" id="btn-2d_front" onclick="setCameraView('2d_front', this)">Tampak Depan (2D)</button>
+      <button class="cam-btn" id="btn-2d_back" onclick="setCameraView('2d_back', this)">Tampak Belakang (2D)</button>
+      <button class="cam-btn" id="btn-2d_left" onclick="setCameraView('2d_left', this)">Tampak Samping Kiri (2D)</button>
+      <button class="cam-btn" id="btn-2d_right" onclick="setCameraView('2d_right', this)">Tampak Samping Kanan (2D)</button>
+      <button class="cam-btn special" id="btn-pondasi_points" onclick="setCameraView('pondasi_points', this)">Tampak Titik Pondasi</button>
     </div>
     <div class="view-bar">
       <span class="bar-tag">3D:</span>
-      <button class="cam-btn active" onclick="setCameraView('ref', this)">Depan & Kanopi</button>
-      <button class="cam-btn" onclick="setCameraView('aerial', this)">Utuh (70m)</button>
-      <button class="cam-btn" onclick="setCameraView('side_r', this)">Kanan 3D</button>
-      <button class="cam-btn" onclick="setCameraView('side_l', this)">Kiri 3D</button>
-      <button class="cam-btn" onclick="setCameraView('ws_rear', this)">Belakang WS</button>
-      <button class="cam-btn" onclick="setCameraView('ws_int', this)">Interior WF 250</button>
-      <button class="cam-btn" onclick="setCameraView('found', this)">24 Pancang</button>
+      <button class="cam-btn active" id="btn-ref" onclick="setCameraView('ref', this)">Depan & Kanopi</button>
+      <button class="cam-btn" id="btn-aerial" onclick="setCameraView('aerial', this)">Utuh (70m)</button>
+      <button class="cam-btn" id="btn-side_r" onclick="setCameraView('side_r', this)">Kanan 3D</button>
+      <button class="cam-btn" id="btn-side_l" onclick="setCameraView('side_l', this)">Kiri 3D</button>
+      <button class="cam-btn" id="btn-ws_rear" onclick="setCameraView('ws_rear', this)">Belakang WS</button>
+      <button class="cam-btn" id="btn-ws_int" onclick="setCameraView('ws_int', this)">Interior WF 250</button>
+      <button class="cam-btn" id="btn-found" onclick="setCameraView('found', this)">24 Pancang</button>
     </div>
   </div>
 
@@ -324,21 +322,25 @@
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xcbe0f5);
-    scene.fog = new THREE.FogExp2(0xcbe0f5, 0.0038);
+    scene.fog = new THREE.FogExp2(0xcbe0f5, 0.0032);
 
-    const aspect = window.innerWidth / window.innerHeight;
-    const frustumSize = 42;
-    const perspCam = new THREE.PerspectiveCamera(45, aspect, 0.2, 500);
+    function getAspect() {
+      return window.innerWidth / Math.max(window.innerHeight, 1);
+    }
+
+    const baseOrthoSize = 84;
+    const perspCam = new THREE.PerspectiveCamera(45, getAspect(), 0.2, 600);
     perspCam.position.set(-19.5, 11.0, 24.5);
 
     const orthoCam = new THREE.OrthographicCamera(
-      (-frustumSize * aspect) / 2,
-      (frustumSize * aspect) / 2,
-      frustumSize / 2,
-      -frustumSize / 2,
+      (-baseOrthoSize * getAspect()) / 2,
+      (baseOrthoSize * getAspect()) / 2,
+      baseOrthoSize / 2,
+      -baseOrthoSize / 2,
       0.1,
-      400
+      500
     );
+
     let activeCamera = perspCam;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -352,16 +354,15 @@
     const controls = new THREE.OrbitControls(activeCamera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.maxPolarAngle = Math.PI * 0.85;
     controls.target.set(0, 4.2, -5.0);
 
     // Clipping Planes
-    const clipPlaneX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 14);
-    const clipPlaneZ = new THREE.Plane(new THREE.Vector3(0, 0, -1), 14);
+    const clipPlaneX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 20);
+    const clipPlaneZ = new THREE.Plane(new THREE.Vector3(0, 0, -1), 20);
     const activeClips = [clipPlaneX, clipPlaneZ];
 
     // --- 2. LIGHTING ---
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 0.92);
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 0.95);
     hemiLight.position.set(0, 45, -28);
     scene.add(hemiLight);
 
@@ -381,6 +382,20 @@
     scene.add(dirLight);
 
     // --- 3. PROCEDURAL TEXTURES & COMPANY LOGO ---
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
     function drawCompanyLogoVector(ctx, cx, cy, radius) {
       ctx.save();
       ctx.beginPath();
@@ -521,8 +536,7 @@
       c.height = 128;
       const ctx = c.getContext('2d');
       ctx.fillStyle = hasPile ? '#1d4ed8' : '#0f766e';
-      ctx.beginPath();
-      ctx.roundRect(12, 14, 232, 100, 18);
+      roundRectPath(ctx, 12, 14, 232, 100, 18);
       ctx.fill();
 
       ctx.strokeStyle = '#ffffff';
@@ -533,9 +547,9 @@
       ctx.font = '800 34px "Segoe UI", Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(code, 128, 50);
+      ctx.fillText(code, 128, 48);
 
-      ctx.font = '700 22px "Segoe UI", Arial, sans-serif';
+      ctx.font = '700 21px "Segoe UI", Arial, sans-serif';
       ctx.fillText(hasPile ? 'PANCANG + CA' : 'CAKAR AYAM', 128, 86);
 
       const tex = new THREE.CanvasTexture(c);
@@ -677,6 +691,10 @@
     const matRoofSheetWS = new THREE.MeshStandardMaterial({ map: createCorrugatedRoofTexture(14, 64), roughness: 0.45, metalness: 0.4, side: THREE.DoubleSide, clippingPlanes: activeClips });
     const matGlass = new THREE.MeshPhysicalMaterial({
       color: 0xbae6fd, transparent: true, opacity: 0.48, roughness: 0.1, metalness: 0.1,
+      side: THREE.DoubleSide, clippingPlanes: activeClips
+    });
+    const matWindowGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x7dd3fc, transparent: true, opacity: 0.60, roughness: 0.08, metalness: 0.15,
       side: THREE.DoubleSide, clippingPlanes: activeClips
     });
     const matSlidingGlassA = new THREE.MeshPhysicalMaterial({
@@ -823,16 +841,13 @@
     let pointIndexCounter = 1;
     function createFoundationPoint(x, z, hasPile, pedestalTopY) {
       const code = 'P' + String(pointIndexCounter++).padStart(2, '0');
-      // Cakar Ayam 1.50m x 1.50m x 0.45m
       addBox(g4d.footingsPedestals, 1.50, 0.45, 1.50, x, -1.275, z, matFoundation);
 
-      // Pedestal column up to pedestalTopY (0.00m for office, +1.00m for workshop)
       const pedBottomY = -1.05;
       const pedHeight = pedestalTopY - pedBottomY;
       const pedMat = pedestalTopY > 0.1 ? matPedestalWS : matFoundation;
       addBox(g4d.footingsPedestals, 0.45, pedHeight, 0.45, x, pedBottomY + pedHeight / 2, z, pedMat);
 
-      // Foundation Point Marker Ring & Badge at +1.15m so foundation points are clearly visible in Top/Foundation views
       const markerColor = hasPile ? 0x2563eb : 0x0d9488;
       const markerMat = new THREE.MeshBasicMaterial({ color: markerColor, side: THREE.DoubleSide });
       const ring = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.72, 24), markerMat);
@@ -886,7 +901,6 @@
 
     function buildFoundation() {
       pointIndexCounter = 1;
-      // 12 Office points (all cakar ayam 1.5x1.5m; 6 key pile points)
       const officeGridX = [-6.325, -1.825, 2.175, 6.325];
       const officeGridZ = [OFFICE_Z_BACK, OFFICE_Z_MID, OFFICE_Z_FRONT];
       const officeKeyPiles = new Set([
@@ -908,7 +922,6 @@
       officeGridZ.forEach(z => addBox(g4d.footingsPedestals, 13.0, 0.4, 0.25, 0, -0.10, z, matFoundation));
       officeGridX.forEach(x => addBox(g4d.footingsPedestals, 0.25, 0.4, 10.0, x, -0.10, OFFICE_Z_MID, matFoundation));
 
-      // 22 Workshop points (all cakar ayam 1.5x1.5m + 1.00m pedestal; 18 pile points -> 6 + 18 = 24 total piles)
       const wsGridX = [-6.325, 6.325];
       const wsGridZ = [];
       for (let i = 0; i <= 10; i++) {
@@ -943,17 +956,14 @@
         });
       });
 
-      // Ground Floor Slab (10m depth: Z from -5.00 to +5.00, center 0.00)
       addBox(g4d.officeConcrete, 13.0, 0.15, 10.0, 0, 0.075, OFFICE_Z_MID, matStructure);
 
-      // 2nd Floor Beams & Slab at +3.50m
       gridZ.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.40, 0.25, 0, 3.35, z, matStructure));
       gridX.forEach(x => addBox(g4d.officeConcrete, 0.25, 0.40, 10.0, x, 3.35, OFFICE_Z_MID, matStructure));
 
       addBox(g4d.officeConcrete, 13.0, 0.14, 6.5, 0, 3.52, -1.75, matFloorTile);
       addBox(g4d.officeConcrete, 5.5, 0.14, 3.5, 3.75, 3.52, 3.25, matFloorTile);
 
-      // Ring Beams at +7.00m
       gridZ.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.35, 0.25, 0, 6.825, z, matStructure));
       gridX.forEach(x => addBox(g4d.officeConcrete, 0.25, 0.35, 10.0, x, 6.825, OFFICE_Z_MID, matStructure));
     }
@@ -1027,7 +1037,6 @@
 
     // --- 10. WALLS = 7.00m | OFFICE 10x13m FULL HEBEL (NO ROLLING DOOR) + CANOPY 4x4m | WORKSHOP 1m HEBEL + 6m SPANDEK ---
     function buildFacade() {
-      // === A. OFFICE (10m depth: Z from -5.00 to +5.00; FULL HEBEL 7.00m height) ===
       addBox(g4d.wallsDoorsWin, 7.3, 0.16, 1.1, -2.85, 0.08, 5.45, matParapetWhite);
 
       // Left Front Glass Curtain Wall Frame (from +0.16m to +6.25m)
@@ -1056,7 +1065,6 @@
 
       // Right Front Office: ORDINARY HEBEL WALL (Rolling door replaced with normal Hebel wall + windows)
       addBox(g4d.wallsDoorsWin, 5.5, 7.00, 0.25, 3.75, 3.50, 4.95, matHebelOffice);
-      // Ground & 2nd Floor normal framed windows on the ordinary Hebel wall
       addBox(g4d.wallsDoorsWin, 2.2, 1.35, 0.08, 4.15, 1.65, 5.05, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 4.15, 2.33, 5.07, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 4.15, 0.97, 5.07, matDarkFrame);
@@ -1069,16 +1077,14 @@
       addBox(g4d.wallsDoorsWin, 0.08, 0.95, 0.14, 1.98, 5.25, 5.07, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.08, 0.95, 0.14, 5.62, 5.25, 5.07, matDarkFrame);
 
-      // === 4m x 4m PARKING CANOPY IN FRONT (X: +2.15 to +6.15, center +4.15; Z: +5.00 to +9.00, center +7.00) ===
+      // 4m x 4m PARKING CANOPY IN FRONT (X: +2.15 to +6.15, center +4.15; Z: +5.00 to +9.00, center +7.00)
       const canopyW = 4.00;
       const canopyD = 4.00;
       const canopyX = 4.15;
       const canopyZ = 7.00;
       const canopyY = 3.15;
-      // Front support posts at Z = +8.90
       addBox(g4d.wallsDoorsWin, 0.18, canopyY, 0.18, canopyX - canopyW / 2 + 0.12, canopyY / 2, canopyZ + canopyD / 2 - 0.12, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.18, canopyY, 0.18, canopyX + canopyW / 2 - 0.12, canopyY / 2, canopyZ + canopyD / 2 - 0.12, matDarkFrame);
-      // Canopy perimeter beam & roof deck (4m x 4m)
       addBox(g4d.wallsDoorsWin, canopyW, 0.22, canopyD, canopyX, canopyY, canopyZ, matDarkFrame);
       addBox(g4d.wallsDoorsWin, canopyW + 0.16, 0.06, canopyD + 0.16, canopyX, canopyY + 0.13, canopyZ, matRoofSheetWS);
 
@@ -1100,7 +1106,7 @@
       pipe.position.set(6.58, 3.5, 4.95);
       g4d.wallsDoorsWin.add(pipe);
 
-      // === B. WORKSHOP WALLS = 7.00m (1.00m HEBEL + 6.00m SPANDEK) + 2 DOORS LEFT & RIGHT + SLIDING WINDOWS ===
+      // Workshop Walls = 7.00m (1.00m HEBEL + 6.00m SPANDEK) + 2 DOORS LEFT & RIGHT + SLIDING WINDOWS
       const doorZs = [-20.00, -50.00];
       const wallSegments = [
         { z1: -5.00, z2: -17.75 },
@@ -1187,7 +1193,6 @@
       const slopeLen = Math.hypot(halfSpan, rise);
       const slopeAngle = Math.atan2(rise, halfSpan);
 
-      // Office Trusses (10m depth: Z at -4.75, 0.00, +4.65)
       [-4.75, 0.00, 4.65].forEach(tz => {
         addBox(g4d.wfPortal, 13.0, 0.18, 0.12, 0, yEave + 0.09, tz, matSteelTruss);
 
@@ -1303,7 +1308,39 @@
     buildCompanySignage();
     buildTriangularRoof();
 
-    // --- 13. 4D TIMELINE ENGINE ---
+    // --- 13. VISIBILITY & 4D TIMELINE ENGINE ---
+    const layerState = {
+      site: true,
+      foundation: true,
+      structure: true,
+      interior: true,
+      facade: true,
+      signage: true,
+      truss: true,
+      roof: true
+    };
+    let foundationOnlyMode = false;
+
+    function syncGroupVisibility() {
+      const p = progress4D;
+      groups.site.visible = layerState.site && !foundationOnlyMode;
+      groups.foundation.visible = layerState.foundation;
+      groups.structure.visible = layerState.structure && !foundationOnlyMode;
+      groups.interior.visible = layerState.interior && !foundationOnlyMode;
+      groups.facade.visible = layerState.facade && !foundationOnlyMode;
+      groups.signage.visible = layerState.signage && !foundationOnlyMode && (p >= 94);
+      groups.truss.visible = layerState.truss && !foundationOnlyMode;
+      groups.roof.visible = layerState.roof && !foundationOnlyMode && (p >= 83);
+
+      g4d.piles.visible = layerState.foundation && (p >= 5);
+      g4d.footingsPedestals.visible = layerState.foundation && (p >= 16);
+      g4d.officeConcrete.visible = layerState.structure && !foundationOnlyMode && (p >= 31);
+      g4d.wsSlab.visible = layerState.interior && !foundationOnlyMode && (p >= 38);
+      g4d.wfPortal.visible = layerState.truss && !foundationOnlyMode && (p >= 49);
+      g4d.wallsDoorsWin.visible = layerState.facade && !foundationOnlyMode && (p >= 67);
+      g4d.roofAndInterior.visible = layerState.interior && !foundationOnlyMode && (p >= 86);
+    }
+
     const phases4D = [
       { min: 0,  max: 15, label: 'Tahap 1/7: Persiapan Lahan & 24 Tiang Pancang', week: 'Minggu ke-1 s/d 2' },
       { min: 15, max: 30, label: 'Tahap 2/7: Cakar Ayam 1,5×1,5m, Sloof & Pedestal WS 1,0m', week: 'Minggu ke-3 s/d 4' },
@@ -1320,16 +1357,7 @@
     function apply4DProgress(p) {
       progress4D = Math.max(0, Math.min(100, Number(p)));
       document.getElementById('slider-4d').value = progress4D;
-
-      g4d.piles.visible = progress4D >= 5;
-      g4d.footingsPedestals.visible = progress4D >= 16;
-      g4d.officeConcrete.visible = progress4D >= 31;
-      g4d.wsSlab.visible = progress4D >= 38;
-      g4d.wfPortal.visible = progress4D >= 49;
-      g4d.wallsDoorsWin.visible = progress4D >= 67;
-      groups.roof.visible = progress4D >= 83;
-      g4d.roofAndInterior.visible = progress4D >= 86;
-      groups.signage.visible = progress4D >= 94;
+      syncGroupVisibility();
 
       const activeIdx = phases4D.findIndex((ph, idx) =>
         progress4D >= ph.min && (progress4D < ph.max || idx === phases4D.length - 1)
@@ -1389,7 +1417,8 @@
     }
 
     function toggleLayer(name, visible) {
-      if (groups[name]) groups[name].visible = visible;
+      layerState[name] = visible;
+      syncGroupVisibility();
     }
 
     function toggleXRay(enabled) {
@@ -1402,47 +1431,42 @@
 
     function updateSectionX(val) {
       document.getElementById('val-cut-x').textContent = val + '%';
-      clipPlaneX.constant = -7.2 + (val / 100) * 21.2;
+      clipPlaneX.constant = -8.0 + (val / 100) * 28.0;
     }
 
     function updateSectionZ(val) {
       document.getElementById('val-cut-z').textContent = val + '%';
-      clipPlaneZ.constant = -66.0 + (val / 100) * 80.0;
+      clipPlaneZ.constant = -68.0 + (val / 100) * 88.0;
     }
 
-    function switchCameraType(useOrtho, zoomScale) {
-      activeCamera = useOrtho ? orthoCam : perspCam;
-      controls.object = activeCamera;
-      if (useOrtho) {
-        const asp = window.innerWidth / window.innerHeight;
-        const h = frustumSize * zoomScale;
-        orthoCam.left = (-h * asp) / 2;
-        orthoCam.right = (h * asp) / 2;
-        orthoCam.top = h / 2;
-        orthoCam.bottom = -h / 2;
-        orthoCam.updateProjectionMatrix();
-      }
+    function updateOrthoFrustum(zoomFactor) {
+      const asp = getAspect();
+      const h = baseOrthoSize * zoomFactor;
+      orthoCam.left = (-h * asp) / 2;
+      orthoCam.right = (h * asp) / 2;
+      orthoCam.top = h / 2;
+      orthoCam.bottom = -h / 2;
+      orthoCam.zoom = 1;
+      orthoCam.updateProjectionMatrix();
     }
 
-    let camAnim = null;
     const cameraPresets = {
-      // 2D Orthographic Views
-      '2d_top':         { ortho: true,  zoom: 2.05, pos: [0.0, 95.0, -30.0],   target: [0.0, 0.0, -30.0] },
-      '2d_front':       { ortho: true,  zoom: 0.42, pos: [0.0, 5.8, 95.0],     target: [0.0, 5.8, 0.0] },
-      '2d_back':        { ortho: true,  zoom: 0.42, pos: [0.0, 5.8, -155.0],   target: [0.0, 5.8, -65.0] },
-      '2d_left':        { ortho: true,  zoom: 1.95, pos: [-110.0, 5.8, -30.0], target: [0.0, 5.8, -30.0] },
-      '2d_right':       { ortho: true,  zoom: 1.95, pos: [110.0, 5.8, -30.0],  target: [0.0, 5.8, -30.0] },
-      // Foundation Points View (2D Top-Down Plan of all 34 Cakar Ayam & 24 Piles)
-      'pondasi_points': { ortho: true,  zoom: 2.05, pos: [0.0, 95.0, -30.0],   target: [0.0, 0.0, -30.0], hideUpper: true },
-      // 3D Perspective Presets
-      ref:              { ortho: false, zoom: 1.0,  pos: [-19.5, 11.0, 24.5],  target: [0.0, 4.2, -5.0] },
-      aerial:           { ortho: false, zoom: 1.0,  pos: [43.0, 28.0, 12.0],   target: [0.0, 4.0, -30.0] },
-      side_r:           { ortho: false, zoom: 1.0,  pos: [44.0, 8.5, -35.0],   target: [0.0, 3.8, -35.0] },
-      side_l:           { ortho: false, zoom: 1.0,  pos: [-44.0, 8.5, -35.0],  target: [0.0, 3.8, -35.0] },
-      ws_rear:          { ortho: false, zoom: 1.0,  pos: [-18.0, 11.0, -86.0], target: [0.0, 4.8, -55.0] },
-      ws_int:           { ortho: false, zoom: 1.0,  pos: [0.0, 3.2, -10.0],    target: [0.0, 4.0, -45.0] },
-      found:            { ortho: false, zoom: 1.0,  pos: [46.0, -7.5, 10.0],   target: [0.0, -10.5, -30.0] }
+      '2d_top':         { modeLabel: 'Mode: Tampak Atas (2D)',         ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],   target: [0.0, 0.0, -30.0],   pondasiOnly: false },
+      '2d_front':       { modeLabel: 'Mode: Tampak Depan (2D)',       ortho: true,  zoom: 0.24, pos: [0.0, 6.0, 120.0],     target: [0.0, 6.0, 5.0],     pondasiOnly: false },
+      '2d_back':        { modeLabel: 'Mode: Tampak Belakang (2D)',    ortho: true,  zoom: 0.24, pos: [0.0, 6.0, -185.0],   target: [0.0, 6.0, -65.0],   pondasiOnly: false },
+      '2d_left':        { modeLabel: 'Mode: Tampak Samping Kiri (2D)',ortho: true,  zoom: 1.05, pos: [-140.0, 6.0, -30.0], target: [0.0, 6.0, -30.0],   pondasiOnly: false },
+      '2d_right':       { modeLabel: 'Mode: Tampak Samping Kanan (2D)',ortho:true,  zoom: 1.05, pos: [140.0, 6.0, -30.0],  target: [0.0, 6.0, -30.0],   pondasiOnly: false },
+      'pondasi_points': { modeLabel: 'Mode: Tampak Titik Pondasi',    ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],   target: [0.0, 0.0, -30.0],   pondasiOnly: true  },
+      ref:              { modeLabel: 'Mode: 3D Depan & Kanopi 4×4m', ortho: false, zoom: 1.0,  pos: [-19.5, 11.0, 24.5],  target: [0.0, 4.2, -5.0],    pondasiOnly: false },
+      aerial:           { modeLabel: 'Mode: 3D Perspektif Utuh (70m)',ortho: false, zoom: 1.0,  pos: [43.0, 28.0, 12.0],   target: [0.0, 4.0, -30.0],   pondasiOnly: false },
+      side_r:           { modeLabel: 'Mode: 3D Samping Kanan',        ortho: false, zoom: 1.0,  pos: [44.0, 8.5, -35.0],   target: [0.0, 3.8, -35.0],   pondasiOnly: false },
+      side_l:           { modeLabel: 'Mode: 3D Samping Kiri',         ortho: false, zoom: 1.0,  pos: [-44.0, 8.5, -35.0],  target: [0.0, 3.8, -35.0],   pondasiOnly: false },
+      ws_rear:          { modeLabel: 'Mode: 3D Belakang Workshop',    ortho: false, zoom: 1.0,  pos: [-18.0, 11.0, -86.0], target: [0.0, 4.8, -55.0],   pondasiOnly: false },
+      ws_int:           { modeLabel: 'Mode: 3D Interior WF 250',      ortho: false, zoom: 1.0,  pos: [0.0, 3.2, -10.0],    target: [0.0, 4.0, -45.0],   pondasiOnly: false },
+      found:            { modeLabel: 'Mode: 3D 24 Pancang & Cakar Ayam',ortho:false, zoom: 1.0,  pos: [46.0, -7.5, 10.0],   target: [0.0, -10.5, -30.0], pondasiOnly: false }
     };
+
+    let currentOrthoZoom = 1.0;
 
     function setCameraView(key, btn) {
       document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
@@ -1450,37 +1474,35 @@
       const preset = cameraPresets[key];
       if (!preset) return;
 
-      // For "Tampak Titik Pondasi", temporarily hide roof & upper walls so all foundation point rings & labels P01..P34 are unobstructed
-      if (preset.hideUpper) {
-        groups.roof.visible = false;
-        groups.facade.visible = false;
-        groups.truss.visible = false;
-        groups.signage.visible = false;
-        groups.foundation.visible = true;
-      } else if (key === '2d_top') {
-        groups.roof.visible = true;
-        groups.facade.visible = true;
-        groups.truss.visible = true;
-        groups.signage.visible = true;
+      foundationOnlyMode = Boolean(preset.pondasiOnly);
+      if (foundationOnlyMode && !layerState.foundation) {
+        layerState.foundation = true;
+        document.getElementById('chk-foundation').checked = true;
+      }
+      syncGroupVisibility();
+
+      document.getElementById('view-mode-badge').textContent = preset.modeLabel;
+
+      activeCamera = preset.ortho ? orthoCam : perspCam;
+      controls.object = activeCamera;
+
+      if (preset.ortho) {
+        currentOrthoZoom = preset.zoom;
+        updateOrthoFrustum(currentOrthoZoom);
+      } else {
+        perspCam.aspect = getAspect();
+        perspCam.updateProjectionMatrix();
       }
 
-      switchCameraType(preset.ortho, preset.zoom);
       activeCamera.position.set(...preset.pos);
       controls.target.set(...preset.target);
-      camAnim = null;
       controls.update();
     }
 
     window.addEventListener('resize', () => {
-      const asp = window.innerWidth / window.innerHeight;
-      perspCam.aspect = asp;
+      perspCam.aspect = getAspect();
       perspCam.updateProjectionMatrix();
-      const h = frustumSize * 1.95;
-      orthoCam.left = (-h * asp) / 2;
-      orthoCam.right = (h * asp) / 2;
-      orthoCam.top = h / 2;
-      orthoCam.bottom = -h / 2;
-      orthoCam.updateProjectionMatrix();
+      updateOrthoFrustum(currentOrthoZoom);
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
@@ -1496,14 +1518,6 @@
         }
       }
 
-      if (camAnim) {
-        camAnim.progress += 0.045;
-        const t = Math.min(camAnim.progress, 1);
-        const ease = 1 - Math.pow(1 - t, 3);
-        activeCamera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
-        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
-        if (t >= 1) camAnim = null;
-      }
       controls.update();
       renderer.render(scene, activeCamera);
     }
