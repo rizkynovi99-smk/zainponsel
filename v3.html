@@ -25,7 +25,7 @@
       position: fixed; top: 14px; left: 14px; z-index: 20;
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow);
-      backdrop-filter: blur(8px); max-width: 615px;
+      backdrop-filter: blur(8px); max-width: 625px;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .top-bar h1 { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: 0.2px; }
@@ -171,9 +171,9 @@
   <!-- Header Info -->
   <div class="top-bar" id="top-bar">
     <h1>4D BIM & SIPIL — KANTOR (10×13m) + KANOPI 4×4m + WORKSHOP WF 250 (13×60m)</h1>
-    <p>2D (Atas, Depan, Belakang, Kiri, Kanan) & Titik Pondasi | 24 Pancang | Cakar Ayam 1,5×1,5m | Dinding 7m | Nok 12m</p>
+    <p>Blok Plang Modern di Depan Atap Segitiga | 2D (Atas, Depan, Belakang, Kiri, Kanan) & Titik Pondasi</p>
     <div class="badge-row">
-      <span class="badge">Kantor: 10 × 13 m (Dinding Hebel)</span>
+      <span class="badge">Kantor: 10 × 13 m + Plang Atap Segitiga</span>
       <span class="badge">Kanopi Parkir: 4 × 4 m</span>
       <span class="badge">24 Pancang + Cakar Ayam 1,5×1,5m</span>
       <span class="badge" id="view-mode-badge">Mode: 3D Perspektif</span>
@@ -198,7 +198,7 @@
       <div>
         <div class="section-title">Visibilitas Komponen</div>
         <label class="toggle-item">
-          <span>Logo & Signage PT Riau Andalan Jaya</span>
+          <span>Blok Plang Modern & Signage</span>
           <input type="checkbox" id="chk-signage" checked onchange="toggleLayer('signage', this.checked)" />
         </label>
         <label class="toggle-item">
@@ -256,7 +256,7 @@
       <div>
         <div class="section-title">Spesifikasi Teknis Terkini</div>
         <div class="spec-box">
-          • <strong>Kantor & Kanopi:</strong> Kantor <strong>10,00 m × 13,00 m</strong> (Z: +5,00 m s/d -5,00 m) dengan dinding Hebel biasa (tanpa rolling door) + <strong>kanopi parkir 4,00 m × 4,00 m</strong> di depan.<br/>
+          • <strong>Fasad & Blok Plang:</strong> Blok plang perusahaan bergaya modern terpasang di depan atap segitiga kantor <strong>10,00 m × 13,00 m</strong>, dinding bata ringan Hebel biasa, serta <strong>kanopi parkir 4,00 m × 4,00 m</strong> di depan.<br/>
           • <strong>Workshop:</strong> <strong>13,00 m × 60,00 m</strong> (Z: -5,00 m s/d -65,00 m), dinding 7,00 m (1m Hebel + 6m Spandek), nok +12,00 m, tanpa kolom gable, 2 pintu kiri & 2 kanan, jendela geser, belakang tertutup.<br/>
           • <strong>Pondasi:</strong> 34 cakar ayam <strong>1,50 × 1,50 m</strong>, <strong>24 tiang pancang 24,00 m</strong> (6 titik kantor + 18 titik workshop), pedestal WS <strong>1,00 m</strong> dari tanah.
         </div>
@@ -274,7 +274,7 @@
         <button class="btn-step" onclick="setProgress4D(100)">100% Selesai</button>
       </div>
       <div>
-        <span class="phase-readout" id="phase-title">Tahap 7/7: Logo, Signage & Serah Terima (100%)</span>
+        <span class="phase-readout" id="phase-title">Tahap 7/7: Blok Plang Modern & Serah Terima (100%)</span>
         <span class="phase-sub" id="phase-week">• Minggu ke-14</span>
       </div>
     </div>
@@ -286,7 +286,7 @@
       <div class="phase-pill" onclick="jumpToPhase(3)">4. Rangka WF 250</div>
       <div class="phase-pill" onclick="jumpToPhase(4)">5. Dinding 7m & Pintu</div>
       <div class="phase-pill" onclick="jumpToPhase(5)">6. Atap (+12m) & Kanopi</div>
-      <div class="phase-pill" onclick="jumpToPhase(6)">7. Logo & Finishing</div>
+      <div class="phase-pill" onclick="jumpToPhase(6)">7. Blok Plang & Finishing</div>
     </div>
   </div>
 
@@ -303,7 +303,7 @@
     </div>
     <div class="view-bar">
       <span class="bar-tag">3D:</span>
-      <button class="cam-btn active" id="btn-ref" onclick="setCameraView('ref', this)">Depan & Kanopi</button>
+      <button class="cam-btn active" id="btn-ref" onclick="setCameraView('ref', this)">Depan & Plang</button>
       <button class="cam-btn" id="btn-aerial" onclick="setCameraView('aerial', this)">Utuh (70m)</button>
       <button class="cam-btn" id="btn-side_r" onclick="setCameraView('side_r', this)">Kanan 3D</button>
       <button class="cam-btn" id="btn-side_l" onclick="setCameraView('side_l', this)">Kiri 3D</button>
@@ -330,7 +330,7 @@
 
     const baseOrthoSize = 84;
     const perspCam = new THREE.PerspectiveCamera(45, getAspect(), 0.2, 600);
-    perspCam.position.set(-19.5, 11.0, 24.5);
+    perspCam.position.set(-18.5, 11.2, 23.0);
 
     const orthoCam = new THREE.OrthographicCamera(
       (-baseOrthoSize * getAspect()) / 2,
@@ -354,7 +354,7 @@
     const controls = new THREE.OrbitControls(activeCamera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(0, 4.2, -5.0);
+    controls.target.set(0, 5.2, 2.0);
 
     // Clipping Planes
     const clipPlaneX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 20);
@@ -381,7 +381,7 @@
     dirLight.shadow.bias = -0.0005;
     scene.add(dirLight);
 
-    // --- 3. PROCEDURAL TEXTURES & COMPANY LOGO ---
+    // --- 3. PROCEDURAL TEXTURES & MODERN COMPANY SIGNAGE BLOCK ---
     function roundRectPath(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -446,46 +446,61 @@
       ctx.restore();
     }
 
-    function createFacadeSignageTexture() {
+    function createModernGableSignageTexture() {
       const c = document.createElement('canvas');
       c.width = 2048;
       c.height = 512;
       const ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, c.width, c.height);
 
-      const logoRadius = 175;
-      const logoX = 250;
+      // Modern dark charcoal architectural panel background
+      const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(0.55, '#1e293b');
+      grad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Sleek modern accent bar along top & bottom
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(0, 0, c.width, 14);
+      ctx.fillStyle = '#65b32e';
+      ctx.fillRect(0, c.height - 14, c.width * 0.5, 14);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(c.width * 0.5, c.height - 14, c.width * 0.5, 14);
+
+      const logoRadius = 152;
+      const logoX = 255;
       const logoY = 256;
 
       ctx.beginPath();
-      ctx.arc(logoX, logoY, logoRadius + 18, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.arc(logoX, logoY, logoRadius + 16, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
       ctx.fill();
 
       drawCompanyLogoVector(ctx, logoX, logoY, logoRadius);
 
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(480, 105, 6, 302);
+      // Vertical divider
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(465, 95, 5, 322);
 
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
 
-      ctx.fillStyle = '#e60000';
-      ctx.font = '800 54px "Segoe UI", Arial, sans-serif';
-      ctx.fillText('PT', 530, 175);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '800 36px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('PT', 512, 142);
 
-      ctx.fillStyle = '#65b32e';
-      ctx.fillRect(615, 152, 95, 12);
-      ctx.fillStyle = '#07377a';
-      ctx.fillRect(720, 152, 220, 12);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 28px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('HEAD OFFICE & INDUSTRIAL WORKSHOP', 575, 140);
 
-      ctx.fillStyle = '#07377a';
-      ctx.font = '900 116px "Segoe UI", Arial, sans-serif';
-      ctx.fillText('RIAU ANDALAN JAYA', 526, 295);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 112px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('RIAU ANDALAN JAYA', 510, 286);
 
-      ctx.fillStyle = '#334155';
-      ctx.font = '700 42px "Segoe UI", Arial, sans-serif';
-      ctx.fillText('GENERAL CONTRACTOR • ENGINEERING • SUPPLIER', 530, 368);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 36px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('GENERAL CONTRACTOR  •  CIVIL & STEEL ENGINEERING  •  SUPPLIER', 514, 368);
 
       const tex = new THREE.CanvasTexture(c);
       tex.anisotropy = 8;
@@ -498,32 +513,37 @@
       c.height = 1024;
       const ctx = c.getContext('2d');
 
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = '#0f172a';
       ctx.fillRect(0, 0, c.width, c.height);
 
-      ctx.fillStyle = '#07377a';
-      ctx.fillRect(0, 0, c.width, 36);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(0, 0, c.width, 24);
 
-      drawCompanyLogoVector(ctx, 256, 260, 155);
+      ctx.beginPath();
+      ctx.arc(256, 260, 162, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      drawCompanyLogoVector(ctx, 256, 260, 148);
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#e60000';
-      ctx.font = '800 34px "Segoe UI", Arial, sans-serif';
-      ctx.fillText('PT', 256, 485);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '800 32px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('PT', 256, 488);
 
-      ctx.fillStyle = '#07377a';
+      ctx.fillStyle = '#ffffff';
       ctx.font = '900 48px "Segoe UI", Arial, sans-serif';
-      ctx.fillText('RIAU ANDALAN', 256, 548);
-      ctx.fillText('JAYA', 256, 604);
+      ctx.fillText('RIAU ANDALAN', 256, 550);
+      ctx.fillText('JAYA', 256, 606);
 
       ctx.fillStyle = '#65b32e';
-      ctx.fillRect(96, 636, 155, 10);
-      ctx.fillStyle = '#e60000';
-      ctx.fillRect(261, 636, 155, 10);
+      ctx.fillRect(96, 638, 155, 8);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(261, 638, 155, 8);
 
-      ctx.fillStyle = '#475569';
-      ctx.font = '700 24px "Segoe UI", Arial, sans-serif';
-      ctx.fillText('HEAD OFFICE & WORKSHOP', 256, 690);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 22px "Segoe UI", Arial, sans-serif';
+      ctx.fillText('HEAD OFFICE & WORKSHOP', 256, 692);
 
       const tex = new THREE.CanvasTexture(c);
       tex.anisotropy = 8;
@@ -685,6 +705,8 @@
     const matWorkshopCladding = new THREE.MeshStandardMaterial({ map: createWorkshopWallCladdingTexture(), roughness: 0.52, metalness: 0.28, clippingPlanes: activeClips });
     const matMosaic = new THREE.MeshStandardMaterial({ map: createMosaicTexture(), roughness: 0.5, clippingPlanes: activeClips });
     const matDarkFrame = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.35, clippingPlanes: activeClips });
+    const matModernCharcoal = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.42, metalness: 0.45, clippingPlanes: activeClips });
+    const matModernTrim = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.5, clippingPlanes: activeClips });
     const matWF250 = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.38, metalness: 0.68, clippingPlanes: activeClips });
     const matPedestalWS = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.75, clippingPlanes: activeClips });
     const matSteelTruss = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.42, metalness: 0.6, clippingPlanes: activeClips });
@@ -779,9 +801,6 @@
       return geo;
     }
 
-    // Office = 10m depth (Z: -5.00 to +5.00, center 0.00), 13m width (X: -6.50 to +6.50)
-    // Workshop = 13m width x 60m length (Z: -5.00 to -65.00, center -35.00)
-    // Total length = 70m (Z: -65.00 to +5.00, center -30.00)
     const OFFICE_Z_FRONT = 5.00;
     const OFFICE_Z_MID = 0.00;
     const OFFICE_Z_BACK = -5.00;
@@ -1035,7 +1054,7 @@
       addBox(g4d.wallsDoorsWin, 0.26, 0.22, 4.68, xSide, 4.75, zCenter, matDarkFrame);
     }
 
-    // --- 10. WALLS = 7.00m | OFFICE 10x13m FULL HEBEL (NO ROLLING DOOR) + CANOPY 4x4m | WORKSHOP 1m HEBEL + 6m SPANDEK ---
+    // --- 10. WALLS = 7.00m | OFFICE 10x13m FULL HEBEL + CANOPY 4x4m | WORKSHOP 1m HEBEL + 6m SPANDEK ---
     function buildFacade() {
       addBox(g4d.wallsDoorsWin, 7.3, 0.16, 1.1, -2.85, 0.08, 5.45, matParapetWhite);
 
@@ -1063,7 +1082,7 @@
       addBox(g4d.wallsDoorsWin, 7.6, 0.72, 0.28, -2.75, 6.64, 4.98, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 4.4, 0.36, 0.06, -2.1, 6.66, 5.13, matMosaic);
 
-      // Right Front Office: ORDINARY HEBEL WALL (Rolling door replaced with normal Hebel wall + windows)
+      // Right Front Office: ORDINARY HEBEL WALL + WINDOWS
       addBox(g4d.wallsDoorsWin, 5.5, 7.00, 0.25, 3.75, 3.50, 4.95, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 2.2, 1.35, 0.08, 4.15, 1.65, 5.05, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 4.15, 2.33, 5.07, matDarkFrame);
@@ -1144,35 +1163,52 @@
       addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
     }
 
-    // --- 11. COMPANY LOGO & SIGNAGE ---
+    // --- 11. MODERN SIGNAGE BLOCK IN FRONT OF TRIANGULAR GABLE ROOF ---
     function buildCompanySignage() {
-      const signTex = createFacadeSignageTexture();
+      // Modern architectural signage block positioned cleanly in front of the front triangular gable (Z = +5.48m, Y = +8.85m)
+      const blockW = 8.40;
+      const blockH = 2.05;
+      const blockD = 0.42;
+      const blockX = 0.00;
+      const blockY = 8.85;
+      const blockZ = OFFICE_Z_FRONT + 0.48;
+
+      // Twin dark architectural support brackets anchoring the sign block in front of the triangular gable
+      addBox(groups.signage, 0.22, 1.85, 0.48, -2.65, 7.95, OFFICE_Z_FRONT + 0.25, matModernCharcoal);
+      addBox(groups.signage, 0.22, 1.85, 0.48, 2.65, 7.95, OFFICE_Z_FRONT + 0.25, matModernCharcoal);
+
+      // Main modern charcoal fascia block
+      addBox(groups.signage, blockW, blockH, blockD, blockX, blockY, blockZ, matModernCharcoal);
+      // Outer metallic border frame & modern cyan accent strip
+      addBox(groups.signage, blockW + 0.14, 0.08, blockD + 0.08, blockX, blockY + blockH / 2 + 0.04, blockZ, matModernTrim);
+      addBox(groups.signage, blockW + 0.14, 0.08, blockD + 0.08, blockX, blockY - blockH / 2 - 0.04, blockZ, matModernCharcoal);
+      addBox(groups.signage, 0.08, blockH + 0.14, blockD + 0.08, blockX - blockW / 2 - 0.04, blockY, blockZ, matModernCharcoal);
+      addBox(groups.signage, 0.08, blockH + 0.14, blockD + 0.08, blockX + blockW / 2 + 0.04, blockY, blockZ, matModernCharcoal);
+
+      const signTex = createModernGableSignageTexture();
       const signMat = new THREE.MeshStandardMaterial({
         map: signTex,
-        transparent: true,
-        roughness: 0.35,
-        metalness: 0.15,
+        roughness: 0.3,
+        metalness: 0.2,
         clippingPlanes: activeClips
       });
 
-      addBox(groups.signage, 5.15, 1.18, 0.06, 3.75, 6.35, 5.10, matDarkFrame);
-      addBox(groups.signage, 5.05, 1.10, 0.04, 3.75, 6.35, 5.13, matParapetWhite);
-
-      const signPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.0, 1.12), signMat);
-      signPlane.position.set(3.75, 6.35, 5.165);
+      const signPlane = new THREE.Mesh(new THREE.PlaneGeometry(blockW - 0.16, blockH - 0.16), signMat);
+      signPlane.position.set(blockX, blockY, blockZ + blockD / 2 + 0.015);
       groups.signage.add(signPlane);
 
+      // Standing Monument Sign near front yard
       const monumentTex = createMonumentSignTexture();
       const monumentMat = new THREE.MeshStandardMaterial({
         map: monumentTex,
-        roughness: 0.4,
-        metalness: 0.1
+        roughness: 0.35,
+        metalness: 0.2
       });
 
-      addBox(groups.signage, 1.65, 0.45, 0.55, 8.2, 0.225, 7.5, matDarkFrame);
-      addBox(groups.signage, 1.4, 2.8, 0.32, 8.2, 1.85, 7.5, matParapetWhite);
-      addBox(groups.signage, 0.08, 2.85, 0.38, 7.48, 1.87, 7.5, matDarkFrame);
-      addBox(groups.signage, 0.08, 2.85, 0.38, 8.92, 1.87, 7.5, matDarkFrame);
+      addBox(groups.signage, 1.65, 0.45, 0.55, 8.2, 0.225, 7.5, matModernCharcoal);
+      addBox(groups.signage, 1.4, 2.8, 0.32, 8.2, 1.85, 7.5, matModernCharcoal);
+      addBox(groups.signage, 0.08, 2.85, 0.38, 7.48, 1.87, 7.5, matModernTrim);
+      addBox(groups.signage, 0.08, 2.85, 0.38, 8.92, 1.87, 7.5, matModernTrim);
 
       const frontPylonFace = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.72), monumentMat);
       frontPylonFace.position.set(8.2, 1.85, 7.67);
@@ -1348,7 +1384,7 @@
       { min: 48, max: 66, label: 'Tahap 4/7: Erection Kolom & Rafter WF 250 + Gording', week: 'Minggu ke-8 s/d 10' },
       { min: 66, max: 82, label: 'Tahap 5/7: Dinding 7m, 4 Pintu & Jendela Geser Workshop', week: 'Minggu ke-11 s/d 12' },
       { min: 82, max: 93, label: 'Tahap 6/7: Atap Spandek (+12,0m) & Kanopi Parkir 4×4m', week: 'Minggu ke-13' },
-      { min: 93, max: 100, label: 'Tahap 7/7: Logo PT Riau Andalan Jaya & Finishing', week: 'Minggu ke-14' }
+      { min: 93, max: 100, label: 'Tahap 7/7: Blok Plang Modern & Serah Terima', week: 'Minggu ke-14' }
     ];
 
     let progress4D = 100;
@@ -1457,7 +1493,7 @@
       '2d_left':        { modeLabel: 'Mode: Tampak Samping Kiri (2D)',ortho: true,  zoom: 1.05, pos: [-140.0, 6.0, -30.0], target: [0.0, 6.0, -30.0],   pondasiOnly: false },
       '2d_right':       { modeLabel: 'Mode: Tampak Samping Kanan (2D)',ortho:true,  zoom: 1.05, pos: [140.0, 6.0, -30.0],  target: [0.0, 6.0, -30.0],   pondasiOnly: false },
       'pondasi_points': { modeLabel: 'Mode: Tampak Titik Pondasi',    ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],   target: [0.0, 0.0, -30.0],   pondasiOnly: true  },
-      ref:              { modeLabel: 'Mode: 3D Depan & Kanopi 4×4m', ortho: false, zoom: 1.0,  pos: [-19.5, 11.0, 24.5],  target: [0.0, 4.2, -5.0],    pondasiOnly: false },
+      ref:              { modeLabel: 'Mode: 3D Depan & Plang Modern', ortho: false, zoom: 1.0,  pos: [-18.5, 11.2, 23.0],  target: [0.0, 5.2, 2.0],     pondasiOnly: false },
       aerial:           { modeLabel: 'Mode: 3D Perspektif Utuh (70m)',ortho: false, zoom: 1.0,  pos: [43.0, 28.0, 12.0],   target: [0.0, 4.0, -30.0],   pondasiOnly: false },
       side_r:           { modeLabel: 'Mode: 3D Samping Kanan',        ortho: false, zoom: 1.0,  pos: [44.0, 8.5, -35.0],   target: [0.0, 3.8, -35.0],   pondasiOnly: false },
       side_l:           { modeLabel: 'Mode: 3D Samping Kiri',         ortho: false, zoom: 1.0,  pos: [-44.0, 8.5, -35.0],  target: [0.0, 3.8, -35.0],   pondasiOnly: false },
