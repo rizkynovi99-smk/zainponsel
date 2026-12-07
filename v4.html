@@ -188,11 +188,11 @@
   <!-- [TAG: UI-HEADER-INFO] -->
   <div class="top-bar" id="top-bar">
     <h1>4D BIM & SITEPLAN (50×200m) — KANTOR (10×13m) + WORKSHOP WF 250 (13×60m)</h1>
-    <p>Lahan 50×200m | Pagar Panel Keliling &amp; Gerbang Kanan 10m | Jarak 12m Kiri &amp; 15m Belakang</p>
+    <p>Lahan 50×200m | Pagar Panel Keliling &amp; Gerbang Kanan 10m | Kanopi Pintu WS 10×1,5m</p>
     <div class="badge-row">
       <span class="badge">Lahan: 50 × 200 m (10.000 m²)</span>
       <span class="badge">Setback: 12m Kiri • 15m Belakang</span>
-      <span class="badge">Gerbang Depan Kanan: 10 m</span>
+      <span class="badge">Kanopi Pintu WS: 10 × 1,5 m</span>
       <span class="badge" id="view-mode-badge">Mode: 3D Perspektif</span>
     </div>
   </div>
@@ -228,7 +228,7 @@
           <input type="checkbox" id="chk-truss" checked onchange="toggleLayer('truss', this.checked)" />
         </label>
         <label class="toggle-item">
-          <span>Dinding 7m, Fasad, Pintu & Jendela</span>
+          <span>Dinding 7m, Kanopi 10×1,5m & Pintu</span>
           <input type="checkbox" id="chk-facade" checked onchange="toggleLayer('facade', this.checked)" />
         </label>
         <label class="toggle-item">
@@ -274,9 +274,9 @@
       <div>
         <div class="section-title">Spesifikasi Siteplan & Bangunan</div>
         <div class="spec-box">
-          • <strong>Lahan & Pagar Panel Keliling:</strong> Lebar <strong>50,00 m</strong> (X: -25,0m s/d +25,0m) × Panjang <strong>200,00 m</strong> (Z: -80,0m s/d +120,0m), dilengkapi pintu gerbang depan posisi kanan lebar <strong>10,00 m</strong>.<br/>
-          • <strong>Posisi Bangunan:</strong> Jarak <strong>12,00 m</strong> dari pagar kiri (dinding luar kiri di X = -13,0m, as tengah X = -6,5m) dan <strong>15,00 m</strong> dari pagar belakang (dinding belakang WS di Z = -65,0m, fasad depan kantor di Z = +5,0m).<br/>
-          • <strong>Pedestal & Pintu:</strong> Pedestal beton <strong>0,50 × 0,50 m</strong> tinggi <strong>1,00 m</strong>, 24 tiang pancang, pintu potong 2 geser kanan–kiri, dan jendela samping kantor Lt. 1 &amp; Lt. 2.
+          • <strong>Kanopi Pintu Workshop:</strong> Ukuran <strong>10,00 m × 1,50 m</strong> di atas setiap pintu masuk workshop (sisi kiri &amp; kanan, Z = -20,00 m &amp; -50,00 m) pada elevasi Y = 4,68 m.<br/>
+          • <strong>Lahan & Pagar Panel Keliling:</strong> Lebar <strong>50,00 m</strong> × Panjang <strong>200,00 m</strong> dengan pintu gerbang depan posisi kanan lebar <strong>10,00 m</strong>.<br/>
+          • <strong>Posisi Bangunan:</strong> Jarak <strong>12,00 m</strong> dari pagar kiri dan <strong>15,00 m</strong> dari pagar belakang.
         </div>
       </div>
     </div>
@@ -305,7 +305,7 @@
       <div class="phase-pill" onclick="jumpToPhase(1)">2. Cakar Ayam & Pedestal</div>
       <div class="phase-pill" onclick="jumpToPhase(2)">3. Beton Kantor & Lantai</div>
       <div class="phase-pill" onclick="jumpToPhase(3)">4. Rangka WF 250</div>
-      <div class="phase-pill" onclick="jumpToPhase(4)">5. Dinding 7m & Pintu</div>
+      <div class="phase-pill" onclick="jumpToPhase(4)">5. Dinding 7m & Kanopi</div>
       <div class="phase-pill" onclick="jumpToPhase(5)">6. Atap (+12m) & Kanopi</div>
       <div class="phase-pill" onclick="jumpToPhase(6)">7. Blok Plang & Finishing</div>
     </div>
@@ -349,22 +349,16 @@
     // =========================================================================
     // [TAG: SEC-01-COORDINATE-SYSTEM-50X200] — Pusat Koordinat Lahan & Bangunan
     // =========================================================================
-    // Lahan: Lebar 50.00 m (X: -25.00 s/d +25.00), Panjang 200.00 m (Z: -80.00 s/d +120.00)
     const SITE_WIDTH_X = 50.00;
     const SITE_LEN_Z = 200.00;
     const SITE_X_LEFT = -25.00;
     const SITE_X_RIGHT = 25.00;
     const SITE_Z_BACK = -80.00;
     const SITE_Z_FRONT = 120.00;
-    const SITE_Z_CENTER = (SITE_Z_BACK + SITE_Z_FRONT) / 2; // +20.00
+    const SITE_Z_CENTER = (SITE_Z_BACK + SITE_Z_FRONT) / 2;
 
-    // Setback Bangunan:
-    // - 12.00 m dari pagar kiri (-25.00 + 12.00 = -13.00 m dinding luar kiri -> as tengah X = -6.50 m)
-    // - 15.00 m dari pagar belakang (-80.00 + 15.00 = -65.00 m dinding belakang WS -> fasad depan di Z = +5.00 m)
     const BLDG_CX = -6.50;
-    const BLDG_HALF_W = 6.50; // Lebar bangunan 13.00 m (X: -13.00 s/d 0.00)
-    const BLDG_X_LEFT = BLDG_CX - BLDG_HALF_W;   // -13.00 m
-    const BLDG_X_RIGHT = BLDG_CX + BLDG_HALF_W;  //   0.00 m
+    const BLDG_HALF_W = 6.50;
 
     const OFFICE_Z_FRONT = 5.00;
     const OFFICE_Z_MID = 0.00;
@@ -375,11 +369,10 @@
     const TOTAL_Z_CENTER = -30.00;
     const TOTAL_Z_LEN = 70.00;
 
-    // Gerbang Depan Posisi Kanan Lebar 10.00 m (X: +14.00 s/d +24.00 di Z = +120.00)
     const GATE_WIDTH = 10.00;
     const GATE_X_RIGHT = 24.00;
-    const GATE_X_LEFT = GATE_X_RIGHT - GATE_WIDTH; // +14.00
-    const GATE_CX = (GATE_X_LEFT + GATE_X_RIGHT) / 2; // +19.00
+    const GATE_X_LEFT = GATE_X_RIGHT - GATE_WIDTH;
+    const GATE_CX = (GATE_X_LEFT + GATE_X_RIGHT) / 2;
 
     // =========================================================================
     // [TAG: SEC-01A-SCENE-CAMERA-RENDERER]
@@ -788,6 +781,7 @@
     const matPedestalWS = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.75, clippingPlanes: activeClips });
     const matSteelTruss = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.42, metalness: 0.6, clippingPlanes: activeClips });
     const matRoofSheetWS = new THREE.MeshStandardMaterial({ map: createCorrugatedRoofTexture(14, 64), roughness: 0.45, metalness: 0.4, side: THREE.DoubleSide, clippingPlanes: activeClips });
+    const matDoorCanopyRoof = new THREE.MeshStandardMaterial({ map: createCorrugatedRoofTexture(4, 18), roughness: 0.42, metalness: 0.45, side: THREE.DoubleSide, clippingPlanes: activeClips });
     const matGlass = new THREE.MeshPhysicalMaterial({
       color: 0xbae6fd, transparent: true, opacity: 0.48, roughness: 0.1, metalness: 0.1,
       side: THREE.DoubleSide, clippingPlanes: activeClips
@@ -880,15 +874,13 @@
       return geo;
     }
 
-    // Grid Kolom Kantor digeser dengan BLDG_CX (-6.50m)
     const OFFICE_GRID_X = [BLDG_CX - 6.325, BLDG_CX - 2.80, BLDG_CX + 0.92, BLDG_CX + 6.325];
     const OFFICE_GRID_Z = [-5.00, 0.00, 4.80];
 
     // =========================================================================
-    // [TAG: SEC-06-SITE-50X200-PANEL-FENCE-GATE-10M] — Lahan 50x200m, Pagar Panel & Gerbang 10m
+    // [TAG: SEC-06-SITE-50X200-PANEL-FENCE-GATE-10M]
     // =========================================================================
     function buildSite() {
-      // Hamparan tanah lahan 50.00m x 200.00m (ditambah bahu jalan depan 12m untuk konteks luar gerbang)
       const yard = new THREE.Mesh(
         new THREE.BoxGeometry(SITE_WIDTH_X, 0.2, SITE_LEN_Z),
         new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 })
@@ -897,7 +889,6 @@
       yard.receiveShadow = true;
       groups.site.add(yard);
 
-      // Jalan raya luar di depan gerbang (Z = +120m s/d +132m)
       const publicRoad = new THREE.Mesh(
         new THREE.BoxGeometry(SITE_WIDTH_X + 12, 0.18, 12.0),
         new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85 })
@@ -906,14 +897,10 @@
       publicRoad.receiveShadow = true;
       groups.site.add(publicRoad);
 
-      // Perkerasan akses masuk dari Gerbang Kanan (lebar 10m) menuju halaman depan & samping workshop
       const roadMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.82 });
-      // Jalur masuk lurus dari gerbang kanan (Z: +120m s/d +10m)
       addBox(groups.site, 12.0, 0.03, 110.0, GATE_CX, 0.015, 65.0, roadMat, false, true);
-      // Area manuver & parkir depan kantor/workshop (Z: +5m s/d +26m, X: -14m s/d +24m)
       addBox(groups.site, 38.0, 0.03, 22.0, 5.0, 0.015, 16.0, roadMat, false, true);
 
-      // Lapisan tanah bawah bangunan untuk visual 24 pancang
       const soilUpper = new THREE.Mesh(
         new THREE.BoxGeometry(15.5, 12.0, 72.0),
         new THREE.MeshStandardMaterial({ color: 0x78350f, transparent: true, opacity: 0.14, depthWrite: false })
@@ -928,12 +915,10 @@
       soilLower.position.set(BLDG_CX, -19.0, TOTAL_Z_CENTER);
       groups.site.add(soilLower);
 
-      // [TAG: SITE-PRECAST-PANEL-FENCE] — Pagar Panel Beton Precast Keliling 50m x 200m (Tinggi 2.40m)
       const panelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.82 });
       const postMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
       const panelSeamMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
 
-      // 1. Pagar Kiri (X = -25.00m, Z: -80.00m s/d +120.00m, panjang 200m)
       addBox(groups.site, 0.14, 2.40, SITE_LEN_Z, SITE_X_LEFT, 1.20, SITE_Z_CENTER, panelMat);
       for (let z = SITE_Z_BACK; z <= SITE_Z_FRONT; z += 2.50) {
         addBox(groups.site, 0.24, 2.55, 0.24, SITE_X_LEFT, 1.275, z, postMat);
@@ -942,7 +927,6 @@
         addBox(groups.site, 0.16, 0.03, SITE_LEN_Z, SITE_X_LEFT, sy, SITE_Z_CENTER, panelSeamMat, false, false);
       });
 
-      // 2. Pagar Kanan (X = +25.00m, Z: -80.00m s/d +120.00m, panjang 200m)
       addBox(groups.site, 0.14, 2.40, SITE_LEN_Z, SITE_X_RIGHT, 1.20, SITE_Z_CENTER, panelMat);
       for (let z = SITE_Z_BACK; z <= SITE_Z_FRONT; z += 2.50) {
         addBox(groups.site, 0.24, 2.55, 0.24, SITE_X_RIGHT, 1.275, z, postMat);
@@ -951,7 +935,6 @@
         addBox(groups.site, 0.16, 0.03, SITE_LEN_Z, SITE_X_RIGHT, sy, SITE_Z_CENTER, panelSeamMat, false, false);
       });
 
-      // 3. Pagar Belakang (Z = -80.00m, X: -25.00m s/d +25.00m, lebar 50m)
       addBox(groups.site, SITE_WIDTH_X, 2.40, 0.14, 0, 1.20, SITE_Z_BACK, panelMat);
       for (let x = SITE_X_LEFT; x <= SITE_X_RIGHT; x += 2.50) {
         addBox(groups.site, 0.24, 2.55, 0.24, x, 1.275, SITE_Z_BACK, postMat);
@@ -960,10 +943,8 @@
         addBox(groups.site, SITE_WIDTH_X, 0.03, 0.16, 0, sy, SITE_Z_BACK, panelSeamMat, false, false);
       });
 
-      // 4. Pagar Depan (Z = +120.00m) dengan Bukaan Pintu Gerbang Posisi Kanan Lebar 10.00m (X: +14.00m s/d +24.00m)
-      // Ruas kiri pagar depan: X = -25.00m s/d +14.00m (panjang 39.00m)
-      const frontLeftLen = GATE_X_LEFT - SITE_X_LEFT; // 39.00m
-      const frontLeftCX = (SITE_X_LEFT + GATE_X_LEFT) / 2; // -5.50m
+      const frontLeftLen = GATE_X_LEFT - SITE_X_LEFT;
+      const frontLeftCX = (SITE_X_LEFT + GATE_X_LEFT) / 2;
       addBox(groups.site, frontLeftLen, 2.40, 0.14, frontLeftCX, 1.20, SITE_Z_FRONT, panelMat);
       for (let x = SITE_X_LEFT; x <= GATE_X_LEFT; x += 2.50) {
         addBox(groups.site, 0.24, 2.55, 0.24, x, 1.275, SITE_Z_FRONT, postMat);
@@ -972,19 +953,15 @@
         addBox(groups.site, frontLeftLen, 0.03, 0.16, frontLeftCX, sy, SITE_Z_FRONT, panelSeamMat, false, false);
       });
 
-      // Ruas ujung kanan pagar depan: X = +24.00m s/d +25.00m (panjang 1.00m)
       addBox(groups.site, 1.00, 2.40, 0.14, 24.50, 1.20, SITE_Z_FRONT, panelMat);
 
-      // [TAG: SITE-FRONT-GATE-10M] — Pilar & Pintu Gerbang Depan Kanan Lebar 10.00m
       const gateSteelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.65 });
       const gateAccentMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45, metalness: 0.4 });
-      // Pilar utama gerbang kiri & kanan
       addBox(groups.site, 0.65, 3.20, 0.65, GATE_X_LEFT, 1.60, SITE_Z_FRONT, postMat);
       addBox(groups.site, 0.78, 0.22, 0.78, GATE_X_LEFT, 3.25, SITE_Z_FRONT, gateSteelMat);
       addBox(groups.site, 0.65, 3.20, 0.65, GATE_X_RIGHT, 1.60, SITE_Z_FRONT, postMat);
       addBox(groups.site, 0.78, 0.22, 0.78, GATE_X_RIGHT, 3.25, SITE_Z_FRONT, gateSteelMat);
 
-      // Rangka 2 daun pintu gerbang geser/lipat lebar total 10.00m (masing-masing 4.85m, terbuka sebagian 40% untuk akses visual)
       const leafW = 4.60;
       [GATE_X_LEFT + 2.45, GATE_X_RIGHT - 2.45].forEach(lx => {
         addBox(groups.site, leafW, 0.12, 0.10, lx, 0.25, SITE_Z_FRONT + 0.18, gateSteelMat);
@@ -995,13 +972,11 @@
         }
       });
 
-      // Garis marka parkir di sebelah kiri depan kantor
       const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
       for (let i = 0; i < 4; i++) {
         addBox(groups.site, 0.12, 0.02, 4.8, BLDG_CX - 14.5 + i * 2.6, 0.02, 11.5, lineMat, false, false);
       }
 
-      // Tanaman hias depan kantor
       const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.8 });
       for (let i = 0; i < 7; i++) {
         const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32 + (i % 3) * 0.12), leafMat);
@@ -1010,9 +985,7 @@
         groups.site.add(bush);
       }
 
-      // [TAG: SITE-DIMENSION-MARKERS] — Penanda Jarak Setback 12m Kiri, 15m Belakang & Gerbang 10m
       const lineHelperMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
-      // Garis jarak 12m dari pagar kiri (-25m ke -13m)
       addBox(groups.site, 12.0, 0.05, 0.25, -19.0, 0.05, -20.0, lineHelperMat, false, false);
       const texSetbackLeft = createSiteAnnotationTexture('JARAK KIRI: 12,00 m', 'Pagar Kiri (-25m) ke Dinding (-13m)');
       const lblLeft = new THREE.Mesh(new THREE.PlaneGeometry(11.0, 3.4), new THREE.MeshBasicMaterial({ map: texSetbackLeft, transparent: true, side: THREE.DoubleSide }));
@@ -1020,7 +993,6 @@
       lblLeft.position.set(-19.0, 0.15, -16.5);
       groups.site.add(lblLeft);
 
-      // Garis jarak 15m dari pagar belakang (-80m ke -65m)
       addBox(groups.site, 0.25, 0.05, 15.0, BLDG_CX, 0.05, -72.5, lineHelperMat, false, false);
       const texSetbackBack = createSiteAnnotationTexture('JARAK BELAKANG: 15,00 m', 'Pagar Belakang (-80m) ke WS (-65m)');
       const lblBack = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 3.5), new THREE.MeshBasicMaterial({ map: texSetbackBack, transparent: true, side: THREE.DoubleSide }));
@@ -1028,7 +1000,6 @@
       lblBack.position.set(BLDG_CX + 7.2, 0.15, -72.5);
       groups.site.add(lblBack);
 
-      // Label Gerbang Depan Kanan 10m
       const texGate = createSiteAnnotationTexture('GERBANG KANAN: 10,00 m', 'Lahan Total: 50,00 m × 200,00 m');
       const lblGate = new THREE.Mesh(new THREE.PlaneGeometry(12.0, 3.6), new THREE.MeshBasicMaterial({ map: texGate, transparent: true, side: THREE.DoubleSide }));
       lblGate.rotation.x = -Math.PI / 2;
@@ -1236,6 +1207,35 @@
       addBox(g4d.wallsDoorsWin, 0.07, 0.05, panelWidth, xSide - signX * 0.02, yCenter - panelHeight / 2, backZ, matDarkFrame);
     }
 
+    // [TAG: HELPER-WS-DOOR-CANOPY-10X1.5M] — Kanopi 10,00 m (Z) × 1,50 m (X) di atas pintu masuk workshop
+    function addWorkshopDoorCanopy(xSide, zCenter) {
+      const signX = xSide < BLDG_CX ? -1 : 1; // arah menjorok keluar dinding workshop
+      const canopyLenZ = 10.00;
+      const canopyProjX = 1.50;
+      const canopyY = 4.68;
+
+      const xCenterCanopy = xSide + signX * (canopyProjX / 2 + 0.06);
+      const xOuterEdge = xSide + signX * (canopyProjX + 0.06);
+
+      // Penutup atap kanopi 10m x 1.5m
+      addBox(g4d.wallsDoorsWin, canopyProjX, 0.06, canopyLenZ, xCenterCanopy, canopyY + 0.05, zCenter, matDoorCanopyRoof);
+
+      // Rangka lisplank/fascia keliling kanopi
+      addBox(g4d.wallsDoorsWin, canopyProjX + 0.04, 0.14, 0.08, xCenterCanopy, canopyY, zCenter - canopyLenZ / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, canopyProjX + 0.04, 0.14, 0.08, xCenterCanopy, canopyY, zCenter + canopyLenZ / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 0.16, canopyLenZ + 0.08, xOuterEdge, canopyY - 0.01, zCenter, matDarkFrame);
+
+      // Bracket penyangga siku/horizontal di bawah kanopi
+      [-4.2, 0.0, 4.2].forEach(bz => {
+        const zPos = zCenter + bz;
+        addBox(g4d.wallsDoorsWin, canopyProjX - 0.06, 0.07, 0.07, xCenterCanopy, canopyY - 0.05, zPos, matDarkFrame);
+        const strut = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.65, 0.06), matDarkFrame);
+        strut.position.set(xSide + signX * (canopyProjX * 0.55), canopyY - 0.34, zPos);
+        strut.rotation.z = signX * (-Math.PI / 4);
+        g4d.wallsDoorsWin.add(strut);
+      });
+    }
+
     // [TAG: HELPER-WS-SPLIT-SLIDING-DOOR]
     function addSplitSlidingDoor(xSide, zCenter) {
       const signX = xSide < BLDG_CX ? 1 : -1;
@@ -1327,9 +1327,8 @@
       addBox(g4d.wallsDoorsWin, canopyW, 0.22, canopyD, canopyX, canopyY, canopyZ, matDarkFrame);
       addBox(g4d.wallsDoorsWin, canopyW + 0.16, 0.06, canopyD + 0.16, canopyX, canopyY + 0.13, canopyZ, matRoofSheetWS);
 
-      // Dinding luar kiri di X = -12.95m (outer face -13.06m -> ~12m dari pagar kiri -25.00m) dan kanan di X = -0.05m
-      const wallLeftX = BLDG_CX - 6.45;  // -12.95 m
-      const wallRightX = BLDG_CX + 6.45; //  -0.05 m
+      const wallLeftX = BLDG_CX - 6.45;
+      const wallRightX = BLDG_CX + 6.45;
 
       addBox(g4d.wallsDoorsWin, 0.22, 7.00, 10.0, wallLeftX, 3.50, OFFICE_Z_MID, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 0.22, 7.00, 10.0, wallRightX, 3.50, OFFICE_Z_MID, matHebelOffice);
@@ -1374,6 +1373,7 @@
         doorZs.forEach(dz => {
           addBox(g4d.wallsDoorsWin, 0.14, 2.40, 4.5, xSide, 5.80, dz, matWorkshopCladding);
           addSplitSlidingDoor(xSide, dz);
+          addWorkshopDoorCanopy(xSide, dz);
         });
 
         const slidingWinZs = [-14.0, -26.0, -38.0, -56.0];
@@ -1416,8 +1416,7 @@
         metalness: 0.1
       });
 
-      // Monumen Pylon di sebelah kanan depan kantor (X = +2.2m)
-      const pylonX = BLDG_CX + 8.7; // +2.20m
+      const pylonX = BLDG_CX + 8.7;
       addBox(groups.signage, 1.65, 0.45, 0.55, pylonX, 0.225, 7.5, matDarkFrame);
       addBox(groups.signage, 1.4, 2.8, 0.32, pylonX, 1.85, 7.5, matParapetWhite);
       addBox(groups.signage, 0.08, 2.85, 0.38, pylonX - 0.72, 1.87, 7.5, matDarkFrame);
@@ -1594,7 +1593,7 @@
       { min: 15, max: 30, label: 'Tahap 2/7: Cakar Ayam 1,5×1,5m & Pedestal 50×50cm (T: 1,0m)', week: 'Minggu ke-3 s/d 4' },
       { min: 30, max: 48, label: 'Tahap 3/7: Struktur Beton Kantor (7,0m) & Lantai Workshop', week: 'Minggu ke-5 s/d 7' },
       { min: 48, max: 66, label: 'Tahap 4/7: Erection Kolom & Rafter WF 250 + Gording', week: 'Minggu ke-8 s/d 10' },
-      { min: 66, max: 82, label: 'Tahap 5/7: Dinding 7m, Pintu Geser Potong 2 & Jendela', week: 'Minggu ke-11 s/d 12' },
+      { min: 66, max: 82, label: 'Tahap 5/7: Dinding 7m, Kanopi 10×1,5m & Pintu Geser', week: 'Minggu ke-11 s/d 12' },
       { min: 82, max: 93, label: 'Tahap 6/7: Atap Spandek (+12,0m) & Kanopi Parkir 4×4m', week: 'Minggu ke-13' },
       { min: 93, max: 100, label: 'Tahap 7/7: Blok Plang Fasad & Serah Terima', week: 'Minggu ke-14' }
     ];
