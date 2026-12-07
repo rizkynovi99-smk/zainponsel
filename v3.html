@@ -20,12 +20,12 @@
     body { overflow: hidden; background: #cfe2f3; color: var(--text); user-select: none; }
     #canvas-container { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
 
-    /* Top Header */
+    /* [TAG: CSS-TOP-BAR] */
     .top-bar {
       position: fixed; top: 14px; left: 14px; z-index: 20;
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow);
-      backdrop-filter: blur(8px); max-width: 635px;
+      backdrop-filter: blur(8px); max-width: 600px;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .top-bar h1 { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: 0.2px; }
@@ -36,10 +36,10 @@
       background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
     }
 
-    /* Master Hide/Show Button */
+    /* [TAG: CSS-MASTER-TOGGLE] */
     .master-toggle {
       position: fixed; top: 14px; right: 14px; z-index: 30;
-      display: flex; gap: 8px;
+      display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px;
     }
     .btn-master {
       background: var(--primary); color: #fff; border: none;
@@ -51,13 +51,16 @@
     .btn-secondary {
       background: var(--panel); color: #0f172a; border: 1px solid var(--border);
       border-radius: 8px; padding: 9px 12px; font-size: 12.5px; font-weight: 600;
-      cursor: pointer; box-shadow: var(--shadow);
+      cursor: pointer; box-shadow: var(--shadow); transition: all 0.2s;
     }
     .btn-secondary:hover { background: #f8fafc; }
+    .btn-secondary.active-pill {
+      background: #dbeafe; color: #1e40af; border-color: #93c5fd;
+    }
 
-    /* Left Control Drawer */
+    /* [TAG: CSS-LEFT-CONTROL-PANEL] */
     .control-panel {
-      position: fixed; top: 96px; left: 14px; bottom: 172px; width: 318px; z-index: 20;
+      position: fixed; top: 96px; left: 14px; bottom: 205px; width: 318px; z-index: 20;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       box-shadow: var(--shadow); backdrop-filter: blur(8px);
       display: flex; flex-direction: column; overflow: hidden;
@@ -93,18 +96,24 @@
     }
     .spec-box strong { color: #0f172a; }
 
-    /* 4D Timeline Bar */
+    /* [TAG: CSS-4D-TIMELINE-BAR] — Dinaikkan ke bottom: 118px & mendukung mode collapsed (Hide/Show) */
     .timeline-bar {
-      position: fixed; bottom: 98px; left: 50%; transform: translateX(-50%); z-index: 22;
+      position: fixed; bottom: 118px; left: 50%; transform: translateX(-50%); z-index: 22;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       padding: 8px 14px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
       width: min(820px, 96vw); transition: opacity 0.25s ease, transform 0.25s ease;
     }
+    .timeline-bar.collapsed {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+    }
     .timeline-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-bottom: 5px; flex-wrap: wrap;
     }
     .timeline-controls { display: flex; align-items: center; gap: 5px; }
+    .timeline-status-wrap { display: flex; align-items: center; gap: 8px; }
     .btn-play {
       background: var(--primary); color: #fff; border: none; border-radius: 6px;
       padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
@@ -115,6 +124,11 @@
       padding: 5px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
     .btn-step:hover { background: #e2e8f0; }
+    .btn-hide-4d {
+      background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px;
+      padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .btn-hide-4d:hover { background: #fecaca; }
     .phase-readout { font-size: 12px; font-weight: 700; color: #0f172a; }
     .phase-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
     .timeline-slider { width: 100%; accent-color: var(--primary); cursor: pointer; }
@@ -129,7 +143,7 @@
     .phase-pill.done { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
     .phase-pill.current { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Bottom View Bars */
+    /* [TAG: CSS-BOTTOM-VIEW-BARS] */
     .bottom-stack {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 20;
       display: flex; flex-direction: column; align-items: center; gap: 5px;
@@ -158,7 +172,8 @@
     body.ui-hidden .control-panel,
     body.ui-hidden .timeline-bar,
     body.ui-hidden .bottom-stack,
-    body.ui-hidden #btn-drawer-toggle {
+    body.ui-hidden #btn-drawer-toggle,
+    body.ui-hidden #btn-4d-toggle {
       opacity: 0 !important;
       pointer-events: none !important;
     }
@@ -180,9 +195,10 @@
     </div>
   </div>
 
-  <!-- [TAG: UI-MASTER-TOGGLE] -->
+  <!-- [TAG: UI-MASTER-TOGGLE] — Tombol Hide/Show Panel Layer, Timeline 4D, dan Semua Menu -->
   <div class="master-toggle">
-    <button class="btn-secondary" id="btn-drawer-toggle" onclick="toggleDrawer()">Panel Layer</button>
+    <button class="btn-secondary active-pill" id="btn-4d-toggle" onclick="toggle4DPanel()">Timeline 4D</button>
+    <button class="btn-secondary active-pill" id="btn-drawer-toggle" onclick="toggleDrawer()">Panel Layer</button>
     <button class="btn-master" id="btn-master-ui" onclick="toggleAllUI()">
       <span id="ui-icon">👁️</span> <span id="ui-text">Sembunyikan Menu</span>
     </button>
@@ -264,7 +280,7 @@
     </div>
   </aside>
 
-  <!-- [TAG: UI-4D-TIMELINE] -->
+  <!-- [TAG: UI-4D-TIMELINE] — Panel Timeline 4D dengan Tombol Hide/Show -->
   <div class="timeline-bar" id="timeline-bar">
     <div class="timeline-top">
       <div class="timeline-controls">
@@ -273,9 +289,12 @@
         <button class="btn-step" onclick="stepPhase(1)">Tahap ▶</button>
         <button class="btn-step" onclick="setProgress4D(100)">100% Selesai</button>
       </div>
-      <div>
-        <span class="phase-readout" id="phase-title">Tahap 7/7: Blok Plang Fasad & Serah Terima (100%)</span>
-        <span class="phase-sub" id="phase-week">• Minggu ke-14</span>
+      <div class="timeline-status-wrap">
+        <div>
+          <span class="phase-readout" id="phase-title">Tahap 7/7: Blok Plang Fasad & Serah Terima (100%)</span>
+          <span class="phase-sub" id="phase-week">• Minggu ke-14</span>
+        </div>
+        <button class="btn-hide-4d" onclick="toggle4DPanel()" title="Sembunyikan Panel 4D">Sembunyikan ✕</button>
       </div>
     </div>
     <input type="range" class="timeline-slider" id="slider-4d" min="0" max="100" value="100" oninput="setProgress4D(this.value)" />
@@ -793,8 +812,6 @@
     }
 
     // [TAG: GRID-KANTOR-BEBAS-JENDELA] — Koordinat Kolom Beton Kantor Diselaraskan dengan Fasad
-    // X = -6.325 (bingkai kiri), -2.80 (mullion tengah curtain wall), +0.92 (kolom pembatas tengah-kanan), +6.325 (bingkai kanan)
-    // Z = -5.00 (belakang kantor), 0.00 (tengah kantor), +5.00 (depan kantor, mundur sedikit di Z=4.82 agar tidak menonjol keluar kaca)
     const OFFICE_GRID_X = [-6.325, -2.80, 0.92, 6.325];
     const OFFICE_GRID_Z = [-5.00, 0.00, 4.80];
 
@@ -970,8 +987,7 @@
     // [TAG: SEC-08-OFFICE-CONCRETE-FRAME] — Rangka Beton Kantor (Bebas Jendela)
     // =========================================================================
     function buildStructure() {
-      // [TAG: STRUCT-OFFICE-COLUMNS] — Kolom Beton Utama 35x35cm Tinggi 7.00m (Y: 0.00 s/d 7.00m)
-      // Posisi X = [-6.325, -2.80, 0.92, 6.325] tepat di belakang pembatas kaca/dinding (tidak memotong kaca jendela)
+      // [TAG: STRUCT-OFFICE-COLUMNS] — Kolom Beton Utama 32x32cm Tinggi 7.00m (Y: 0.00 s/d 7.00m)
       OFFICE_GRID_X.forEach(x => {
         OFFICE_GRID_Z.forEach(z => {
           addBox(g4d.officeConcrete, 0.32, 7.0, 0.32, x, 3.5, z, matStructure);
@@ -982,16 +998,14 @@
       addBox(g4d.officeConcrete, 13.0, 0.15, 10.0, 0, 0.075, OFFICE_Z_MID, matStructure);
 
       // [TAG: STRUCT-OFFICE-BEAM-L2] — Balok Lantai 2 (Y = 3.15m s/d 3.55m, center Y = 3.35m)
-      // Catatan: Jendela Lt.1 di bawah Y=2.35m & Jendela Lt.2 di atas Y=4.60m -> 100% bebas balok
       OFFICE_GRID_Z.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.40, 0.24, 0, 3.35, z, matStructure));
       OFFICE_GRID_X.forEach(x => addBox(g4d.officeConcrete, 0.24, 0.40, 9.8, x, 3.35, -0.10, matStructure));
 
-      // [TAG: STRUCT-OFFICE-SLAB-L2] — Plat Dak Lantai 2 (void di area atrium curtain wall kiri depan)
+      // [TAG: STRUCT-OFFICE-SLAB-L2] — Plat Dak Lantai 2
       addBox(g4d.officeConcrete, 13.0, 0.14, 6.5, 0, 3.52, -1.75, matFloorTile);
       addBox(g4d.officeConcrete, 5.4, 0.14, 3.3, 3.65, 3.52, 3.15, matFloorTile);
 
       // [TAG: STRUCT-OFFICE-RING-BEAM-TOP] — Ring Balok Atas Kantor (Y = 6.65m s/d 7.00m, center Y = 6.825m)
-      // Catatan: Curtain wall kiri berhenti di Y=6.65m & jendela atas kanan di Y=8.30m -> 100% bebas balok
       OFFICE_GRID_Z.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.35, 0.24, 0, 6.825, z, matStructure));
       OFFICE_GRID_X.forEach(x => addBox(g4d.officeConcrete, 0.24, 0.35, 9.8, x, 6.825, -0.10, matStructure));
     }
@@ -1012,11 +1026,9 @@
         addBox(g4d.roofAndInterior, 1.25, 0.16, 0.28, -5.5, sy, sz, matStructure);
       }
 
-      // Railing Void Lantai 2
       addBox(g4d.roofAndInterior, 7.2, 0.06, 0.06, -2.8, 4.55, 1.45, matDarkFrame);
       addBox(g4d.roofAndInterior, 7.2, 0.90, 0.03, -2.8, 4.05, 1.45, matGlass, false);
 
-      // Sekat Lantai 2
       addBox(g4d.roofAndInterior, 0.16, 3.3, 6.2, 0.92, 5.25, -1.8, matHebelOffice);
       addBox(g4d.roofAndInterior, 5.3, 3.3, 0.16, 3.65, 5.25, 0.5, matHebelOffice);
 
@@ -1024,7 +1036,6 @@
       addBox(g4d.roofAndInterior, 1.8, 0.06, 0.85, -4.4, 0.92, -3.2, deskMat);
       addBox(g4d.roofAndInterior, 2.4, 0.06, 1.1, 3.8, 4.32, 2.6, deskMat);
 
-      // Lantai Workshop 13x60m
       addBox(g4d.wsSlab, 12.7, 0.20, 59.8, 0, 0.10, WS_Z_CENTER, matWorkshopSlab);
       const yellowLineMat = new THREE.MeshBasicMaterial({ color: 0xeab308, clippingPlanes: activeClips });
       addBox(g4d.wsSlab, 0.15, 0.01, 58.0, -4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
@@ -1078,22 +1089,18 @@
       addBox(g4d.wallsDoorsWin, 7.6, 0.16, 1.35, -2.75, 0.08, 5.55, matParapetWhite);
       addBox(g4d.wallsDoorsWin, 7.8, 0.10, 0.35, -2.75, 0.05, 6.22, matParapetWhite);
 
-      // [TAG: FACADE-LEFT-CURTAIN-WALL] — Curtain Wall Kaca Kiri Depan (Y = 0.16m s/d 6.65m, berhenti tepat di bawah ring balok Y=6.65m)
-      addBox(g4d.wallsDoorsWin, 7.55, 0.36, 0.52, -2.75, 6.83, 5.15, matDarkFrame); // Bingkai atas sejajar ring balok Y=6.65–7.00m
-      addBox(g4d.wallsDoorsWin, 0.38, 6.85, 0.52, -6.42, 3.58, 5.15, matDarkFrame); // Bingkai kiri menutupi kolom X=-6.325
-      addBox(g4d.wallsDoorsWin, 0.36, 6.85, 0.48, 0.92, 3.58, 5.12, matDarkFrame);  // Bingkai tengah menutupi kolom X=+0.92
+      // [TAG: FACADE-LEFT-CURTAIN-WALL] — Curtain Wall Kaca Kiri Depan (Y = 0.16m s/d 6.65m, bebas ring balok)
+      addBox(g4d.wallsDoorsWin, 7.55, 0.36, 0.52, -2.75, 6.83, 5.15, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.38, 6.85, 0.52, -6.42, 3.58, 5.15, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.36, 6.85, 0.48, 0.92, 3.58, 5.12, matDarkFrame);
 
-      // Kaca Curtain Wall (Y = 0.16m s/d 6.65m)
       addBox(g4d.wallsDoorsWin, 7.0, 6.49, 0.05, -2.75, 3.405, 4.98, matGlass, false);
-      // Mullion Vertikal (salah satunya tepat di X = -2.80m sejajar kolom beton tengah kiri)
       [-6.25, -5.10, -3.95, -2.80, -1.65, -0.50, 0.72].forEach(mx => {
         addBox(g4d.wallsDoorsWin, 0.08, 6.49, 0.14, mx, 3.405, 5.02, matDarkFrame);
       });
-      // Transom Horizontal Curtain Wall
       [2.35, 3.55, 4.80, 5.85].forEach(ty => {
         addBox(g4d.wallsDoorsWin, 7.0, 0.08, 0.14, -2.75, ty, 5.02, matDarkFrame);
       });
-      // Gagang Pintu Kaca Utama
       addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, -2.28, 1.25, 5.08, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, -2.14, 1.25, 5.08, matDarkFrame);
 
@@ -1101,17 +1108,16 @@
       addBox(g4d.wallsDoorsWin, 5.2, 0.28, 1.65, -4.35, 3.35, 5.75, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.28, 3.35, 0.28, -6.75, 1.675, 6.35, matDarkFrame);
 
-      // [TAG: FACADE-LEFT-PARAPET-BLOCK] — Blok Plang Parapet Atas Kiri (Menutup Atap Segitiga dari Depan, Y = 7.00m s/d 12.25m)
+      // [TAG: FACADE-LEFT-PARAPET-BLOCK] — Blok Plang Parapet Atas Kiri (Menutup Atap Segitiga dari Depan)
       addBox(g4d.wallsDoorsWin, 7.6, 5.25, 0.32, -2.75, 9.625, 5.05, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 4.6, 0.42, 0.06, -2.4, 8.05, 5.22, matMosaic);
 
-      // [TAG: FACADE-RIGHT-HEBEL-WALL] — Dinding Bata Ringan Hebel Sisi Kanan Depan (X = +1.05m s/d +6.50m)
+      // [TAG: FACADE-RIGHT-HEBEL-WALL] — Dinding Bata Ringan Hebel Sisi Kanan Depan
       addBox(g4d.wallsDoorsWin, 5.5, 12.25, 0.32, 3.75, 6.125, 5.05, matHebelOffice);
-      // Panel Cladding Vertikal Terang di Bagian Atas Kanan Parapet
       addBox(g4d.wallsDoorsWin, 5.6, 2.55, 0.14, 3.75, 10.95, 5.23, matWorkshopCladding);
       addBox(g4d.wallsDoorsWin, 5.68, 0.08, 0.18, 3.75, 12.24, 5.24, matParapetWhite);
 
-      // [TAG: FACADE-RIGHT-WINDOW-TOP] — Jendela Horizontal Atas Parapet Kanan (Y = 8.30m s/d 9.15m, di atas ring balok Y=7.00m)
+      // [TAG: FACADE-RIGHT-WINDOW-TOP] — Jendela Horizontal Atas Parapet Kanan (Y = 8.30m s/d 9.15m)
       addBox(g4d.wallsDoorsWin, 3.6, 0.85, 0.08, 3.85, 8.725, 5.23, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.85, 9.15, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.85, 8.30, 5.25, matDarkFrame);
@@ -1121,14 +1127,14 @@
       // Lis/Kanopi Gelap Horizontal Sisi Kanan sejajar Ring Balok Y = 6.825m
       addBox(g4d.wallsDoorsWin, 5.65, 0.35, 0.75, 3.75, 6.825, 5.38, matDarkFrame);
 
-      // [TAG: FACADE-RIGHT-WINDOW-L1] — Jendela Lantai 1 Sisi Kanan (X = +2.65m s/d +4.85m, Y = 1.00m s/d 2.35m -> Bebas kolom & balok)
+      // [TAG: FACADE-RIGHT-WINDOW-L1] — Jendela Lantai 1 Sisi Kanan (Y = 1.00m s/d 2.35m)
       addBox(g4d.wallsDoorsWin, 2.2, 1.35, 0.08, 3.75, 1.675, 5.23, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 3.75, 2.35, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 3.75, 1.00, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.08, 1.35, 0.14, 2.63, 1.675, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.08, 1.35, 0.14, 4.87, 1.675, 5.25, matDarkFrame);
 
-      // [TAG: FACADE-RIGHT-WINDOW-L2] — Jendela Lantai 2 Sisi Kanan (X = +1.95m s/d +5.55m, Y = 4.65m s/d 5.60m -> Bebas kolom & balok)
+      // [TAG: FACADE-RIGHT-WINDOW-L2] — Jendela Lantai 2 Sisi Kanan (Y = 4.65m s/d 5.60m)
       addBox(g4d.wallsDoorsWin, 3.6, 0.95, 0.08, 3.75, 5.125, 5.23, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.75, 5.60, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.75, 4.65, 5.25, matDarkFrame);
@@ -1366,7 +1372,6 @@
       addBox(groups.roof, 0.45, 0.14, TOTAL_Z_LEN + 0.2, 0, yPeak + 0.26, TOTAL_Z_CENTER, matDarkFrame);
     }
 
-    // Eksekusi Pembentukan Seluruh Modul 3D
     buildSite();
     buildFoundation();
     buildStructure();
@@ -1473,7 +1478,7 @@
     }
 
     // =========================================================================
-    // [TAG: SEC-14-CAMERA-PRESETS-AND-LOOP] — Preset Kamera 2D/3D & Render Loop
+    // [TAG: SEC-14-UI-TOGGLES-AND-CAMERA] — Fungsi Hide/Show 4D, Layer & Kamera
     // =========================================================================
     let uiHidden = false;
     function toggleAllUI() {
@@ -1483,8 +1488,19 @@
       document.getElementById('ui-icon').textContent = uiHidden ? '👁️‍🗨️' : '👁️';
     }
 
+    // [TAG: FN-TOGGLE-4D-PANEL] — Hide/Show Khusus Panel Timeline 4D
+    function toggle4DPanel() {
+      const bar = document.getElementById('timeline-bar');
+      const btn = document.getElementById('btn-4d-toggle');
+      const isCollapsed = bar.classList.toggle('collapsed');
+      btn.classList.toggle('active-pill', !isCollapsed);
+    }
+
     function toggleDrawer() {
-      document.getElementById('control-panel').classList.toggle('collapsed');
+      const panel = document.getElementById('control-panel');
+      const btn = document.getElementById('btn-drawer-toggle');
+      const isCollapsed = panel.classList.toggle('collapsed');
+      btn.classList.toggle('active-pill', !isCollapsed);
     }
 
     function toggleLayer(name, visible) {
