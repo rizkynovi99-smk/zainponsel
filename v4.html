@@ -60,7 +60,7 @@
 
     /* [TAG: CSS-LEFT-CONTROL-PANEL] */
     .control-panel {
-      position: fixed; top: 96px; left: 14px; bottom: 205px; width: 318px; z-index: 20;
+      position: fixed; top: 96px; left: 14px; bottom: 235px; width: 318px; z-index: 20;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       box-shadow: var(--shadow); backdrop-filter: blur(8px);
       display: flex; flex-direction: column; overflow: hidden;
@@ -98,7 +98,7 @@
 
     /* [TAG: CSS-4D-TIMELINE-BAR] */
     .timeline-bar {
-      position: fixed; bottom: 118px; left: 50%; transform: translateX(-50%); z-index: 22;
+      position: fixed; bottom: 146px; left: 50%; transform: translateX(-50%); z-index: 22;
       background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
       padding: 8px 14px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
       width: min(820px, 96vw); transition: opacity 0.25s ease, transform 0.25s ease;
@@ -167,6 +167,8 @@
     .cam-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .cam-btn.special { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
     .cam-btn.special.active { background: #0369a1; color: #fff; border-color: #0369a1; }
+    .cam-btn.denah { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .cam-btn.denah.active { background: #047857; color: #fff; border-color: #047857; }
 
     body.ui-hidden .top-bar,
     body.ui-hidden .control-panel,
@@ -186,11 +188,11 @@
   <!-- [TAG: UI-HEADER-INFO] -->
   <div class="top-bar" id="top-bar">
     <h1>4D BIM & SIPIL — KANTOR (10×13m) + KANOPI 4×4m + WORKSHOP WF 250 (13×60m)</h1>
-    <p>Pedestal 50×50cm Tinggi 1,0m | Pintu Geser Potong 2 (Kanan-Kiri) | Jendela Samping Kantor</p>
+    <p>Denah Workshop &amp; Kantor Lantai 1–2 | Pedestal 50×50cm Tinggi 1,0m | Pintu Geser Potong 2</p>
     <div class="badge-row">
+      <span class="badge">Denah WS + Kantor Lt. 1 &amp; 2</span>
       <span class="badge">Pedestal: 0,50×0,50m (T: 1,00m)</span>
       <span class="badge">Pintu Geser Potong 2 (WS)</span>
-      <span class="badge">Jendela Samping Kantor L1 & L2</span>
       <span class="badge" id="view-mode-badge">Mode: 3D Perspektif</span>
     </div>
   </div>
@@ -272,9 +274,9 @@
       <div>
         <div class="section-title">Spesifikasi Teknis Terkini</div>
         <div class="spec-box">
-          • <strong>Pedestal Beton Bertulang:</strong> Ukuran <strong>0,50 m × 0,50 m</strong>, tinggi tetap <strong>1,00 m</strong> (0,00 m s/d +1,00 m) di atas cakar ayam <strong>1,50 × 1,50 m</strong>.<br/>
-          • <strong>Pintu & Jendela Workshop:</strong> Pintu potong <strong>2 daun geser kanan–kiri</strong> (2 kiri &amp; 2 kanan) + jendela geser di antara portal WF 250 (bebas tabrakan rangka).<br/>
-          • <strong>Jendela Samping Kantor:</strong> Jendela kaca Lantai 1 &amp; Lantai 2 pada sisi kiri &amp; kanan kantor, selaras kolom &amp; balok beton.
+          • <strong>Denah Terpotong Otomatis:</strong> Menu <em>Denah Workshop</em>, <em>Denah Kantor Lt. 1</em>, dan <em>Denah Kantor Lt. 2</em> menggunakan proyeksi *top-down* dengan pemotongan elevasi Y agar tiap lantai terlihat jelas.<br/>
+          • <strong>Pedestal Beton Bertulang:</strong> Ukuran <strong>0,50 m × 0,50 m</strong>, tinggi tetap <strong>1,00 m</strong> (0,00 m s/d +1,00 m).<br/>
+          • <strong>Pintu & Jendela:</strong> Pintu potong <strong>2 daun geser kanan–kiri</strong> &amp; jendela geser bebas portal WF 250, plus jendela samping kantor Lt. 1 &amp; Lt. 2.
         </div>
       </div>
     </div>
@@ -312,6 +314,12 @@
   <!-- [TAG: UI-VIEW-BUTTONS] -->
   <div class="bottom-stack" id="bottom-stack">
     <div class="view-bar">
+      <span class="bar-tag">Denah:</span>
+      <button class="cam-btn denah" id="btn-denah_ws" onclick="setCameraView('denah_ws', this)">Denah Workshop</button>
+      <button class="cam-btn denah" id="btn-denah_kantor_l1" onclick="setCameraView('denah_kantor_l1', this)">Denah Kantor Lt. 1</button>
+      <button class="cam-btn denah" id="btn-denah_kantor_l2" onclick="setCameraView('denah_kantor_l2', this)">Denah Kantor Lt. 2</button>
+    </div>
+    <div class="view-bar">
       <span class="bar-tag">2D & Pondasi:</span>
       <button class="cam-btn" id="btn-2d_top" onclick="setCameraView('2d_top', this)">Tampak Atas (2D)</button>
       <button class="cam-btn" id="btn-2d_front" onclick="setCameraView('2d_front', this)">Tampak Depan (2D)</button>
@@ -338,7 +346,7 @@
 
   <script>
     // =========================================================================
-    // [TAG: SEC-01-SCENE-CAMERA-RENDERER] — Inisialisasi Scene, Kamera 3D/2D, Renderer
+    // [TAG: SEC-01-SCENE-CAMERA-RENDERER]
     // =========================================================================
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
@@ -377,10 +385,11 @@
     controls.dampingFactor = 0.06;
     controls.target.set(0, 5.2, 2.0);
 
-    // [TAG: SEC-01A-CLIPPING-PLANES]
+    // [TAG: SEC-01A-CLIPPING-PLANES] — Termasuk bidang potong vertikal (clipPlaneY) untuk Denah Lantai & Workshop
     const clipPlaneX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 20);
     const clipPlaneZ = new THREE.Plane(new THREE.Vector3(0, 0, -1), 20);
-    const activeClips = [clipPlaneX, clipPlaneZ];
+    const clipPlaneY = new THREE.Plane(new THREE.Vector3(0, -1, 0), 200);
+    const activeClips = [clipPlaneX, clipPlaneZ, clipPlaneY];
 
     // =========================================================================
     // [TAG: SEC-02-LIGHTING]
@@ -421,7 +430,6 @@
       ctx.closePath();
     }
 
-    // [TAG: TEX-COMPANY-LOGO]
     function drawCompanyLogoVector(ctx, cx, cy, radius) {
       ctx.save();
       ctx.beginPath();
@@ -472,7 +480,6 @@
       ctx.restore();
     }
 
-    // [TAG: TEX-FACADE-SIGNAGE]
     function createFacadeSignageTexture() {
       const c = document.createElement('canvas');
       c.width = 2048;
@@ -519,7 +526,6 @@
       return tex;
     }
 
-    // [TAG: TEX-MONUMENT-SIGN]
     function createMonumentSignTexture() {
       const c = document.createElement('canvas');
       c.width = 512;
@@ -811,7 +817,6 @@
       return geo;
     }
 
-    // [TAG: GRID-KANTOR-BEBAS-JENDELA]
     const OFFICE_GRID_X = [-6.325, -2.80, 0.92, 6.325];
     const OFFICE_GRID_Z = [-5.00, 0.00, 4.80];
 
@@ -873,18 +878,14 @@
     }
 
     // =========================================================================
-    // [TAG: SEC-07-FOUNDATION-PEDESTAL-50X50-1M] — Pedestal 0.50x0.50m Tinggi Tetap 1.00m
+    // [TAG: SEC-07-FOUNDATION-PEDESTAL-50X50-1M]
     // =========================================================================
     let pointIndexCounter = 1;
     function createFoundationPoint(x, z, hasPile) {
       const code = 'P' + String(pointIndexCounter++).padStart(2, '0');
-      // Cakar ayam 1.50m x 1.50m x 0.45m (elevasi -1.50m s/d -1.05m)
       addBox(g4d.footingsPedestals, 1.50, 0.45, 1.50, x, -1.275, z, matFoundation);
-
-      // Beton bertulang transisi dari cakar ayam (-1.05m) ke muka tanah (0.00m)
       addBox(g4d.footingsPedestals, 0.50, 1.05, 0.50, x, -0.525, z, matFoundation);
 
-      // [TAG: PEDESTAL-50X50-T100] — Pedestal beton bertulang ukuran 0.50m x 0.50m, tinggi tetap 1.00m (Y: 0.00m s/d +1.00m)
       const pedSize = 0.50;
       const pedHeight = 1.00;
       addBox(g4d.footingsPedestals, pedSize, pedHeight, pedSize, x, pedHeight / 2, z, matPedestalWS);
@@ -985,28 +986,23 @@
     }
 
     // =========================================================================
-    // [TAG: SEC-08-OFFICE-CONCRETE-FRAME] — Rangka Beton Kantor (Bebas Jendela Depan & Samping)
+    // [TAG: SEC-08-OFFICE-CONCRETE-FRAME]
     // =========================================================================
     function buildStructure() {
-      // [TAG: STRUCT-OFFICE-COLUMNS]
       OFFICE_GRID_X.forEach(x => {
         OFFICE_GRID_Z.forEach(z => {
           addBox(g4d.officeConcrete, 0.32, 7.0, 0.32, x, 3.5, z, matStructure);
         });
       });
 
-      // [TAG: STRUCT-OFFICE-GROUND-SLAB]
       addBox(g4d.officeConcrete, 13.0, 0.15, 10.0, 0, 0.075, OFFICE_Z_MID, matStructure);
 
-      // [TAG: STRUCT-OFFICE-BEAM-L2] — Balok Lantai 2 (Y = 3.15m s/d 3.55m, center Y = 3.35m)
       OFFICE_GRID_Z.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.40, 0.24, 0, 3.35, z, matStructure));
       OFFICE_GRID_X.forEach(x => addBox(g4d.officeConcrete, 0.24, 0.40, 9.8, x, 3.35, -0.10, matStructure));
 
-      // [TAG: STRUCT-OFFICE-SLAB-L2]
       addBox(g4d.officeConcrete, 13.0, 0.14, 6.5, 0, 3.52, -1.75, matFloorTile);
       addBox(g4d.officeConcrete, 5.4, 0.14, 3.3, 3.65, 3.52, 3.15, matFloorTile);
 
-      // [TAG: STRUCT-OFFICE-RING-BEAM-TOP] — Ring Balok Atas Kantor (Y = 6.65m s/d 7.00m, center Y = 6.825m)
       OFFICE_GRID_Z.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.35, 0.24, 0, 6.825, z, matStructure));
       OFFICE_GRID_X.forEach(x => addBox(g4d.officeConcrete, 0.24, 0.35, 9.8, x, 6.825, -0.10, matStructure));
     }
@@ -1043,7 +1039,7 @@
       addBox(g4d.wsSlab, 0.15, 0.01, 58.0, 4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
     }
 
-    // [TAG: HELPER-OFFICE-SIDE-WINDOW] — Jendela Dinding Samping Kantor (Bebas Kolom Z=-5, 0, +4.8 & Bebas Balok Y=3.15-3.55, 6.65-7.0)
+    // [TAG: HELPER-OFFICE-SIDE-WINDOW]
     function addOfficeSideWindow(xSide, zCenter, widthZ, heightY, yCenter) {
       const signX = xSide < 0 ? 1 : -1;
       addBox(g4d.wallsDoorsWin, 0.10, heightY, widthZ, xSide + signX * 0.06, yCenter, zCenter, matWindowGlass, false);
@@ -1051,11 +1047,10 @@
       addBox(g4d.wallsDoorsWin, 0.16, 0.08, widthZ + 0.08, xSide + signX * 0.06, yCenter - heightY / 2, zCenter, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.16, heightY, 0.08, xSide + signX * 0.06, yCenter, zCenter - widthZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.16, heightY, 0.08, xSide + signX * 0.06, yCenter, zCenter + widthZ / 2, matDarkFrame);
-      // Mullion tengah jendela samping
       addBox(g4d.wallsDoorsWin, 0.14, heightY, 0.06, xSide + signX * 0.06, yCenter, zCenter, matDarkFrame);
     }
 
-    // [TAG: HELPER-WS-SLIDING-WINDOW] — Jendela Geser Workshop di Tengah Bentang Portal WF 250 (Bebas Tabrakan Rangka)
+    // [TAG: HELPER-WS-SLIDING-WINDOW]
     function addSlidingWindow(xSide, zCenter, widthZ, heightY, yCenter) {
       const signX = xSide < 0 ? 1 : -1;
       const trackThick = 0.09;
@@ -1082,32 +1077,28 @@
       addBox(g4d.wallsDoorsWin, 0.07, 0.05, panelWidth, xSide - signX * 0.02, yCenter - panelHeight / 2, backZ, matDarkFrame);
     }
 
-    // [TAG: HELPER-WS-SPLIT-SLIDING-DOOR] — Pintu Potong 2 Buah (Geser Kanan-Kiri) di Workshop
+    // [TAG: HELPER-WS-SPLIT-SLIDING-DOOR]
     function addSplitSlidingDoor(xSide, zCenter) {
       const signX = xSide < 0 ? 1 : -1;
       const totalWidthZ = 4.50;
       const doorHeightY = 4.40;
-      const leafWidthZ = totalWidthZ / 2 - 0.02; // 2 daun pintu potong geser kanan-kiri
+      const leafWidthZ = totalWidthZ / 2 - 0.02;
 
-      // Rel atas & bawah + kusen pinggir
       addBox(g4d.wallsDoorsWin, 0.24, 0.14, totalWidthZ + 0.30, xSide, 0.27, zCenter, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.24, 0.14, totalWidthZ + 0.30, xSide, 0.20 + doorHeightY, zCenter, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.24, doorHeightY, 0.14, xSide, 0.20 + doorHeightY / 2, zCenter - totalWidthZ / 2 - 0.05, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.24, doorHeightY, 0.14, xSide, 0.20 + doorHeightY / 2, zCenter + totalWidthZ / 2 + 0.05, matDarkFrame);
 
-      // Daun pintu 1 (geser ke arah +Z / kanan dari sisi luar)
       const leaf1Z = zCenter + leafWidthZ / 2 + 0.01;
       addBox(g4d.wallsDoorsWin, 0.07, doorHeightY - 0.06, leafWidthZ, xSide + signX * 0.04, 0.20 + doorHeightY / 2, leaf1Z, matSplitDoorPanel);
       addBox(g4d.wallsDoorsWin, 0.09, doorHeightY - 0.04, 0.06, xSide + signX * 0.04, 0.20 + doorHeightY / 2, leaf1Z - leafWidthZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.09, doorHeightY - 0.04, 0.06, xSide + signX * 0.04, 0.20 + doorHeightY / 2, leaf1Z + leafWidthZ / 2, matDarkFrame);
 
-      // Daun pintu 2 (geser ke arah -Z / kiri dari sisi luar, sedikit offset Z agar tidak z-fighting)
       const leaf2Z = zCenter - leafWidthZ / 2 - 0.01;
       addBox(g4d.wallsDoorsWin, 0.07, doorHeightY - 0.06, leafWidthZ, xSide + signX * 0.09, 0.20 + doorHeightY / 2, leaf2Z, matSplitDoorPanel);
       addBox(g4d.wallsDoorsWin, 0.09, doorHeightY - 0.04, 0.06, xSide + signX * 0.09, 0.20 + doorHeightY / 2, leaf2Z - leafWidthZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.09, doorHeightY - 0.04, 0.06, xSide + signX * 0.09, 0.20 + doorHeightY / 2, leaf2Z + leafWidthZ / 2, matDarkFrame);
 
-      // Celah sambungan potong tengah vertikal & panel kaca intip horizontal
       addBox(g4d.wallsDoorsWin, 0.14, doorHeightY, 0.03, xSide + signX * 0.065, 0.20 + doorHeightY / 2, zCenter, matDarkFrame);
       [1.35, 3.25].forEach(gy => {
         addBox(g4d.wallsDoorsWin, 0.12, 0.55, totalWidthZ - 0.20, xSide + signX * 0.065, gy, zCenter, matWindowGlass, false);
@@ -1118,11 +1109,9 @@
     // [TAG: SEC-10-FACADE-WINDOWS-AND-WALLS]
     // =========================================================================
     function buildFacade() {
-      // [TAG: FACADE-FRONT-STEPS]
       addBox(g4d.wallsDoorsWin, 7.6, 0.16, 1.35, -2.75, 0.08, 5.55, matParapetWhite);
       addBox(g4d.wallsDoorsWin, 7.8, 0.10, 0.35, -2.75, 0.05, 6.22, matParapetWhite);
 
-      // [TAG: FACADE-LEFT-CURTAIN-WALL]
       addBox(g4d.wallsDoorsWin, 7.55, 0.36, 0.52, -2.75, 6.83, 5.15, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.38, 6.85, 0.52, -6.42, 3.58, 5.15, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.36, 6.85, 0.48, 0.92, 3.58, 5.12, matDarkFrame);
@@ -1137,20 +1126,16 @@
       addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, -2.28, 1.25, 5.08, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, -2.14, 1.25, 5.08, matDarkFrame);
 
-      // [TAG: FACADE-LEFT-ENTRY-CANOPY]
       addBox(g4d.wallsDoorsWin, 5.2, 0.28, 1.65, -4.35, 3.35, 5.75, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.28, 3.35, 0.28, -6.75, 1.675, 6.35, matDarkFrame);
 
-      // [TAG: FACADE-LEFT-PARAPET-BLOCK]
       addBox(g4d.wallsDoorsWin, 7.6, 5.25, 0.32, -2.75, 9.625, 5.05, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 4.6, 0.42, 0.06, -2.4, 8.05, 5.22, matMosaic);
 
-      // [TAG: FACADE-RIGHT-HEBEL-WALL]
       addBox(g4d.wallsDoorsWin, 5.5, 12.25, 0.32, 3.75, 6.125, 5.05, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 5.6, 2.55, 0.14, 3.75, 10.95, 5.23, matWorkshopCladding);
       addBox(g4d.wallsDoorsWin, 5.68, 0.08, 0.18, 3.75, 12.24, 5.24, matParapetWhite);
 
-      // [TAG: FACADE-RIGHT-WINDOW-TOP]
       addBox(g4d.wallsDoorsWin, 3.6, 0.85, 0.08, 3.85, 8.725, 5.23, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.85, 9.15, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.85, 8.30, 5.25, matDarkFrame);
@@ -1159,14 +1144,12 @@
 
       addBox(g4d.wallsDoorsWin, 5.65, 0.35, 0.75, 3.75, 6.825, 5.38, matDarkFrame);
 
-      // [TAG: FACADE-RIGHT-WINDOW-L1]
       addBox(g4d.wallsDoorsWin, 2.2, 1.35, 0.08, 3.75, 1.675, 5.23, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 3.75, 2.35, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 3.75, 1.00, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.08, 1.35, 0.14, 2.63, 1.675, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.08, 1.35, 0.14, 4.87, 1.675, 5.25, matDarkFrame);
 
-      // [TAG: FACADE-RIGHT-WINDOW-L2]
       addBox(g4d.wallsDoorsWin, 3.6, 0.95, 0.08, 3.75, 5.125, 5.23, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.75, 5.60, 5.25, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.75, 4.65, 5.25, matDarkFrame);
@@ -1175,7 +1158,6 @@
 
       addBox(g4d.wallsDoorsWin, 13.15, 0.14, 0.45, 0, 12.30, 5.08, matParapetWhite);
 
-      // [TAG: FACADE-PARKING-CANOPY-4X4]
       const canopyW = 4.00;
       const canopyD = 4.00;
       const canopyX = 4.15;
@@ -1186,11 +1168,9 @@
       addBox(g4d.wallsDoorsWin, canopyW, 0.22, canopyD, canopyX, canopyY, canopyZ, matDarkFrame);
       addBox(g4d.wallsDoorsWin, canopyW + 0.16, 0.06, canopyD + 0.16, canopyX, canopyY + 0.13, canopyZ, matRoofSheetWS);
 
-      // [TAG: WALL-OFFICE-SIDE-LEFT-RIGHT-AND-WINDOWS] — Dinding Samping Kiri & Kanan Kantor + Jendela Samping
       addBox(g4d.wallsDoorsWin, 0.22, 7.00, 10.0, -6.45, 3.50, OFFICE_Z_MID, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 0.22, 7.00, 10.0, 6.45, 3.50, OFFICE_Z_MID, matHebelOffice);
 
-      // Jendela samping kiri & kanan pada Lantai 1 (Z = -2.50 & +2.40, Y = 1.65m) dan Lantai 2 (Z = -2.50 & +2.40, Y = 5.15m)
       [-6.45, 6.45].forEach(xSide => {
         [-2.50, 2.40].forEach(wz => {
           addOfficeSideWindow(xSide, wz, 2.20, 1.30, 1.65);
@@ -1198,7 +1178,6 @@
         });
       });
 
-      // [TAG: WALL-OFFICE-WS-SHARED]
       addBox(g4d.wallsDoorsWin, 3.8, 2.35, 0.22, -4.6, 1.175, OFFICE_Z_BACK, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 4.6, 2.35, 0.22, 1.2, 1.175, OFFICE_Z_BACK, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 1.2, 2.35, 0.22, 5.9, 1.175, OFFICE_Z_BACK, matHebelOffice);
@@ -1211,8 +1190,6 @@
       pipe.position.set(6.58, 3.5, 4.95);
       g4d.wallsDoorsWin.add(pipe);
 
-      // [TAG: WALL-WORKSHOP-SIDE-7M] — Portal WF 250 di Z = -5, -11, -17, -23, -29, -35, -41, -47, -53, -59, -65
-      // Pintu potong 2 geser kanan-kiri di Z = -20.00 & -50.00 (di tengah bentang -17..-23 dan -47..-53)
       const doorZs = [-20.00, -50.00];
       const wallSegments = [
         { z1: -5.00, z2: -17.75 },
@@ -1236,14 +1213,12 @@
           addSplitSlidingDoor(xSide, dz);
         });
 
-        // Jendela geser workshop di tengah bentang antar-kolom WF 250 (bebas kolom Z=-11, -29, -41, -59)
         const slidingWinZs = [-14.0, -26.0, -38.0, -56.0];
         slidingWinZs.forEach(wz => {
           addSlidingWindow(xSide, wz, 2.60, 1.25, 2.35);
         });
       });
 
-      // [TAG: WALL-WORKSHOP-REAR]
       addBox(g4d.wallsDoorsWin, 13.0, 1.00, 0.22, 0, 0.50, WS_Z_END + 0.05, matHebelBase);
       addBox(g4d.wallsDoorsWin, 13.0, 6.00, 0.14, 0, 4.00, WS_Z_END + 0.05, matWorkshopCladding);
 
@@ -1304,7 +1279,6 @@
       const slopeLen = Math.hypot(halfSpan, rise);
       const slopeAngle = Math.atan2(rise, halfSpan);
 
-      // [TAG: TRUSS-OFFICE-ROOF]
       [-4.75, 0.00, 4.65].forEach(tz => {
         addBox(g4d.wfPortal, 13.0, 0.18, 0.12, 0, yEave + 0.09, tz, matSteelTruss);
 
@@ -1325,7 +1299,6 @@
         });
       });
 
-      // [TAG: PORTAL-WF250-WORKSHOP] — Tumpuan di Top Pedestal Y = 1.00m (50x50cm)
       const pedTopY = 1.00;
       const colHeight = yEave - pedTopY;
       const wfColGeo = createWF250Geometry(colHeight);
@@ -1347,7 +1320,6 @@
         rightCol.castShadow = true;
         g4d.wfPortal.add(rightCol);
 
-        // Baseplate kolom WF 250 di atas pedestal 50x50cm
         addBox(g4d.wfPortal, 0.42, 0.03, 0.42, -6.325, pedTopY + 0.015, pz, matDarkFrame);
         addBox(g4d.wfPortal, 0.42, 0.03, 0.42, 6.325, pedTopY + 0.015, pz, matDarkFrame);
 
@@ -1366,7 +1338,6 @@
         addBox(g4d.wfPortal, 0.45, 0.35, 0.22, 0, yPeak + 0.06, pz, matDarkFrame);
       }
 
-      // [TAG: ROOF-PURLINS]
       for (let i = 1; i <= 5; i++) {
         const t = i / 6;
         const px = t * halfSpan;
@@ -1375,7 +1346,6 @@
         addBox(g4d.wfPortal, 0.08, 0.14, TOTAL_Z_LEN, px, py, TOTAL_Z_CENTER, matSteelTruss);
       }
 
-      // [TAG: ROOF-GABLES-AND-SHEETS]
       const gableShape = new THREE.Shape();
       gableShape.moveTo(-halfSpan, yEave);
       gableShape.lineTo(halfSpan, yEave);
@@ -1517,7 +1487,7 @@
     }
 
     // =========================================================================
-    // [TAG: SEC-14-UI-TOGGLES-AND-CAMERA]
+    // [TAG: SEC-14-UI-TOGGLES-AND-DENAH-CAMERA] — Denah Workshop & Kantor Lt. 1–2
     // =========================================================================
     let uiHidden = false;
     function toggleAllUI() {
@@ -1564,6 +1534,15 @@
       clipPlaneZ.constant = -68.0 + (val / 100) * 88.0;
     }
 
+    // [TAG: FN-DENAH-CUT-Y] — Mengatur pemotongan elevasi Y khusus mode Denah
+    function setDenahCutY(cutY) {
+      if (typeof cutY === 'number') {
+        clipPlaneY.constant = cutY;
+      } else {
+        clipPlaneY.constant = 200;
+      }
+    }
+
     function updateOrthoFrustum(zoomFactor) {
       const asp = getAspect();
       const h = baseOrthoSize * zoomFactor;
@@ -1575,20 +1554,24 @@
       orthoCam.updateProjectionMatrix();
     }
 
+    // [TAG: CAMERA-PRESETS-WITH-DENAH]
     const cameraPresets = {
-      '2d_top':         { modeLabel: 'Mode: Tampak Atas (2D)',         ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],   target: [0.0, 0.0, -30.0],   pondasiOnly: false },
-      '2d_front':       { modeLabel: 'Mode: Tampak Depan (2D)',       ortho: true,  zoom: 0.24, pos: [0.0, 6.2, 120.0],     target: [0.0, 6.2, 5.0],     pondasiOnly: false },
-      '2d_back':        { modeLabel: 'Mode: Tampak Belakang (2D)',    ortho: true,  zoom: 0.24, pos: [0.0, 6.0, -185.0],   target: [0.0, 6.0, -65.0],   pondasiOnly: false },
-      '2d_left':        { modeLabel: 'Mode: Tampak Samping Kiri (2D)',ortho: true,  zoom: 1.05, pos: [-140.0, 6.0, -30.0], target: [0.0, 6.0, -30.0],   pondasiOnly: false },
-      '2d_right':       { modeLabel: 'Mode: Tampak Samping Kanan (2D)',ortho:true,  zoom: 1.05, pos: [140.0, 6.0, -30.0],  target: [0.0, 6.0, -30.0],   pondasiOnly: false },
-      'pondasi_points': { modeLabel: 'Mode: Tampak Titik Pondasi',    ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],   target: [0.0, 0.0, -30.0],   pondasiOnly: true  },
-      ref:              { modeLabel: 'Mode: 3D Depan & Blok Plang',   ortho: false, zoom: 1.0,  pos: [-18.5, 11.2, 23.0],  target: [0.0, 5.5, 2.0],     pondasiOnly: false },
-      aerial:           { modeLabel: 'Mode: 3D Perspektif Utuh (70m)',ortho: false, zoom: 1.0,  pos: [43.0, 28.0, 12.0],   target: [0.0, 4.0, -30.0],   pondasiOnly: false },
-      side_r:           { modeLabel: 'Mode: 3D Samping Kanan',        ortho: false, zoom: 1.0,  pos: [44.0, 8.5, -35.0],   target: [0.0, 3.8, -35.0],   pondasiOnly: false },
-      side_l:           { modeLabel: 'Mode: 3D Samping Kiri',         ortho: false, zoom: 1.0,  pos: [-44.0, 8.5, -35.0],  target: [0.0, 3.8, -35.0],   pondasiOnly: false },
-      ws_rear:          { modeLabel: 'Mode: 3D Belakang Workshop',    ortho: false, zoom: 1.0,  pos: [-18.0, 11.0, -86.0], target: [0.0, 4.8, -55.0],   pondasiOnly: false },
-      ws_int:           { modeLabel: 'Mode: 3D Interior WF 250',      ortho: false, zoom: 1.0,  pos: [0.0, 3.2, -10.0],    target: [0.0, 4.0, -45.0],   pondasiOnly: false },
-      found:            { modeLabel: 'Mode: 3D 24 Pancang & Cakar Ayam',ortho:false, zoom: 1.0,  pos: [46.0, -7.5, 10.0],   target: [0.0, -10.5, -30.0], pondasiOnly: false }
+      'denah_ws':        { modeLabel: 'Mode: Denah Workshop (13×60m)',     ortho: true,  zoom: 0.82, pos: [0.0, 120.0, WS_Z_CENTER], target: [0.0, 0.2, WS_Z_CENTER], pondasiOnly: false, cutY: 6.20 },
+      'denah_kantor_l1': { modeLabel: 'Mode: Denah Kantor Lt. 1 (13×10m)', ortho: true,  zoom: 0.22, pos: [0.0, 120.0, OFFICE_Z_MID], target: [0.0, 0.2, OFFICE_Z_MID], pondasiOnly: false, cutY: 2.95 },
+      'denah_kantor_l2': { modeLabel: 'Mode: Denah Kantor Lt. 2 (13×10m)', ortho: true,  zoom: 0.22, pos: [0.0, 120.0, OFFICE_Z_MID], target: [0.0, 3.6, OFFICE_Z_MID], pondasiOnly: false, cutY: 6.40 },
+      '2d_top':          { modeLabel: 'Mode: Tampak Atas (2D)',              ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],     target: [0.0, 0.0, -30.0],     pondasiOnly: false, cutY: null },
+      '2d_front':        { modeLabel: 'Mode: Tampak Depan (2D)',            ortho: true,  zoom: 0.24, pos: [0.0, 6.2, 120.0],       target: [0.0, 6.2, 5.0],       pondasiOnly: false, cutY: null },
+      '2d_back':         { modeLabel: 'Mode: Tampak Belakang (2D)',         ortho: true,  zoom: 0.24, pos: [0.0, 6.0, -185.0],     target: [0.0, 6.0, -65.0],     pondasiOnly: false, cutY: null },
+      '2d_left':         { modeLabel: 'Mode: Tampak Samping Kiri (2D)',     ortho: true,  zoom: 1.05, pos: [-140.0, 6.0, -30.0],   target: [0.0, 6.0, -30.0],     pondasiOnly: false, cutY: null },
+      '2d_right':        { modeLabel: 'Mode: Tampak Samping Kanan (2D)',    ortho: true,  zoom: 1.05, pos: [140.0, 6.0, -30.0],    target: [0.0, 6.0, -30.0],     pondasiOnly: false, cutY: null },
+      'pondasi_points':  { modeLabel: 'Mode: Tampak Titik Pondasi',         ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],     target: [0.0, 0.0, -30.0],     pondasiOnly: true,  cutY: null },
+      ref:               { modeLabel: 'Mode: 3D Depan & Blok Plang',        ortho: false, zoom: 1.0,  pos: [-18.5, 11.2, 23.0],    target: [0.0, 5.5, 2.0],       pondasiOnly: false, cutY: null },
+      aerial:            { modeLabel: 'Mode: 3D Perspektif Utuh (70m)',    ortho: false, zoom: 1.0,  pos: [43.0, 28.0, 12.0],     target: [0.0, 4.0, -30.0],     pondasiOnly: false, cutY: null },
+      side_r:            { modeLabel: 'Mode: 3D Samping Kanan',             ortho: false, zoom: 1.0,  pos: [44.0, 8.5, -35.0],     target: [0.0, 3.8, -35.0],     pondasiOnly: false, cutY: null },
+      side_l:            { modeLabel: 'Mode: 3D Samping Kiri',              ortho: false, zoom: 1.0,  pos: [-44.0, 8.5, -35.0],    target: [0.0, 3.8, -35.0],     pondasiOnly: false, cutY: null },
+      ws_rear:           { modeLabel: 'Mode: 3D Belakang Workshop',         ortho: false, zoom: 1.0,  pos: [-18.0, 11.0, -86.0],   target: [0.0, 4.8, -55.0],     pondasiOnly: false, cutY: null },
+      ws_int:            { modeLabel: 'Mode: 3D Interior WF 250',           ortho: false, zoom: 1.0,  pos: [0.0, 3.2, -10.0],      target: [0.0, 4.0, -45.0],     pondasiOnly: false, cutY: null },
+      found:             { modeLabel: 'Mode: 3D 24 Pancang & Cakar Ayam',   ortho: false, zoom: 1.0,  pos: [46.0, -7.5, 10.0],     target: [0.0, -10.5, -30.0],   pondasiOnly: false, cutY: null }
     };
 
     let currentOrthoZoom = 1.0;
@@ -1598,6 +1581,8 @@
       if (btn) btn.classList.add('active');
       const preset = cameraPresets[key];
       if (!preset) return;
+
+      setDenahCutY(preset.cutY);
 
       foundationOnlyMode = Boolean(preset.pondasiOnly);
       if (foundationOnlyMode && !layerState.foundation) {
