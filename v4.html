@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4D BIM & Sipil — Kantor (10x13m) + Kanopi 4x4m + Workshop WF 250 (13x60m) PT Riau Andalan Jaya</title>
+  <title>4D BIM & Siteplan (50x200m) — Kantor (10x13m) + Kanopi 4x4m + Workshop WF 250 (13x60m) PT Riau Andalan Jaya</title>
   <style>
     :root {
       --bg: #eef2f6;
@@ -25,7 +25,7 @@
       position: fixed; top: 14px; left: 14px; z-index: 20;
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow);
-      backdrop-filter: blur(8px); max-width: 600px;
+      backdrop-filter: blur(8px); max-width: 630px;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .top-bar h1 { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: 0.2px; }
@@ -187,12 +187,12 @@
 
   <!-- [TAG: UI-HEADER-INFO] -->
   <div class="top-bar" id="top-bar">
-    <h1>4D BIM & SIPIL — KANTOR (10×13m) + KANOPI 4×4m + WORKSHOP WF 250 (13×60m)</h1>
-    <p>Denah Workshop &amp; Kantor Lantai 1–2 | Pedestal 50×50cm Tinggi 1,0m | Pintu Geser Potong 2</p>
+    <h1>4D BIM & SITEPLAN (50×200m) — KANTOR (10×13m) + WORKSHOP WF 250 (13×60m)</h1>
+    <p>Lahan 50×200m | Pagar Panel Keliling &amp; Gerbang Kanan 10m | Jarak 12m Kiri &amp; 15m Belakang</p>
     <div class="badge-row">
-      <span class="badge">Denah WS + Kantor Lt. 1 &amp; 2</span>
-      <span class="badge">Pedestal: 0,50×0,50m (T: 1,00m)</span>
-      <span class="badge">Pintu Geser Potong 2 (WS)</span>
+      <span class="badge">Lahan: 50 × 200 m (10.000 m²)</span>
+      <span class="badge">Setback: 12m Kiri • 15m Belakang</span>
+      <span class="badge">Gerbang Depan Kanan: 10 m</span>
       <span class="badge" id="view-mode-badge">Mode: 3D Perspektif</span>
     </div>
   </div>
@@ -248,7 +248,7 @@
           <input type="checkbox" id="chk-foundation" checked onchange="toggleLayer('foundation', this.checked)" />
         </label>
         <label class="toggle-item">
-          <span>Halaman Parkir, Jalan Akses & Pagar</span>
+          <span>Lahan 50×200m, Pagar Panel & Gerbang 10m</span>
           <input type="checkbox" id="chk-site" checked onchange="toggleLayer('site', this.checked)" />
         </label>
       </div>
@@ -272,11 +272,11 @@
       </div>
 
       <div>
-        <div class="section-title">Spesifikasi Teknis Terkini</div>
+        <div class="section-title">Spesifikasi Siteplan & Bangunan</div>
         <div class="spec-box">
-          • <strong>Denah Terpotong Otomatis:</strong> Menu <em>Denah Workshop</em>, <em>Denah Kantor Lt. 1</em>, dan <em>Denah Kantor Lt. 2</em> menggunakan proyeksi *top-down* dengan pemotongan elevasi Y agar tiap lantai terlihat jelas.<br/>
-          • <strong>Pedestal Beton Bertulang:</strong> Ukuran <strong>0,50 m × 0,50 m</strong>, tinggi tetap <strong>1,00 m</strong> (0,00 m s/d +1,00 m).<br/>
-          • <strong>Pintu & Jendela:</strong> Pintu potong <strong>2 daun geser kanan–kiri</strong> &amp; jendela geser bebas portal WF 250, plus jendela samping kantor Lt. 1 &amp; Lt. 2.
+          • <strong>Lahan & Pagar Panel Keliling:</strong> Lebar <strong>50,00 m</strong> (X: -25,0m s/d +25,0m) × Panjang <strong>200,00 m</strong> (Z: -80,0m s/d +120,0m), dilengkapi pintu gerbang depan posisi kanan lebar <strong>10,00 m</strong>.<br/>
+          • <strong>Posisi Bangunan:</strong> Jarak <strong>12,00 m</strong> dari pagar kiri (dinding luar kiri di X = -13,0m, as tengah X = -6,5m) dan <strong>15,00 m</strong> dari pagar belakang (dinding belakang WS di Z = -65,0m, fasad depan kantor di Z = +5,0m).<br/>
+          • <strong>Pedestal & Pintu:</strong> Pedestal beton <strong>0,50 × 0,50 m</strong> tinggi <strong>1,00 m</strong>, 24 tiang pancang, pintu potong 2 geser kanan–kiri, dan jendela samping kantor Lt. 1 &amp; Lt. 2.
         </div>
       </div>
     </div>
@@ -321,7 +321,7 @@
     </div>
     <div class="view-bar">
       <span class="bar-tag">2D & Pondasi:</span>
-      <button class="cam-btn" id="btn-2d_top" onclick="setCameraView('2d_top', this)">Tampak Atas (2D)</button>
+      <button class="cam-btn" id="btn-2d_top" onclick="setCameraView('2d_top', this)">Siteplan Atas (2D)</button>
       <button class="cam-btn" id="btn-2d_front" onclick="setCameraView('2d_front', this)">Tampak Depan (2D)</button>
       <button class="cam-btn" id="btn-2d_back" onclick="setCameraView('2d_back', this)">Tampak Belakang (2D)</button>
       <button class="cam-btn" id="btn-2d_left" onclick="setCameraView('2d_left', this)">Tampak Samping Kiri (2D)</button>
@@ -331,10 +331,11 @@
     <div class="view-bar">
       <span class="bar-tag">3D:</span>
       <button class="cam-btn active" id="btn-ref" onclick="setCameraView('ref', this)">Depan & Plang</button>
-      <button class="cam-btn" id="btn-aerial" onclick="setCameraView('aerial', this)">Utuh (70m)</button>
+      <button class="cam-btn" id="btn-aerial" onclick="setCameraView('aerial', this)">Siteplan Utuh (50×200m)</button>
+      <button class="cam-btn" id="btn-gate" onclick="setCameraView('gate', this)">Gerbang Kanan (10m)</button>
       <button class="cam-btn" id="btn-side_r" onclick="setCameraView('side_r', this)">Kanan 3D</button>
-      <button class="cam-btn" id="btn-side_l" onclick="setCameraView('side_l', this)">Kiri 3D</button>
-      <button class="cam-btn" id="btn-ws_rear" onclick="setCameraView('ws_rear', this)">Belakang WS</button>
+      <button class="cam-btn" id="btn-side_l" onclick="setCameraView('side_l', this)">Kiri 3D (12m Setback)</button>
+      <button class="cam-btn" id="btn-ws_rear" onclick="setCameraView('ws_rear', this)">Belakang WS (15m Setback)</button>
       <button class="cam-btn" id="btn-ws_int" onclick="setCameraView('ws_int', this)">Interior WF 250</button>
       <button class="cam-btn" id="btn-found" onclick="setCameraView('found', this)">24 Pancang</button>
     </div>
@@ -346,20 +347,55 @@
 
   <script>
     // =========================================================================
-    // [TAG: SEC-01-SCENE-CAMERA-RENDERER]
+    // [TAG: SEC-01-COORDINATE-SYSTEM-50X200] — Pusat Koordinat Lahan & Bangunan
+    // =========================================================================
+    // Lahan: Lebar 50.00 m (X: -25.00 s/d +25.00), Panjang 200.00 m (Z: -80.00 s/d +120.00)
+    const SITE_WIDTH_X = 50.00;
+    const SITE_LEN_Z = 200.00;
+    const SITE_X_LEFT = -25.00;
+    const SITE_X_RIGHT = 25.00;
+    const SITE_Z_BACK = -80.00;
+    const SITE_Z_FRONT = 120.00;
+    const SITE_Z_CENTER = (SITE_Z_BACK + SITE_Z_FRONT) / 2; // +20.00
+
+    // Setback Bangunan:
+    // - 12.00 m dari pagar kiri (-25.00 + 12.00 = -13.00 m dinding luar kiri -> as tengah X = -6.50 m)
+    // - 15.00 m dari pagar belakang (-80.00 + 15.00 = -65.00 m dinding belakang WS -> fasad depan di Z = +5.00 m)
+    const BLDG_CX = -6.50;
+    const BLDG_HALF_W = 6.50; // Lebar bangunan 13.00 m (X: -13.00 s/d 0.00)
+    const BLDG_X_LEFT = BLDG_CX - BLDG_HALF_W;   // -13.00 m
+    const BLDG_X_RIGHT = BLDG_CX + BLDG_HALF_W;  //   0.00 m
+
+    const OFFICE_Z_FRONT = 5.00;
+    const OFFICE_Z_MID = 0.00;
+    const OFFICE_Z_BACK = -5.00;
+    const WS_Z_START = -5.00;
+    const WS_Z_END = -65.00;
+    const WS_Z_CENTER = -35.00;
+    const TOTAL_Z_CENTER = -30.00;
+    const TOTAL_Z_LEN = 70.00;
+
+    // Gerbang Depan Posisi Kanan Lebar 10.00 m (X: +14.00 s/d +24.00 di Z = +120.00)
+    const GATE_WIDTH = 10.00;
+    const GATE_X_RIGHT = 24.00;
+    const GATE_X_LEFT = GATE_X_RIGHT - GATE_WIDTH; // +14.00
+    const GATE_CX = (GATE_X_LEFT + GATE_X_RIGHT) / 2; // +19.00
+
+    // =========================================================================
+    // [TAG: SEC-01A-SCENE-CAMERA-RENDERER]
     // =========================================================================
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xcbe0f5);
-    scene.fog = new THREE.FogExp2(0xcbe0f5, 0.0032);
+    scene.fog = new THREE.FogExp2(0xcbe0f5, 0.0016);
 
     function getAspect() {
       return window.innerWidth / Math.max(window.innerHeight, 1);
     }
 
-    const baseOrthoSize = 84;
-    const perspCam = new THREE.PerspectiveCamera(45, getAspect(), 0.2, 600);
-    perspCam.position.set(-18.5, 11.2, 23.0);
+    const baseOrthoSize = 215;
+    const perspCam = new THREE.PerspectiveCamera(45, getAspect(), 0.2, 900);
+    perspCam.position.set(-24.0, 14.0, 28.0);
 
     const orthoCam = new THREE.OrthographicCamera(
       (-baseOrthoSize * getAspect()) / 2,
@@ -367,7 +403,7 @@
       baseOrthoSize / 2,
       -baseOrthoSize / 2,
       0.1,
-      500
+      700
     );
 
     let activeCamera = perspCam;
@@ -383,9 +419,9 @@
     const controls = new THREE.OrbitControls(activeCamera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(0, 5.2, 2.0);
+    controls.target.set(BLDG_CX, 5.2, 2.0);
 
-    // [TAG: SEC-01A-CLIPPING-PLANES] — Termasuk bidang potong vertikal (clipPlaneY) untuk Denah Lantai & Workshop
+    // [TAG: SEC-01B-CLIPPING-PLANES]
     const clipPlaneX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 20);
     const clipPlaneZ = new THREE.Plane(new THREE.Vector3(0, 0, -1), 20);
     const clipPlaneY = new THREE.Plane(new THREE.Vector3(0, -1, 0), 200);
@@ -395,17 +431,17 @@
     // [TAG: SEC-02-LIGHTING]
     // =========================================================================
     const hemiLight = new THREE.HemisphereLight(0xffffff, 0xdbeafe, 0.95);
-    hemiLight.position.set(0, 45, -28);
+    hemiLight.position.set(0, 65, 10);
     scene.add(hemiLight);
 
     const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.05);
-    dirLight.position.set(-28, 42, 22);
+    dirLight.position.set(-38, 65, 45);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.width = 2048;
     dirLight.shadow.mapSize.height = 2048;
     dirLight.shadow.camera.near = 2;
-    dirLight.shadow.camera.far = 160;
-    const d = 60;
+    dirLight.shadow.camera.far = 280;
+    const d = 115;
     dirLight.shadow.camera.left = -d;
     dirLight.shadow.camera.right = d;
     dirLight.shadow.camera.top = d;
@@ -561,6 +597,33 @@
 
       const tex = new THREE.CanvasTexture(c);
       tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createSiteAnnotationTexture(title, subtitle) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      roundRectPath(ctx, 10, 10, 492, 140, 20);
+      ctx.fill();
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 34px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(title, 256, 58);
+
+      ctx.fillStyle = '#bae6fd';
+      ctx.font = '600 23px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(subtitle, 256, 108);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
       return tex;
     }
 
@@ -817,64 +880,160 @@
       return geo;
     }
 
-    const OFFICE_GRID_X = [-6.325, -2.80, 0.92, 6.325];
+    // Grid Kolom Kantor digeser dengan BLDG_CX (-6.50m)
+    const OFFICE_GRID_X = [BLDG_CX - 6.325, BLDG_CX - 2.80, BLDG_CX + 0.92, BLDG_CX + 6.325];
     const OFFICE_GRID_Z = [-5.00, 0.00, 4.80];
 
-    const OFFICE_Z_FRONT = 5.00;
-    const OFFICE_Z_MID = 0.00;
-    const OFFICE_Z_BACK = -5.00;
-    const WS_Z_START = -5.00;
-    const WS_Z_END = -65.00;
-    const WS_Z_CENTER = -35.00;
-    const TOTAL_Z_CENTER = -30.00;
-    const TOTAL_Z_LEN = 70.00;
-
     // =========================================================================
-    // [TAG: SEC-06-SITE-AND-FENCE]
+    // [TAG: SEC-06-SITE-50X200-PANEL-FENCE-GATE-10M] — Lahan 50x200m, Pagar Panel & Gerbang 10m
     // =========================================================================
     function buildSite() {
-      const yard = new THREE.Mesh(new THREE.BoxGeometry(44, 0.2, 104), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 }));
-      yard.position.set(0, -0.1, -30);
+      // Hamparan tanah lahan 50.00m x 200.00m (ditambah bahu jalan depan 12m untuk konteks luar gerbang)
+      const yard = new THREE.Mesh(
+        new THREE.BoxGeometry(SITE_WIDTH_X, 0.2, SITE_LEN_Z),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 })
+      );
+      yard.position.set(0, -0.1, SITE_Z_CENTER);
       yard.receiveShadow = true;
       groups.site.add(yard);
 
+      // Jalan raya luar di depan gerbang (Z = +120m s/d +132m)
+      const publicRoad = new THREE.Mesh(
+        new THREE.BoxGeometry(SITE_WIDTH_X + 12, 0.18, 12.0),
+        new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85 })
+      );
+      publicRoad.position.set(0, -0.11, SITE_Z_FRONT + 6.0);
+      publicRoad.receiveShadow = true;
+      groups.site.add(publicRoad);
+
+      // Perkerasan akses masuk dari Gerbang Kanan (lebar 10m) menuju halaman depan & samping workshop
+      const roadMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.82 });
+      // Jalur masuk lurus dari gerbang kanan (Z: +120m s/d +10m)
+      addBox(groups.site, 12.0, 0.03, 110.0, GATE_CX, 0.015, 65.0, roadMat, false, true);
+      // Area manuver & parkir depan kantor/workshop (Z: +5m s/d +26m, X: -14m s/d +24m)
+      addBox(groups.site, 38.0, 0.03, 22.0, 5.0, 0.015, 16.0, roadMat, false, true);
+
+      // Lapisan tanah bawah bangunan untuk visual 24 pancang
       const soilUpper = new THREE.Mesh(
         new THREE.BoxGeometry(15.5, 12.0, 72.0),
         new THREE.MeshStandardMaterial({ color: 0x78350f, transparent: true, opacity: 0.14, depthWrite: false })
       );
-      soilUpper.position.set(0, -6.0, -30.0);
+      soilUpper.position.set(BLDG_CX, -6.0, TOTAL_Z_CENTER);
       groups.site.add(soilUpper);
 
       const soilLower = new THREE.Mesh(
         new THREE.BoxGeometry(15.5, 14.0, 72.0),
         new THREE.MeshStandardMaterial({ color: 0x475569, transparent: true, opacity: 0.12, depthWrite: false })
       );
-      soilLower.position.set(0, -19.0, -30.0);
+      soilLower.position.set(BLDG_CX, -19.0, TOTAL_Z_CENTER);
       groups.site.add(soilLower);
 
-      const fenceMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
+      // [TAG: SITE-PRECAST-PANEL-FENCE] — Pagar Panel Beton Precast Keliling 50m x 200m (Tinggi 2.40m)
+      const panelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.82 });
       const postMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
-      addBox(groups.site, 0.25, 2.4, 98, -18, 1.2, -30, fenceMat);
-      addBox(groups.site, 36, 2.4, 0.25, 0, 1.2, -80, fenceMat);
-      addBox(groups.site, 0.25, 2.4, 98, 18, 1.2, -30, fenceMat);
+      const panelSeamMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
 
-      for (let z = -78; z <= 18; z += 4) {
-        addBox(groups.site, 0.35, 2.55, 0.35, -18, 1.27, z, postMat);
-        addBox(groups.site, 0.35, 2.55, 0.35, 18, 1.27, z, postMat);
+      // 1. Pagar Kiri (X = -25.00m, Z: -80.00m s/d +120.00m, panjang 200m)
+      addBox(groups.site, 0.14, 2.40, SITE_LEN_Z, SITE_X_LEFT, 1.20, SITE_Z_CENTER, panelMat);
+      for (let z = SITE_Z_BACK; z <= SITE_Z_FRONT; z += 2.50) {
+        addBox(groups.site, 0.24, 2.55, 0.24, SITE_X_LEFT, 1.275, z, postMat);
       }
+      [0.60, 1.20, 1.80].forEach(sy => {
+        addBox(groups.site, 0.16, 0.03, SITE_LEN_Z, SITE_X_LEFT, sy, SITE_Z_CENTER, panelSeamMat, false, false);
+      });
 
+      // 2. Pagar Kanan (X = +25.00m, Z: -80.00m s/d +120.00m, panjang 200m)
+      addBox(groups.site, 0.14, 2.40, SITE_LEN_Z, SITE_X_RIGHT, 1.20, SITE_Z_CENTER, panelMat);
+      for (let z = SITE_Z_BACK; z <= SITE_Z_FRONT; z += 2.50) {
+        addBox(groups.site, 0.24, 2.55, 0.24, SITE_X_RIGHT, 1.275, z, postMat);
+      }
+      [0.60, 1.20, 1.80].forEach(sy => {
+        addBox(groups.site, 0.16, 0.03, SITE_LEN_Z, SITE_X_RIGHT, sy, SITE_Z_CENTER, panelSeamMat, false, false);
+      });
+
+      // 3. Pagar Belakang (Z = -80.00m, X: -25.00m s/d +25.00m, lebar 50m)
+      addBox(groups.site, SITE_WIDTH_X, 2.40, 0.14, 0, 1.20, SITE_Z_BACK, panelMat);
+      for (let x = SITE_X_LEFT; x <= SITE_X_RIGHT; x += 2.50) {
+        addBox(groups.site, 0.24, 2.55, 0.24, x, 1.275, SITE_Z_BACK, postMat);
+      }
+      [0.60, 1.20, 1.80].forEach(sy => {
+        addBox(groups.site, SITE_WIDTH_X, 0.03, 0.16, 0, sy, SITE_Z_BACK, panelSeamMat, false, false);
+      });
+
+      // 4. Pagar Depan (Z = +120.00m) dengan Bukaan Pintu Gerbang Posisi Kanan Lebar 10.00m (X: +14.00m s/d +24.00m)
+      // Ruas kiri pagar depan: X = -25.00m s/d +14.00m (panjang 39.00m)
+      const frontLeftLen = GATE_X_LEFT - SITE_X_LEFT; // 39.00m
+      const frontLeftCX = (SITE_X_LEFT + GATE_X_LEFT) / 2; // -5.50m
+      addBox(groups.site, frontLeftLen, 2.40, 0.14, frontLeftCX, 1.20, SITE_Z_FRONT, panelMat);
+      for (let x = SITE_X_LEFT; x <= GATE_X_LEFT; x += 2.50) {
+        addBox(groups.site, 0.24, 2.55, 0.24, x, 1.275, SITE_Z_FRONT, postMat);
+      }
+      [0.60, 1.20, 1.80].forEach(sy => {
+        addBox(groups.site, frontLeftLen, 0.03, 0.16, frontLeftCX, sy, SITE_Z_FRONT, panelSeamMat, false, false);
+      });
+
+      // Ruas ujung kanan pagar depan: X = +24.00m s/d +25.00m (panjang 1.00m)
+      addBox(groups.site, 1.00, 2.40, 0.14, 24.50, 1.20, SITE_Z_FRONT, panelMat);
+
+      // [TAG: SITE-FRONT-GATE-10M] — Pilar & Pintu Gerbang Depan Kanan Lebar 10.00m
+      const gateSteelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.65 });
+      const gateAccentMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45, metalness: 0.4 });
+      // Pilar utama gerbang kiri & kanan
+      addBox(groups.site, 0.65, 3.20, 0.65, GATE_X_LEFT, 1.60, SITE_Z_FRONT, postMat);
+      addBox(groups.site, 0.78, 0.22, 0.78, GATE_X_LEFT, 3.25, SITE_Z_FRONT, gateSteelMat);
+      addBox(groups.site, 0.65, 3.20, 0.65, GATE_X_RIGHT, 1.60, SITE_Z_FRONT, postMat);
+      addBox(groups.site, 0.78, 0.22, 0.78, GATE_X_RIGHT, 3.25, SITE_Z_FRONT, gateSteelMat);
+
+      // Rangka 2 daun pintu gerbang geser/lipat lebar total 10.00m (masing-masing 4.85m, terbuka sebagian 40% untuk akses visual)
+      const leafW = 4.60;
+      [GATE_X_LEFT + 2.45, GATE_X_RIGHT - 2.45].forEach(lx => {
+        addBox(groups.site, leafW, 0.12, 0.10, lx, 0.25, SITE_Z_FRONT + 0.18, gateSteelMat);
+        addBox(groups.site, leafW, 0.12, 0.10, lx, 2.35, SITE_Z_FRONT + 0.18, gateSteelMat);
+        addBox(groups.site, leafW, 0.65, 0.06, lx, 0.62, SITE_Z_FRONT + 0.18, gateAccentMat);
+        for (let bx = -leafW / 2 + 0.15; bx <= leafW / 2 - 0.15; bx += 0.28) {
+          addBox(groups.site, 0.05, 2.15, 0.05, lx + bx, 1.30, SITE_Z_FRONT + 0.18, gateSteelMat);
+        }
+      });
+
+      // Garis marka parkir di sebelah kiri depan kantor
       const lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
       for (let i = 0; i < 4; i++) {
-        addBox(groups.site, 0.12, 0.02, 4.8, -14.5 + i * 2.6, 0.01, 11.5, lineMat, false, false);
+        addBox(groups.site, 0.12, 0.02, 4.8, BLDG_CX - 14.5 + i * 2.6, 0.02, 11.5, lineMat, false, false);
       }
 
+      // Tanaman hias depan kantor
       const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.8 });
       for (let i = 0; i < 7; i++) {
         const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32 + (i % 3) * 0.12), leafMat);
-        bush.position.set(0.85 + (i % 2) * 0.35, 0.35 + i * 0.32, 5.25 + (i % 3) * 0.12);
+        bush.position.set(BLDG_CX + 0.85 + (i % 2) * 0.35, 0.35 + i * 0.32, 5.25 + (i % 3) * 0.12);
         bush.castShadow = true;
         groups.site.add(bush);
       }
+
+      // [TAG: SITE-DIMENSION-MARKERS] — Penanda Jarak Setback 12m Kiri, 15m Belakang & Gerbang 10m
+      const lineHelperMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      // Garis jarak 12m dari pagar kiri (-25m ke -13m)
+      addBox(groups.site, 12.0, 0.05, 0.25, -19.0, 0.05, -20.0, lineHelperMat, false, false);
+      const texSetbackLeft = createSiteAnnotationTexture('JARAK KIRI: 12,00 m', 'Pagar Kiri (-25m) ke Dinding (-13m)');
+      const lblLeft = new THREE.Mesh(new THREE.PlaneGeometry(11.0, 3.4), new THREE.MeshBasicMaterial({ map: texSetbackLeft, transparent: true, side: THREE.DoubleSide }));
+      lblLeft.rotation.x = -Math.PI / 2;
+      lblLeft.position.set(-19.0, 0.15, -16.5);
+      groups.site.add(lblLeft);
+
+      // Garis jarak 15m dari pagar belakang (-80m ke -65m)
+      addBox(groups.site, 0.25, 0.05, 15.0, BLDG_CX, 0.05, -72.5, lineHelperMat, false, false);
+      const texSetbackBack = createSiteAnnotationTexture('JARAK BELAKANG: 15,00 m', 'Pagar Belakang (-80m) ke WS (-65m)');
+      const lblBack = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 3.5), new THREE.MeshBasicMaterial({ map: texSetbackBack, transparent: true, side: THREE.DoubleSide }));
+      lblBack.rotation.x = -Math.PI / 2;
+      lblBack.position.set(BLDG_CX + 7.2, 0.15, -72.5);
+      groups.site.add(lblBack);
+
+      // Label Gerbang Depan Kanan 10m
+      const texGate = createSiteAnnotationTexture('GERBANG KANAN: 10,00 m', 'Lahan Total: 50,00 m × 200,00 m');
+      const lblGate = new THREE.Mesh(new THREE.PlaneGeometry(12.0, 3.6), new THREE.MeshBasicMaterial({ map: texGate, transparent: true, side: THREE.DoubleSide }));
+      lblGate.rotation.x = -Math.PI / 2;
+      lblGate.position.set(GATE_CX - 3.0, 0.15, SITE_Z_FRONT - 5.0);
+      groups.site.add(lblGate);
     }
 
     // =========================================================================
@@ -944,12 +1103,12 @@
     function buildFoundation() {
       pointIndexCounter = 1;
       const officeKeyPiles = new Set([
-        `-6.325,${OFFICE_GRID_Z[0]}`,
-        `6.325,${OFFICE_GRID_Z[0]}`,
-        `-6.325,${OFFICE_GRID_Z[2]}`,
-        `6.325,${OFFICE_GRID_Z[2]}`,
-        `-2.80,${OFFICE_GRID_Z[1]}`,
-        `0.92,${OFFICE_GRID_Z[1]}`
+        `${BLDG_CX - 6.325},${OFFICE_GRID_Z[0]}`,
+        `${BLDG_CX + 6.325},${OFFICE_GRID_Z[0]}`,
+        `${BLDG_CX - 6.325},${OFFICE_GRID_Z[2]}`,
+        `${BLDG_CX + 6.325},${OFFICE_GRID_Z[2]}`,
+        `${BLDG_CX - 2.80},${OFFICE_GRID_Z[1]}`,
+        `${BLDG_CX + 0.92},${OFFICE_GRID_Z[1]}`
       ]);
 
       OFFICE_GRID_X.forEach(x => {
@@ -959,10 +1118,10 @@
         });
       });
 
-      OFFICE_GRID_Z.forEach(z => addBox(g4d.footingsPedestals, 13.0, 0.4, 0.25, 0, -0.10, z, matFoundation));
+      OFFICE_GRID_Z.forEach(z => addBox(g4d.footingsPedestals, 13.0, 0.4, 0.25, BLDG_CX, -0.10, z, matFoundation));
       OFFICE_GRID_X.forEach(x => addBox(g4d.footingsPedestals, 0.25, 0.4, 9.8, x, -0.10, -0.10, matFoundation));
 
-      const wsGridX = [-6.325, 6.325];
+      const wsGridX = [BLDG_CX - 6.325, BLDG_CX + 6.325];
       const wsGridZ = [];
       for (let i = 0; i <= 10; i++) {
         wsGridZ.push(WS_Z_START - i * 6.00);
@@ -974,14 +1133,14 @@
         wsGridX.forEach(x => createFoundationPoint(x, z, hasPile));
       });
 
-      addBox(g4d.footingsPedestals, 0.3, 0.45, 60.0, -6.325, -0.10, WS_Z_CENTER, matFoundation);
-      addBox(g4d.footingsPedestals, 0.3, 0.45, 60.0, 6.325, -0.10, WS_Z_CENTER, matFoundation);
-      addBox(g4d.footingsPedestals, 13.0, 0.45, 0.3, 0, -0.10, WS_Z_END + 0.15, matFoundation);
+      addBox(g4d.footingsPedestals, 0.3, 0.45, 60.0, BLDG_CX - 6.325, -0.10, WS_Z_CENTER, matFoundation);
+      addBox(g4d.footingsPedestals, 0.3, 0.45, 60.0, BLDG_CX + 6.325, -0.10, WS_Z_CENTER, matFoundation);
+      addBox(g4d.footingsPedestals, 13.0, 0.45, 0.3, BLDG_CX, -0.10, WS_Z_END + 0.15, matFoundation);
 
       const scaleTex = createDepthScaleTexture();
       const scaleMat = new THREE.MeshBasicMaterial({ map: scaleTex, transparent: true, side: THREE.DoubleSide });
       const scaleBoard = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 26.8), scaleMat);
-      scaleBoard.position.set(-8.8, -12.2, OFFICE_Z_FRONT);
+      scaleBoard.position.set(BLDG_CX - 8.8, -12.2, OFFICE_Z_FRONT);
       g4d.piles.add(scaleBoard);
     }
 
@@ -995,15 +1154,15 @@
         });
       });
 
-      addBox(g4d.officeConcrete, 13.0, 0.15, 10.0, 0, 0.075, OFFICE_Z_MID, matStructure);
+      addBox(g4d.officeConcrete, 13.0, 0.15, 10.0, BLDG_CX, 0.075, OFFICE_Z_MID, matStructure);
 
-      OFFICE_GRID_Z.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.40, 0.24, 0, 3.35, z, matStructure));
+      OFFICE_GRID_Z.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.40, 0.24, BLDG_CX, 3.35, z, matStructure));
       OFFICE_GRID_X.forEach(x => addBox(g4d.officeConcrete, 0.24, 0.40, 9.8, x, 3.35, -0.10, matStructure));
 
-      addBox(g4d.officeConcrete, 13.0, 0.14, 6.5, 0, 3.52, -1.75, matFloorTile);
-      addBox(g4d.officeConcrete, 5.4, 0.14, 3.3, 3.65, 3.52, 3.15, matFloorTile);
+      addBox(g4d.officeConcrete, 13.0, 0.14, 6.5, BLDG_CX, 3.52, -1.75, matFloorTile);
+      addBox(g4d.officeConcrete, 5.4, 0.14, 3.3, BLDG_CX + 3.65, 3.52, 3.15, matFloorTile);
 
-      OFFICE_GRID_Z.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.35, 0.24, 0, 6.825, z, matStructure));
+      OFFICE_GRID_Z.forEach(z => addBox(g4d.officeConcrete, 13.0, 0.35, 0.24, BLDG_CX, 6.825, z, matStructure));
       OFFICE_GRID_X.forEach(x => addBox(g4d.officeConcrete, 0.24, 0.35, 9.8, x, 6.825, -0.10, matStructure));
     }
 
@@ -1011,37 +1170,37 @@
     // [TAG: SEC-09-OFFICE-INTERIOR-AND-WS-SLAB]
     // =========================================================================
     function buildInterior() {
-      addBox(g4d.roofAndInterior, 12.6, 0.03, 9.6, 0, 0.165, OFFICE_Z_MID, matFloorTile);
-      addBox(g4d.roofAndInterior, 0.16, 3.2, 9.6, 0.92, 1.75, OFFICE_Z_MID, matHebelOffice);
-      addBox(g4d.roofAndInterior, 7.2, 3.2, 0.16, -2.8, 1.75, -1.2, matHebelOffice);
-      addBox(g4d.roofAndInterior, 0.16, 3.2, 3.6, -2.8, 1.75, -3.1, matHebelOffice);
+      addBox(g4d.roofAndInterior, 12.6, 0.03, 9.6, BLDG_CX, 0.165, OFFICE_Z_MID, matFloorTile);
+      addBox(g4d.roofAndInterior, 0.16, 3.2, 9.6, BLDG_CX + 0.92, 1.75, OFFICE_Z_MID, matHebelOffice);
+      addBox(g4d.roofAndInterior, 7.2, 3.2, 0.16, BLDG_CX - 2.8, 1.75, -1.2, matHebelOffice);
+      addBox(g4d.roofAndInterior, 0.16, 3.2, 3.6, BLDG_CX - 2.8, 1.75, -3.1, matHebelOffice);
 
       const stepCount = 16;
       for (let i = 0; i < stepCount; i++) {
         const sy = 0.18 + (i + 0.5) * (3.34 / stepCount);
         const sz = 0.5 - i * 0.24;
-        addBox(g4d.roofAndInterior, 1.25, 0.16, 0.28, -5.5, sy, sz, matStructure);
+        addBox(g4d.roofAndInterior, 1.25, 0.16, 0.28, BLDG_CX - 5.5, sy, sz, matStructure);
       }
 
-      addBox(g4d.roofAndInterior, 7.2, 0.06, 0.06, -2.8, 4.55, 1.45, matDarkFrame);
-      addBox(g4d.roofAndInterior, 7.2, 0.90, 0.03, -2.8, 4.05, 1.45, matGlass, false);
+      addBox(g4d.roofAndInterior, 7.2, 0.06, 0.06, BLDG_CX - 2.8, 4.55, 1.45, matDarkFrame);
+      addBox(g4d.roofAndInterior, 7.2, 0.90, 0.03, BLDG_CX - 2.8, 4.05, 1.45, matGlass, false);
 
-      addBox(g4d.roofAndInterior, 0.16, 3.3, 6.2, 0.92, 5.25, -1.8, matHebelOffice);
-      addBox(g4d.roofAndInterior, 5.3, 3.3, 0.16, 3.65, 5.25, 0.5, matHebelOffice);
+      addBox(g4d.roofAndInterior, 0.16, 3.3, 6.2, BLDG_CX + 0.92, 5.25, -1.8, matHebelOffice);
+      addBox(g4d.roofAndInterior, 5.3, 3.3, 0.16, BLDG_CX + 3.65, 5.25, 0.5, matHebelOffice);
 
       const deskMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6, clippingPlanes: activeClips });
-      addBox(g4d.roofAndInterior, 1.8, 0.06, 0.85, -4.4, 0.92, -3.2, deskMat);
-      addBox(g4d.roofAndInterior, 2.4, 0.06, 1.1, 3.8, 4.32, 2.6, deskMat);
+      addBox(g4d.roofAndInterior, 1.8, 0.06, 0.85, BLDG_CX - 4.4, 0.92, -3.2, deskMat);
+      addBox(g4d.roofAndInterior, 2.4, 0.06, 1.1, BLDG_CX + 3.8, 4.32, 2.6, deskMat);
 
-      addBox(g4d.wsSlab, 12.7, 0.20, 59.8, 0, 0.10, WS_Z_CENTER, matWorkshopSlab);
+      addBox(g4d.wsSlab, 12.7, 0.20, 59.8, BLDG_CX, 0.10, WS_Z_CENTER, matWorkshopSlab);
       const yellowLineMat = new THREE.MeshBasicMaterial({ color: 0xeab308, clippingPlanes: activeClips });
-      addBox(g4d.wsSlab, 0.15, 0.01, 58.0, -4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
-      addBox(g4d.wsSlab, 0.15, 0.01, 58.0, 4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
+      addBox(g4d.wsSlab, 0.15, 0.01, 58.0, BLDG_CX - 4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
+      addBox(g4d.wsSlab, 0.15, 0.01, 58.0, BLDG_CX + 4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
     }
 
     // [TAG: HELPER-OFFICE-SIDE-WINDOW]
     function addOfficeSideWindow(xSide, zCenter, widthZ, heightY, yCenter) {
-      const signX = xSide < 0 ? 1 : -1;
+      const signX = xSide < BLDG_CX ? 1 : -1;
       addBox(g4d.wallsDoorsWin, 0.10, heightY, widthZ, xSide + signX * 0.06, yCenter, zCenter, matWindowGlass, false);
       addBox(g4d.wallsDoorsWin, 0.16, 0.08, widthZ + 0.08, xSide + signX * 0.06, yCenter + heightY / 2, zCenter, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.16, 0.08, widthZ + 0.08, xSide + signX * 0.06, yCenter - heightY / 2, zCenter, matDarkFrame);
@@ -1052,7 +1211,7 @@
 
     // [TAG: HELPER-WS-SLIDING-WINDOW]
     function addSlidingWindow(xSide, zCenter, widthZ, heightY, yCenter) {
-      const signX = xSide < 0 ? 1 : -1;
+      const signX = xSide < BLDG_CX ? 1 : -1;
       const trackThick = 0.09;
       const panelWidth = widthZ * 0.54;
       const panelHeight = heightY - 0.10;
@@ -1079,7 +1238,7 @@
 
     // [TAG: HELPER-WS-SPLIT-SLIDING-DOOR]
     function addSplitSlidingDoor(xSide, zCenter) {
-      const signX = xSide < 0 ? 1 : -1;
+      const signX = xSide < BLDG_CX ? 1 : -1;
       const totalWidthZ = 4.50;
       const doorHeightY = 4.40;
       const leafWidthZ = totalWidthZ / 2 - 0.02;
@@ -1109,58 +1268,58 @@
     // [TAG: SEC-10-FACADE-WINDOWS-AND-WALLS]
     // =========================================================================
     function buildFacade() {
-      addBox(g4d.wallsDoorsWin, 7.6, 0.16, 1.35, -2.75, 0.08, 5.55, matParapetWhite);
-      addBox(g4d.wallsDoorsWin, 7.8, 0.10, 0.35, -2.75, 0.05, 6.22, matParapetWhite);
+      addBox(g4d.wallsDoorsWin, 7.6, 0.16, 1.35, BLDG_CX - 2.75, 0.08, 5.55, matParapetWhite);
+      addBox(g4d.wallsDoorsWin, 7.8, 0.10, 0.35, BLDG_CX - 2.75, 0.05, 6.22, matParapetWhite);
 
-      addBox(g4d.wallsDoorsWin, 7.55, 0.36, 0.52, -2.75, 6.83, 5.15, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.38, 6.85, 0.52, -6.42, 3.58, 5.15, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.36, 6.85, 0.48, 0.92, 3.58, 5.12, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 7.55, 0.36, 0.52, BLDG_CX - 2.75, 6.83, 5.15, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.38, 6.85, 0.52, BLDG_CX - 6.42, 3.58, 5.15, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.36, 6.85, 0.48, BLDG_CX + 0.92, 3.58, 5.12, matDarkFrame);
 
-      addBox(g4d.wallsDoorsWin, 7.0, 6.49, 0.05, -2.75, 3.405, 4.98, matGlass, false);
+      addBox(g4d.wallsDoorsWin, 7.0, 6.49, 0.05, BLDG_CX - 2.75, 3.405, 4.98, matGlass, false);
       [-6.25, -5.10, -3.95, -2.80, -1.65, -0.50, 0.72].forEach(mx => {
-        addBox(g4d.wallsDoorsWin, 0.08, 6.49, 0.14, mx, 3.405, 5.02, matDarkFrame);
+        addBox(g4d.wallsDoorsWin, 0.08, 6.49, 0.14, BLDG_CX + mx, 3.405, 5.02, matDarkFrame);
       });
       [2.35, 3.55, 4.80, 5.85].forEach(ty => {
-        addBox(g4d.wallsDoorsWin, 7.0, 0.08, 0.14, -2.75, ty, 5.02, matDarkFrame);
+        addBox(g4d.wallsDoorsWin, 7.0, 0.08, 0.14, BLDG_CX - 2.75, ty, 5.02, matDarkFrame);
       });
-      addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, -2.28, 1.25, 5.08, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, -2.14, 1.25, 5.08, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, BLDG_CX - 2.28, 1.25, 5.08, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.04, 0.65, 0.08, BLDG_CX - 2.14, 1.25, 5.08, matDarkFrame);
 
-      addBox(g4d.wallsDoorsWin, 5.2, 0.28, 1.65, -4.35, 3.35, 5.75, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.28, 3.35, 0.28, -6.75, 1.675, 6.35, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 5.2, 0.28, 1.65, BLDG_CX - 4.35, 3.35, 5.75, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.28, 3.35, 0.28, BLDG_CX - 6.75, 1.675, 6.35, matDarkFrame);
 
-      addBox(g4d.wallsDoorsWin, 7.6, 5.25, 0.32, -2.75, 9.625, 5.05, matHebelOffice);
-      addBox(g4d.wallsDoorsWin, 4.6, 0.42, 0.06, -2.4, 8.05, 5.22, matMosaic);
+      addBox(g4d.wallsDoorsWin, 7.6, 5.25, 0.32, BLDG_CX - 2.75, 9.625, 5.05, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 4.6, 0.42, 0.06, BLDG_CX - 2.4, 8.05, 5.22, matMosaic);
 
-      addBox(g4d.wallsDoorsWin, 5.5, 12.25, 0.32, 3.75, 6.125, 5.05, matHebelOffice);
-      addBox(g4d.wallsDoorsWin, 5.6, 2.55, 0.14, 3.75, 10.95, 5.23, matWorkshopCladding);
-      addBox(g4d.wallsDoorsWin, 5.68, 0.08, 0.18, 3.75, 12.24, 5.24, matParapetWhite);
+      addBox(g4d.wallsDoorsWin, 5.5, 12.25, 0.32, BLDG_CX + 3.75, 6.125, 5.05, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 5.6, 2.55, 0.14, BLDG_CX + 3.75, 10.95, 5.23, matWorkshopCladding);
+      addBox(g4d.wallsDoorsWin, 5.68, 0.08, 0.18, BLDG_CX + 3.75, 12.24, 5.24, matParapetWhite);
 
-      addBox(g4d.wallsDoorsWin, 3.6, 0.85, 0.08, 3.85, 8.725, 5.23, matWindowGlass, false);
-      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.85, 9.15, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.85, 8.30, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.08, 0.85, 0.14, 2.03, 8.725, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.08, 0.85, 0.14, 5.67, 8.725, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 3.6, 0.85, 0.08, BLDG_CX + 3.85, 8.725, 5.23, matWindowGlass, false);
+      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, BLDG_CX + 3.85, 9.15, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, BLDG_CX + 3.85, 8.30, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 0.85, 0.14, BLDG_CX + 2.03, 8.725, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 0.85, 0.14, BLDG_CX + 5.67, 8.725, 5.25, matDarkFrame);
 
-      addBox(g4d.wallsDoorsWin, 5.65, 0.35, 0.75, 3.75, 6.825, 5.38, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 5.65, 0.35, 0.75, BLDG_CX + 3.75, 6.825, 5.38, matDarkFrame);
 
-      addBox(g4d.wallsDoorsWin, 2.2, 1.35, 0.08, 3.75, 1.675, 5.23, matWindowGlass, false);
-      addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 3.75, 2.35, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, 3.75, 1.00, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.08, 1.35, 0.14, 2.63, 1.675, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.08, 1.35, 0.14, 4.87, 1.675, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 2.2, 1.35, 0.08, BLDG_CX + 3.75, 1.675, 5.23, matWindowGlass, false);
+      addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, BLDG_CX + 3.75, 2.35, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 2.28, 0.08, 0.14, BLDG_CX + 3.75, 1.00, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 1.35, 0.14, BLDG_CX + 2.63, 1.675, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 1.35, 0.14, BLDG_CX + 4.87, 1.675, 5.25, matDarkFrame);
 
-      addBox(g4d.wallsDoorsWin, 3.6, 0.95, 0.08, 3.75, 5.125, 5.23, matWindowGlass, false);
-      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.75, 5.60, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, 3.75, 4.65, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.08, 0.95, 0.14, 1.93, 5.125, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.08, 0.95, 0.14, 5.57, 5.125, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 3.6, 0.95, 0.08, BLDG_CX + 3.75, 5.125, 5.23, matWindowGlass, false);
+      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, BLDG_CX + 3.75, 5.60, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, BLDG_CX + 3.75, 4.65, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 0.95, 0.14, BLDG_CX + 1.93, 5.125, 5.25, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.08, 0.95, 0.14, BLDG_CX + 5.57, 5.125, 5.25, matDarkFrame);
 
-      addBox(g4d.wallsDoorsWin, 13.15, 0.14, 0.45, 0, 12.30, 5.08, matParapetWhite);
+      addBox(g4d.wallsDoorsWin, 13.15, 0.14, 0.45, BLDG_CX, 12.30, 5.08, matParapetWhite);
 
       const canopyW = 4.00;
       const canopyD = 4.00;
-      const canopyX = 4.15;
+      const canopyX = BLDG_CX + 4.15;
       const canopyZ = 7.00;
       const canopyY = 3.15;
       addBox(g4d.wallsDoorsWin, 0.18, canopyY, 0.18, canopyX - canopyW / 2 + 0.12, canopyY / 2, canopyZ + canopyD / 2 - 0.12, matDarkFrame);
@@ -1168,26 +1327,30 @@
       addBox(g4d.wallsDoorsWin, canopyW, 0.22, canopyD, canopyX, canopyY, canopyZ, matDarkFrame);
       addBox(g4d.wallsDoorsWin, canopyW + 0.16, 0.06, canopyD + 0.16, canopyX, canopyY + 0.13, canopyZ, matRoofSheetWS);
 
-      addBox(g4d.wallsDoorsWin, 0.22, 7.00, 10.0, -6.45, 3.50, OFFICE_Z_MID, matHebelOffice);
-      addBox(g4d.wallsDoorsWin, 0.22, 7.00, 10.0, 6.45, 3.50, OFFICE_Z_MID, matHebelOffice);
+      // Dinding luar kiri di X = -12.95m (outer face -13.06m -> ~12m dari pagar kiri -25.00m) dan kanan di X = -0.05m
+      const wallLeftX = BLDG_CX - 6.45;  // -12.95 m
+      const wallRightX = BLDG_CX + 6.45; //  -0.05 m
 
-      [-6.45, 6.45].forEach(xSide => {
+      addBox(g4d.wallsDoorsWin, 0.22, 7.00, 10.0, wallLeftX, 3.50, OFFICE_Z_MID, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 0.22, 7.00, 10.0, wallRightX, 3.50, OFFICE_Z_MID, matHebelOffice);
+
+      [wallLeftX, wallRightX].forEach(xSide => {
         [-2.50, 2.40].forEach(wz => {
           addOfficeSideWindow(xSide, wz, 2.20, 1.30, 1.65);
           addOfficeSideWindow(xSide, wz, 2.20, 1.30, 5.15);
         });
       });
 
-      addBox(g4d.wallsDoorsWin, 3.8, 2.35, 0.22, -4.6, 1.175, OFFICE_Z_BACK, matHebelOffice);
-      addBox(g4d.wallsDoorsWin, 4.6, 2.35, 0.22, 1.2, 1.175, OFFICE_Z_BACK, matHebelOffice);
-      addBox(g4d.wallsDoorsWin, 1.2, 2.35, 0.22, 5.9, 1.175, OFFICE_Z_BACK, matHebelOffice);
-      addBox(g4d.wallsDoorsWin, 13.0, 4.65, 0.22, 0, 4.675, OFFICE_Z_BACK, matHebelOffice);
-      addBox(g4d.wallsDoorsWin, 1.6, 2.30, 0.08, -1.9, 1.20, OFFICE_Z_BACK, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 1.8, 2.30, 0.08, 4.4, 1.20, OFFICE_Z_BACK, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 3.8, 2.35, 0.22, BLDG_CX - 4.6, 1.175, OFFICE_Z_BACK, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 4.6, 2.35, 0.22, BLDG_CX + 1.2, 1.175, OFFICE_Z_BACK, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 1.2, 2.35, 0.22, BLDG_CX + 5.9, 1.175, OFFICE_Z_BACK, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 13.0, 4.65, 0.22, BLDG_CX, 4.675, OFFICE_Z_BACK, matHebelOffice);
+      addBox(g4d.wallsDoorsWin, 1.6, 2.30, 0.08, BLDG_CX - 1.9, 1.20, OFFICE_Z_BACK, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 1.8, 2.30, 0.08, BLDG_CX + 4.4, 1.20, OFFICE_Z_BACK, matDarkFrame);
 
-      addBox(g4d.wallsDoorsWin, 0.16, 0.16, 10.2, 6.58, 6.95, OFFICE_Z_MID, matParapetWhite);
+      addBox(g4d.wallsDoorsWin, 0.16, 0.16, 10.2, BLDG_CX + 6.58, 6.95, OFFICE_Z_MID, matParapetWhite);
       const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 7.0, 12), matParapetWhite);
-      pipe.position.set(6.58, 3.5, 4.95);
+      pipe.position.set(BLDG_CX + 6.58, 3.5, 4.95);
       g4d.wallsDoorsWin.add(pipe);
 
       const doorZs = [-20.00, -50.00];
@@ -1197,7 +1360,7 @@
         { z1: -52.25, z2: -65.00 }
       ];
 
-      [-6.45, 6.45].forEach(xSide => {
+      [wallLeftX, wallRightX].forEach(xSide => {
         wallSegments.forEach(seg => {
           const len = Math.abs(seg.z2 - seg.z1);
           const zc = (seg.z1 + seg.z2) / 2;
@@ -1219,11 +1382,11 @@
         });
       });
 
-      addBox(g4d.wallsDoorsWin, 13.0, 1.00, 0.22, 0, 0.50, WS_Z_END + 0.05, matHebelBase);
-      addBox(g4d.wallsDoorsWin, 13.0, 6.00, 0.14, 0, 4.00, WS_Z_END + 0.05, matWorkshopCladding);
+      addBox(g4d.wallsDoorsWin, 13.0, 1.00, 0.22, BLDG_CX, 0.50, WS_Z_END + 0.05, matHebelBase);
+      addBox(g4d.wallsDoorsWin, 13.0, 6.00, 0.14, BLDG_CX, 4.00, WS_Z_END + 0.05, matWorkshopCladding);
 
-      addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, -6.58, 6.95, WS_Z_CENTER, matParapetWhite);
-      addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
+      addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, BLDG_CX - 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
+      addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, BLDG_CX + 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
     }
 
     // =========================================================================
@@ -1239,11 +1402,11 @@
         clippingPlanes: activeClips
       });
 
-      addBox(groups.signage, 5.65, 1.34, 0.08, -2.75, 9.75, 5.22, matDarkFrame);
-      addBox(groups.signage, 5.55, 1.24, 0.04, -2.75, 9.75, 5.25, matParapetWhite);
+      addBox(groups.signage, 5.65, 1.34, 0.08, BLDG_CX - 2.75, 9.75, 5.22, matDarkFrame);
+      addBox(groups.signage, 5.55, 1.24, 0.04, BLDG_CX - 2.75, 9.75, 5.25, matParapetWhite);
 
       const signPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.48, 1.18), signMat);
-      signPlane.position.set(-2.75, 9.75, 5.28);
+      signPlane.position.set(BLDG_CX - 2.75, 9.75, 5.28);
       groups.signage.add(signPlane);
 
       const monumentTex = createMonumentSignTexture();
@@ -1253,17 +1416,19 @@
         metalness: 0.1
       });
 
-      addBox(groups.signage, 1.65, 0.45, 0.55, 8.2, 0.225, 7.5, matDarkFrame);
-      addBox(groups.signage, 1.4, 2.8, 0.32, 8.2, 1.85, 7.5, matParapetWhite);
-      addBox(groups.signage, 0.08, 2.85, 0.38, 7.48, 1.87, 7.5, matDarkFrame);
-      addBox(groups.signage, 0.08, 2.85, 0.38, 8.92, 1.87, 7.5, matDarkFrame);
+      // Monumen Pylon di sebelah kanan depan kantor (X = +2.2m)
+      const pylonX = BLDG_CX + 8.7; // +2.20m
+      addBox(groups.signage, 1.65, 0.45, 0.55, pylonX, 0.225, 7.5, matDarkFrame);
+      addBox(groups.signage, 1.4, 2.8, 0.32, pylonX, 1.85, 7.5, matParapetWhite);
+      addBox(groups.signage, 0.08, 2.85, 0.38, pylonX - 0.72, 1.87, 7.5, matDarkFrame);
+      addBox(groups.signage, 0.08, 2.85, 0.38, pylonX + 0.72, 1.87, 7.5, matDarkFrame);
 
       const frontPylonFace = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.72), monumentMat);
-      frontPylonFace.position.set(8.2, 1.85, 7.67);
+      frontPylonFace.position.set(pylonX, 1.85, 7.67);
       groups.signage.add(frontPylonFace);
 
       const backPylonFace = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.72), monumentMat);
-      backPylonFace.position.set(8.2, 1.85, 7.33);
+      backPylonFace.position.set(pylonX, 1.85, 7.33);
       backPylonFace.rotation.y = Math.PI;
       groups.signage.add(backPylonFace);
     }
@@ -1280,22 +1445,22 @@
       const slopeAngle = Math.atan2(rise, halfSpan);
 
       [-4.75, 0.00, 4.65].forEach(tz => {
-        addBox(g4d.wfPortal, 13.0, 0.18, 0.12, 0, yEave + 0.09, tz, matSteelTruss);
+        addBox(g4d.wfPortal, 13.0, 0.18, 0.12, BLDG_CX, yEave + 0.09, tz, matSteelTruss);
 
         const leftRafter = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.18, 0.12), matSteelTruss);
-        leftRafter.position.set(-halfSpan / 2, yEave + rise / 2, tz);
+        leftRafter.position.set(BLDG_CX - halfSpan / 2, yEave + rise / 2, tz);
         leftRafter.rotation.z = slopeAngle;
         g4d.wfPortal.add(leftRafter);
 
         const rightRafter = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.18, 0.12), matSteelTruss);
-        rightRafter.position.set(halfSpan / 2, yEave + rise / 2, tz);
+        rightRafter.position.set(BLDG_CX + halfSpan / 2, yEave + rise / 2, tz);
         rightRafter.rotation.z = -slopeAngle;
         g4d.wfPortal.add(rightRafter);
 
-        addBox(g4d.wfPortal, 0.12, rise - 0.1, 0.1, 0, yEave + rise / 2, tz, matSteelTruss);
+        addBox(g4d.wfPortal, 0.12, rise - 0.1, 0.1, BLDG_CX, yEave + rise / 2, tz, matSteelTruss);
         [-3.25, 3.25].forEach(qx => {
           const hWeb = (1 - Math.abs(qx) / halfSpan) * rise;
-          addBox(g4d.wfPortal, 0.1, hWeb, 0.09, qx, yEave + hWeb / 2, tz, matSteelTruss);
+          addBox(g4d.wfPortal, 0.1, hWeb, 0.09, BLDG_CX + qx, yEave + hWeb / 2, tz, matSteelTruss);
         });
       });
 
@@ -1311,39 +1476,39 @@
         const pz = WS_Z_START - i * 6.00;
 
         const leftCol = new THREE.Mesh(wfColGeo, matWF250);
-        leftCol.position.set(-6.325, pedTopY + colHeight / 2, pz);
+        leftCol.position.set(BLDG_CX - 6.325, pedTopY + colHeight / 2, pz);
         leftCol.castShadow = true;
         g4d.wfPortal.add(leftCol);
 
         const rightCol = new THREE.Mesh(wfColGeo, matWF250);
-        rightCol.position.set(6.325, pedTopY + colHeight / 2, pz);
+        rightCol.position.set(BLDG_CX + 6.325, pedTopY + colHeight / 2, pz);
         rightCol.castShadow = true;
         g4d.wfPortal.add(rightCol);
 
-        addBox(g4d.wfPortal, 0.42, 0.03, 0.42, -6.325, pedTopY + 0.015, pz, matDarkFrame);
-        addBox(g4d.wfPortal, 0.42, 0.03, 0.42, 6.325, pedTopY + 0.015, pz, matDarkFrame);
+        addBox(g4d.wfPortal, 0.42, 0.03, 0.42, BLDG_CX - 6.325, pedTopY + 0.015, pz, matDarkFrame);
+        addBox(g4d.wfPortal, 0.42, 0.03, 0.42, BLDG_CX + 6.325, pedTopY + 0.015, pz, matDarkFrame);
 
         const leftRafter = new THREE.Mesh(wfRafterGeo, matWF250);
-        leftRafter.position.set(-halfSpan / 2, yEave + rise / 2, pz);
+        leftRafter.position.set(BLDG_CX - halfSpan / 2, yEave + rise / 2, pz);
         leftRafter.rotation.z = slopeAngle;
         leftRafter.castShadow = true;
         g4d.wfPortal.add(leftRafter);
 
         const rightRafter = new THREE.Mesh(wfRafterGeo, matWF250);
-        rightRafter.position.set(halfSpan / 2, yEave + rise / 2, pz);
+        rightRafter.position.set(BLDG_CX + halfSpan / 2, yEave + rise / 2, pz);
         rightRafter.rotation.z = -slopeAngle;
         rightRafter.castShadow = true;
         g4d.wfPortal.add(rightRafter);
 
-        addBox(g4d.wfPortal, 0.45, 0.35, 0.22, 0, yPeak + 0.06, pz, matDarkFrame);
+        addBox(g4d.wfPortal, 0.45, 0.35, 0.22, BLDG_CX, yPeak + 0.06, pz, matDarkFrame);
       }
 
       for (let i = 1; i <= 5; i++) {
         const t = i / 6;
         const px = t * halfSpan;
         const py = yEave + (1 - t) * rise + 0.16;
-        addBox(g4d.wfPortal, 0.08, 0.14, TOTAL_Z_LEN, -px, py, TOTAL_Z_CENTER, matSteelTruss);
-        addBox(g4d.wfPortal, 0.08, 0.14, TOTAL_Z_LEN, px, py, TOTAL_Z_CENTER, matSteelTruss);
+        addBox(g4d.wfPortal, 0.08, 0.14, TOTAL_Z_LEN, BLDG_CX - px, py, TOTAL_Z_CENTER, matSteelTruss);
+        addBox(g4d.wfPortal, 0.08, 0.14, TOTAL_Z_LEN, BLDG_CX + px, py, TOTAL_Z_CENTER, matSteelTruss);
       }
 
       const gableShape = new THREE.Shape();
@@ -1355,30 +1520,30 @@
       const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 0.2, bevelEnabled: false });
 
       const sharedGable = new THREE.Mesh(gableGeo, matHebelOffice);
-      sharedGable.position.set(0, 0, OFFICE_Z_BACK - 0.1);
+      sharedGable.position.set(BLDG_CX, 0, OFFICE_Z_BACK - 0.1);
       sharedGable.castShadow = true;
       groups.roof.add(sharedGable);
 
       const rearGable = new THREE.Mesh(gableGeo, matWorkshopCladding);
-      rearGable.position.set(0, 0, WS_Z_END - 0.05);
+      rearGable.position.set(BLDG_CX, 0, WS_Z_END - 0.05);
       rearGable.castShadow = true;
       groups.roof.add(rearGable);
 
       const leftRoof = new THREE.Mesh(new THREE.BoxGeometry(slopeLen + 0.35, 0.08, TOTAL_Z_LEN + 0.15), matRoofSheetWS);
-      leftRoof.position.set(-halfSpan / 2 - 0.1, yEave + rise / 2 + 0.24, TOTAL_Z_CENTER);
+      leftRoof.position.set(BLDG_CX - halfSpan / 2 - 0.1, yEave + rise / 2 + 0.24, TOTAL_Z_CENTER);
       leftRoof.rotation.z = slopeAngle;
       leftRoof.castShadow = true;
       leftRoof.receiveShadow = true;
       groups.roof.add(leftRoof);
 
       const rightRoof = new THREE.Mesh(new THREE.BoxGeometry(slopeLen + 0.35, 0.08, TOTAL_Z_LEN + 0.15), matRoofSheetWS);
-      rightRoof.position.set(halfSpan / 2 + 0.1, yEave + rise / 2 + 0.24, TOTAL_Z_CENTER);
+      rightRoof.position.set(BLDG_CX + halfSpan / 2 + 0.1, yEave + rise / 2 + 0.24, TOTAL_Z_CENTER);
       rightRoof.rotation.z = -slopeAngle;
       rightRoof.castShadow = true;
       rightRoof.receiveShadow = true;
       groups.roof.add(rightRoof);
 
-      addBox(groups.roof, 0.45, 0.14, TOTAL_Z_LEN + 0.2, 0, yPeak + 0.26, TOTAL_Z_CENTER, matDarkFrame);
+      addBox(groups.roof, 0.45, 0.14, TOTAL_Z_LEN + 0.2, BLDG_CX, yPeak + 0.26, TOTAL_Z_CENTER, matDarkFrame);
     }
 
     buildSite();
@@ -1425,7 +1590,7 @@
     }
 
     const phases4D = [
-      { min: 0,  max: 15, label: 'Tahap 1/7: Persiapan Lahan & 24 Tiang Pancang', week: 'Minggu ke-1 s/d 2' },
+      { min: 0,  max: 15, label: 'Tahap 1/7: Pagar Panel (50×200m), Gerbang 10m & 24 Pancang', week: 'Minggu ke-1 s/d 2' },
       { min: 15, max: 30, label: 'Tahap 2/7: Cakar Ayam 1,5×1,5m & Pedestal 50×50cm (T: 1,0m)', week: 'Minggu ke-3 s/d 4' },
       { min: 30, max: 48, label: 'Tahap 3/7: Struktur Beton Kantor (7,0m) & Lantai Workshop', week: 'Minggu ke-5 s/d 7' },
       { min: 48, max: 66, label: 'Tahap 4/7: Erection Kolom & Rafter WF 250 + Gording', week: 'Minggu ke-8 s/d 10' },
@@ -1487,7 +1652,7 @@
     }
 
     // =========================================================================
-    // [TAG: SEC-14-UI-TOGGLES-AND-DENAH-CAMERA] — Denah Workshop & Kantor Lt. 1–2
+    // [TAG: SEC-14-UI-TOGGLES-AND-CAMERA-50X200]
     // =========================================================================
     let uiHidden = false;
     function toggleAllUI() {
@@ -1526,7 +1691,7 @@
 
     function updateSectionX(val) {
       document.getElementById('val-cut-x').textContent = val + '%';
-      clipPlaneX.constant = -8.0 + (val / 100) * 28.0;
+      clipPlaneX.constant = (BLDG_CX - 8.0) + (val / 100) * 28.0;
     }
 
     function updateSectionZ(val) {
@@ -1534,7 +1699,6 @@
       clipPlaneZ.constant = -68.0 + (val / 100) * 88.0;
     }
 
-    // [TAG: FN-DENAH-CUT-Y] — Mengatur pemotongan elevasi Y khusus mode Denah
     function setDenahCutY(cutY) {
       if (typeof cutY === 'number') {
         clipPlaneY.constant = cutY;
@@ -1554,24 +1718,25 @@
       orthoCam.updateProjectionMatrix();
     }
 
-    // [TAG: CAMERA-PRESETS-WITH-DENAH]
+    // [TAG: CAMERA-PRESETS-50X200]
     const cameraPresets = {
-      'denah_ws':        { modeLabel: 'Mode: Denah Workshop (13×60m)',     ortho: true,  zoom: 0.82, pos: [0.0, 120.0, WS_Z_CENTER], target: [0.0, 0.2, WS_Z_CENTER], pondasiOnly: false, cutY: 6.20 },
-      'denah_kantor_l1': { modeLabel: 'Mode: Denah Kantor Lt. 1 (13×10m)', ortho: true,  zoom: 0.22, pos: [0.0, 120.0, OFFICE_Z_MID], target: [0.0, 0.2, OFFICE_Z_MID], pondasiOnly: false, cutY: 2.95 },
-      'denah_kantor_l2': { modeLabel: 'Mode: Denah Kantor Lt. 2 (13×10m)', ortho: true,  zoom: 0.22, pos: [0.0, 120.0, OFFICE_Z_MID], target: [0.0, 3.6, OFFICE_Z_MID], pondasiOnly: false, cutY: 6.40 },
-      '2d_top':          { modeLabel: 'Mode: Tampak Atas (2D)',              ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],     target: [0.0, 0.0, -30.0],     pondasiOnly: false, cutY: null },
-      '2d_front':        { modeLabel: 'Mode: Tampak Depan (2D)',            ortho: true,  zoom: 0.24, pos: [0.0, 6.2, 120.0],       target: [0.0, 6.2, 5.0],       pondasiOnly: false, cutY: null },
-      '2d_back':         { modeLabel: 'Mode: Tampak Belakang (2D)',         ortho: true,  zoom: 0.24, pos: [0.0, 6.0, -185.0],     target: [0.0, 6.0, -65.0],     pondasiOnly: false, cutY: null },
-      '2d_left':         { modeLabel: 'Mode: Tampak Samping Kiri (2D)',     ortho: true,  zoom: 1.05, pos: [-140.0, 6.0, -30.0],   target: [0.0, 6.0, -30.0],     pondasiOnly: false, cutY: null },
-      '2d_right':        { modeLabel: 'Mode: Tampak Samping Kanan (2D)',    ortho: true,  zoom: 1.05, pos: [140.0, 6.0, -30.0],    target: [0.0, 6.0, -30.0],     pondasiOnly: false, cutY: null },
-      'pondasi_points':  { modeLabel: 'Mode: Tampak Titik Pondasi',         ortho: true,  zoom: 1.05, pos: [0.0, 120.0, -30.0],     target: [0.0, 0.0, -30.0],     pondasiOnly: true,  cutY: null },
-      ref:               { modeLabel: 'Mode: 3D Depan & Blok Plang',        ortho: false, zoom: 1.0,  pos: [-18.5, 11.2, 23.0],    target: [0.0, 5.5, 2.0],       pondasiOnly: false, cutY: null },
-      aerial:            { modeLabel: 'Mode: 3D Perspektif Utuh (70m)',    ortho: false, zoom: 1.0,  pos: [43.0, 28.0, 12.0],     target: [0.0, 4.0, -30.0],     pondasiOnly: false, cutY: null },
-      side_r:            { modeLabel: 'Mode: 3D Samping Kanan',             ortho: false, zoom: 1.0,  pos: [44.0, 8.5, -35.0],     target: [0.0, 3.8, -35.0],     pondasiOnly: false, cutY: null },
-      side_l:            { modeLabel: 'Mode: 3D Samping Kiri',              ortho: false, zoom: 1.0,  pos: [-44.0, 8.5, -35.0],    target: [0.0, 3.8, -35.0],     pondasiOnly: false, cutY: null },
-      ws_rear:           { modeLabel: 'Mode: 3D Belakang Workshop',         ortho: false, zoom: 1.0,  pos: [-18.0, 11.0, -86.0],   target: [0.0, 4.8, -55.0],     pondasiOnly: false, cutY: null },
-      ws_int:            { modeLabel: 'Mode: 3D Interior WF 250',           ortho: false, zoom: 1.0,  pos: [0.0, 3.2, -10.0],      target: [0.0, 4.0, -45.0],     pondasiOnly: false, cutY: null },
-      found:             { modeLabel: 'Mode: 3D 24 Pancang & Cakar Ayam',   ortho: false, zoom: 1.0,  pos: [46.0, -7.5, 10.0],     target: [0.0, -10.5, -30.0],   pondasiOnly: false, cutY: null }
+      'denah_ws':        { modeLabel: 'Mode: Denah Workshop (13×60m)',        ortho: true,  zoom: 0.32, pos: [BLDG_CX, 140.0, WS_Z_CENTER],   target: [BLDG_CX, 0.2, WS_Z_CENTER],   pondasiOnly: false, cutY: 6.20 },
+      'denah_kantor_l1': { modeLabel: 'Mode: Denah Kantor Lt. 1 (13×10m)',    ortho: true,  zoom: 0.09, pos: [BLDG_CX, 140.0, OFFICE_Z_MID],  target: [BLDG_CX, 0.2, OFFICE_Z_MID],  pondasiOnly: false, cutY: 2.95 },
+      'denah_kantor_l2': { modeLabel: 'Mode: Denah Kantor Lt. 2 (13×10m)',    ortho: true,  zoom: 0.09, pos: [BLDG_CX, 140.0, OFFICE_Z_MID],  target: [BLDG_CX, 3.6, OFFICE_Z_MID],  pondasiOnly: false, cutY: 6.40 },
+      '2d_top':          { modeLabel: 'Mode: Siteplan Atas 2D (50×200m)',     ortho: true,  zoom: 1.02, pos: [0.0, 220.0, SITE_Z_CENTER],     target: [0.0, 0.0, SITE_Z_CENTER],     pondasiOnly: false, cutY: null },
+      '2d_front':        { modeLabel: 'Mode: Tampak Depan (2D)',              ortho: true,  zoom: 0.14, pos: [0.0, 6.2, 220.0],               target: [0.0, 6.2, 5.0],               pondasiOnly: false, cutY: null },
+      '2d_back':         { modeLabel: 'Mode: Tampak Belakang (2D)',           ortho: true,  zoom: 0.14, pos: [0.0, 6.0, -220.0],              target: [0.0, 6.0, -65.0],             pondasiOnly: false, cutY: null },
+      '2d_left':         { modeLabel: 'Mode: Tampak Samping Kiri (2D)',       ortho: true,  zoom: 0.98, pos: [-180.0, 6.0, SITE_Z_CENTER],    target: [0.0, 6.0, SITE_Z_CENTER],     pondasiOnly: false, cutY: null },
+      '2d_right':        { modeLabel: 'Mode: Tampak Samping Kanan (2D)',      ortho: true,  zoom: 0.98, pos: [180.0, 6.0, SITE_Z_CENTER],     target: [0.0, 6.0, SITE_Z_CENTER],     pondasiOnly: false, cutY: null },
+      'pondasi_points':  { modeLabel: 'Mode: Tampak Titik Pondasi',           ortho: true,  zoom: 0.42, pos: [BLDG_CX, 140.0, TOTAL_Z_CENTER],target: [BLDG_CX, 0.0, TOTAL_Z_CENTER],pondasiOnly: true,  cutY: null },
+      ref:               { modeLabel: 'Mode: 3D Depan & Blok Plang',          ortho: false, zoom: 1.0,  pos: [BLDG_CX - 18.5, 11.2, 23.0],    target: [BLDG_CX, 5.5, 2.0],           pondasiOnly: false, cutY: null },
+      aerial:            { modeLabel: 'Mode: 3D Siteplan Utuh (50×200m)',     ortho: false, zoom: 1.0,  pos: [95.0, 78.0, 145.0],             target: [0.0, 3.0, 15.0],              pondasiOnly: false, cutY: null },
+      gate:              { modeLabel: 'Mode: 3D Gerbang Depan Kanan (10m)',   ortho: false, zoom: 1.0,  pos: [12.0, 7.5, 142.0],              target: [GATE_CX, 1.8, SITE_Z_FRONT],  pondasiOnly: false, cutY: null },
+      side_r:            { modeLabel: 'Mode: 3D Samping Kanan',               ortho: false, zoom: 1.0,  pos: [38.0, 10.5, -35.0],             target: [BLDG_CX, 3.8, -35.0],         pondasiOnly: false, cutY: null },
+      side_l:            { modeLabel: 'Mode: 3D Kiri (Jarak 12m ke Pagar)',   ortho: false, zoom: 1.0,  pos: [-23.5, 11.0, 8.0],              target: [-19.0, 2.5, -30.0],           pondasiOnly: false, cutY: null },
+      ws_rear:           { modeLabel: 'Mode: 3D Belakang (Jarak 15m ke Pagar)',ortho:false, zoom: 1.0,  pos: [14.0, 14.0, -78.5],             target: [BLDG_CX, 3.5, -70.0],         pondasiOnly: false, cutY: null },
+      ws_int:            { modeLabel: 'Mode: 3D Interior WF 250',             ortho: false, zoom: 1.0,  pos: [BLDG_CX, 3.2, -10.0],           target: [BLDG_CX, 4.0, -45.0],         pondasiOnly: false, cutY: null },
+      found:             { modeLabel: 'Mode: 3D 24 Pancang & Cakar Ayam',     ortho: false, zoom: 1.0,  pos: [BLDG_CX + 46.0, -7.5, 10.0],    target: [BLDG_CX, -10.5, -30.0],       pondasiOnly: false, cutY: null }
     };
 
     let currentOrthoZoom = 1.0;
@@ -1632,6 +1797,7 @@
       renderer.render(scene, activeCamera);
     }
 
+    updateSectionX(100);
     apply4DProgress(100);
     animate();
   </script>
