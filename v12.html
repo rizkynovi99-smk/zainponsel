@@ -1550,14 +1550,26 @@
     }
 
     // [TAG: HELPER-WS-REAR-GABLE-ACRYLIC-2X1M]
-    function addRearGableAcrylicWindow(xCenter, zRear, widthX = 2.00, heightY = 1.00, yCenter = 5.35) {
-      addBox(g4d.wallsDoorsWin, widthX - 0.08, heightY - 0.08, 0.04, xCenter, yCenter, zRear, matAcrylicGlass, false);
-      addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter + heightY / 2, zRear, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter - heightY / 2, zRear, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter - widthX / 2, yCenter, zRear, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter + widthX / 2, yCenter, zRear, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.05, heightY, 0.14, xCenter, yCenter, zRear, matDarkFrame);
-    }
+function addRearGableAcrylicWindow(xCenter, zRear, widthX = 2.00, heightY = 1.00, yCenter = 5.35) {
+  addBox(g4d.wallsDoorsWin, widthX - 0.08, heightY - 0.08, 0.04, xCenter, yCenter, zRear, matAcrylicGlass, false);
+  addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter + heightY / 2, zRear, matDarkFrame);
+  addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter - heightY / 2, zRear, matDarkFrame);
+  addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter - widthX / 2, yCenter, zRear, matDarkFrame);
+  addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter + widthX / 2, yCenter, zRear, matDarkFrame);
+  addBox(g4d.wallsDoorsWin, 0.05, heightY, 0.14, xCenter, yCenter, zRear, matDarkFrame);
+}
+
+// [TAG: HELPER-WS-REAR-GABLE-ACRYLIC-3X-2M3]
+function addThreeRearGableAcrylicWindows(centerX = 0, zRear = 0, distFromCenter = 2.30, widthX = 2.00, heightY = 1.00, yCenter = 5.35) {
+  const offsets = [-distFromCenter, 0, distFromCenter];
+
+  for (const offset of offsets) {
+    addRearGableAcrylicWindow(centerX + offset, zRear, widthX, heightY, yCenter);
+  }
+}
+
+// Contoh pemanggilan:
+// addThreeRearGableAcrylicWindows(0, zRear, 2.30);
 
     // [TAG: HELPER-WS-DOOR-CANOPY-SUSPENDED-8X6M]
     function addWorkshopDoorCanopy(xSide, zCenter) {
