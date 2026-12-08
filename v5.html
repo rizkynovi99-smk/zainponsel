@@ -25,7 +25,7 @@
       position: fixed; top: 14px; left: 14px; z-index: 20;
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow);
-      backdrop-filter: blur(8px); max-width: 660px;
+      backdrop-filter: blur(8px); max-width: 710px;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .top-bar h1 { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: 0.2px; }
@@ -188,10 +188,12 @@
   <!-- [TAG: UI-HEADER-INFO] -->
   <div class="top-bar" id="top-bar">
     <h1>4D BIM & SITEPLAN (50×200m) — KANTOR (10×13m) + WORKSHOP WF 250 (13×60m)</h1>
-    <p>Workshop: 26 Pancang • Kaca Akrilik 400×100cm / Kolom 6m • Kanopi Pintu 8×6m</p>
+    <p>Workshop: 26 Pancang • 20 Jendela Geser 2×1m (di Atas Hebel) • Akrilik Samping 4×1m &amp; Gable Belakang 2×1m</p>
     <div class="badge-row">
       <span class="badge">Pancang WS: 26 Titik</span>
-      <span class="badge">Akrilik: 400×100cm / Kolom 6m</span>
+      <span class="badge">Jendela Geser WS: 20× (2×1m)</span>
+      <span class="badge">Akrilik Samping: 20× (4×1m)</span>
+      <span class="badge">Akrilik Gable Belakang: 2× (2×1m)</span>
       <span class="badge">Kanopi Pintu: 8×6m</span>
       <span class="badge" id="view-mode-badge">Mode: 3D Perspektif</span>
     </div>
@@ -228,7 +230,7 @@
           <input type="checkbox" id="chk-truss" checked onchange="toggleLayer('truss', this.checked)" />
         </label>
         <label class="toggle-item">
-          <span>Dinding 7m, Akrilik 400×100cm & Kanopi 8×6m</span>
+          <span>Dinding, 20 Jendela 2×1m, Akrilik & Kanopi</span>
           <input type="checkbox" id="chk-facade" checked onchange="toggleLayer('facade', this.checked)" />
         </label>
         <label class="toggle-item">
@@ -274,9 +276,9 @@
       <div>
         <div class="section-title">Spesifikasi Siteplan & Bangunan</div>
         <div class="spec-box">
-          • <strong>Kanopi Pintu Workshop (8,00 m × 6,00 m):</strong> Menjorok <strong>6,00 m</strong> keluar dinding samping workshop dengan lebar <strong>8,00 m</strong> di atas setiap pintu geser (Z = -20,00 m &amp; -50,00 m, elevasi Y = 4,68 m).<br/>
-          • <strong>Kaca Akrilik Workshop (400 × 100 cm):</strong> Terpasang di tengah setiap bentang antar-kolom <strong>6,00 m</strong> pada sisi kiri &amp; kanan workshop (20 unit, elevasi Y = 4,85 – 5,85 m).<br/>
-          • <strong>Pondasi Kantor &amp; WS:</strong> 2 pondasi kantor menempel WS dihapus; WS memiliki 26 titik pancang.
+          • <strong>Jendela Geser Workshop (20 Buah, 2,00 m × 1,00 m):</strong> Terpasang tepat di atas dinding hebel bawah (<strong>Y = 1,00 – 2,00 m</strong>) pada titik tengah (center) setiap bentang kolom 6,00 m (10 sisi kiri + 10 sisi kanan).<br/>
+          • <strong>Jendela Akrilik Gable Belakang (2 Buah, 2,00 m × 1,00 m):</strong> Terpasang 1 unit per kolom gable belakang (X = -2,15 m &amp; +2,15 m dari as bangunan, elevasi Y = 4,85 – 5,85 m).<br/>
+          • <strong>Kaca Akrilik Samping (20 Buah, 400 × 100 cm):</strong> Terpasang di tengah tiap bentang 6,00 m (elevasi Y = 4,85 – 5,85 m) &amp; kanopi pintu 8,00 × 6,00 m.
         </div>
       </div>
     </div>
@@ -305,7 +307,7 @@
       <div class="phase-pill" onclick="jumpToPhase(1)">2. Cakar Ayam & Pedestal</div>
       <div class="phase-pill" onclick="jumpToPhase(2)">3. Beton Kantor & Lantai</div>
       <div class="phase-pill" onclick="jumpToPhase(3)">4. WF 250 & Gable</div>
-      <div class="phase-pill" onclick="jumpToPhase(4)">5. Dinding, Akrilik & Kanopi 8×6m</div>
+      <div class="phase-pill" onclick="jumpToPhase(4)">5. Jendela 2×1m, Akrilik & Kanopi</div>
       <div class="phase-pill" onclick="jumpToPhase(5)">6. Atap (+12m) & Kanopi</div>
       <div class="phase-pill" onclick="jumpToPhase(6)">7. Blok Plang & Finishing</div>
     </div>
@@ -1162,7 +1164,31 @@
       addBox(g4d.wallsDoorsWin, 0.14, heightY, 0.06, xSide + signX * 0.06, yCenter, zCenter, matDarkFrame);
     }
 
-    // [TAG: HELPER-WS-ACRYLIC-WINDOW-400X100CM] — Kaca Akrilik 400 cm (4,00 m) × 100 cm (1,00 m) tiap bentang kolom 6 m
+    // [TAG: HELPER-WS-SLIDING-WINDOW-2X1M] — Jendela Geser Workshop 2,00 m × 1,00 m (20 unit: center kolom, persis di atas hebel Y=1.00..2.00m)
+    function addWorkshopSlidingWindow(xSide, zCenter, widthZ = 2.00, heightY = 1.00, yCenter = 1.50) {
+      const signX = xSide < BLDG_CX ? -1 : 1;
+      const leafW = widthZ / 2 - 0.015;
+
+      // Kusen atas, bawah (persis di atas hebel Y=1.00m), kiri, kanan
+      addBox(g4d.wallsDoorsWin, 0.22, 0.07, widthZ + 0.08, xSide, yCenter + heightY / 2, zCenter, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.22, 0.07, widthZ + 0.08, xSide, yCenter - heightY / 2, zCenter, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.22, heightY, 0.07, xSide, yCenter, zCenter - widthZ / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.22, heightY, 0.07, xSide, yCenter, zCenter + widthZ / 2, matDarkFrame);
+
+      // Daun jendela geser 1 (sisi luar)
+      const leaf1Z = zCenter + leafW / 2 - 0.02;
+      addBox(g4d.wallsDoorsWin, 0.03, heightY - 0.10, leafW, xSide + signX * 0.05, yCenter, leaf1Z, matWindowGlass, false);
+      addBox(g4d.wallsDoorsWin, 0.06, heightY - 0.08, 0.05, xSide + signX * 0.05, yCenter, leaf1Z - leafW / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.06, heightY - 0.08, 0.05, xSide + signX * 0.05, yCenter, leaf1Z + leafW / 2, matDarkFrame);
+
+      // Daun jendela geser 2 (sisi dalam)
+      const leaf2Z = zCenter - leafW / 2 + 0.02;
+      addBox(g4d.wallsDoorsWin, 0.03, heightY - 0.10, leafW, xSide - signX * 0.02, yCenter, leaf2Z, matWindowGlass, false);
+      addBox(g4d.wallsDoorsWin, 0.06, heightY - 0.08, 0.05, xSide - signX * 0.02, yCenter, leaf2Z - leafW / 2, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.06, heightY - 0.08, 0.05, xSide - signX * 0.02, yCenter, leaf2Z + leafW / 2, matDarkFrame);
+    }
+
+    // [TAG: HELPER-WS-ACRYLIC-WINDOW-400X100CM] — Kaca Akrilik Samping 400 cm (4,00 m) × 100 cm (1,00 m) tiap bentang kolom 6 m
     function addAcrylicBayWindow(xSide, zCenter, widthZ = 4.00, heightY = 1.00, yCenter = 5.35) {
       addBox(g4d.wallsDoorsWin, 0.04, heightY - 0.08, widthZ - 0.08, xSide, yCenter, zCenter, matAcrylicGlass, false);
       addBox(g4d.wallsDoorsWin, 0.16, 0.07, widthZ + 0.06, xSide, yCenter + heightY / 2, zCenter, matDarkFrame);
@@ -1170,6 +1196,16 @@
       addBox(g4d.wallsDoorsWin, 0.16, heightY, 0.07, xSide, yCenter, zCenter - widthZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.16, heightY, 0.07, xSide, yCenter, zCenter + widthZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.12, heightY, 0.05, xSide, yCenter, zCenter, matDarkFrame);
+    }
+
+    // [TAG: HELPER-WS-REAR-GABLE-ACRYLIC-2X1M] — Jendela Akrilik pada Kolom Gable Belakang 2,00 m × 1,00 m (1 buah per kolom)
+    function addRearGableAcrylicWindow(xCenter, zRear, widthX = 2.00, heightY = 1.00, yCenter = 5.35) {
+      addBox(g4d.wallsDoorsWin, widthX - 0.08, heightY - 0.08, 0.04, xCenter, yCenter, zRear, matAcrylicGlass, false);
+      addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter + heightY / 2, zRear, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter - heightY / 2, zRear, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter - widthX / 2, yCenter, zRear, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter + widthX / 2, yCenter, zRear, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.05, heightY, 0.14, xCenter, yCenter, zRear, matDarkFrame);
     }
 
     // [TAG: HELPER-WS-DOOR-CANOPY-8X6M] — Kanopi 8,00 m (Z) × 6,00 m (X) menjorok keluar dinding workshop
@@ -1182,15 +1218,12 @@
       const xCenterCanopy = xSide + signX * (canopyProjX / 2 + 0.08);
       const xOuterEdge = xSide + signX * (canopyProjX + 0.08);
 
-      // Penutup atap kanopi 8,00 m × 6,00 m
       addBox(g4d.wallsDoorsWin, canopyProjX, 0.08, canopyLenZ, xCenterCanopy, canopyY + 0.06, zCenter, matDoorCanopyRoof);
 
-      // Rangka tepi depan, belakang, dan ujung luar kanopi
       addBox(g4d.wallsDoorsWin, canopyProjX + 0.06, 0.18, 0.10, xCenterCanopy, canopyY, zCenter - canopyLenZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, canopyProjX + 0.06, 0.18, 0.10, xCenterCanopy, canopyY, zCenter + canopyLenZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.12, 0.20, canopyLenZ + 0.10, xOuterEdge, canopyY - 0.01, zCenter, matDarkFrame);
 
-      // Balok gantung melintang & braket diagonal penopang proyeksi 6,00 m
       [-3.6, -1.8, 0.0, 1.8, 3.6].forEach(bz => {
         const zPos = zCenter + bz;
         addBox(g4d.wallsDoorsWin, canopyProjX - 0.06, 0.09, 0.08, xCenterCanopy, canopyY - 0.06, zPos, matDarkFrame);
@@ -1310,9 +1343,14 @@
       pipe.position.set(BLDG_CX + 6.58, 3.5, 4.95);
       g4d.wallsDoorsWin.add(pipe);
 
-      // Dinding samping workshop, kaca akrilik 400cm x 100cm tiap kolom 6m & kanopi pintu 8m x 6m
+      // =====================================================================
+      // Dinding samping workshop:
+      // 1) Hebel bawah Y = 0,00 .. 1,00 m menerus di bawah seluruh 20 jendela geser
+      // 2) 20 Jendela Geser (2,00 m x 1,00 m): center tiap kolom 6m, persis di atas hebel (Y = 1,00 .. 2,00 m)
+      // 3) 20 Kaca Akrilik (4,00 m x 1,00 m): center tiap kolom 6m (Y = 4,85 .. 5,85 m)
+      // =====================================================================
       const doorZs = [-20.00, -50.00];
-      const lowerWallSegments = [
+      const wallSegmentsNoDoor = [
         { z1: -5.00, z2: -17.75 },
         { z1: -22.25, z2: -47.75 },
         { z1: -52.25, z2: -65.00 }
@@ -1321,31 +1359,49 @@
       const acrylicW = 4.00;
       const acrylicH = 1.00;
       const acrylicYCenter = 5.35;
-      const acrylicYBottom = acrylicYCenter - acrylicH / 2;
-      const acrylicYTop = acrylicYCenter + acrylicH / 2;
+      const acrylicYBottom = acrylicYCenter - acrylicH / 2; // 4.85m
+      const acrylicYTop = acrylicYCenter + acrylicH / 2;    // 5.85m
+
+      const winW = 2.00;
+      const winH = 1.00;
+      const winYBottom = 1.00; // Persis di atas dinding hebel (tinggi hebel = 1.00m)
+      const winYTop = winYBottom + winH; // 2.00m
+      const winYCenter = winYBottom + winH / 2; // 1.50m
 
       [wallLeftX, wallRightX].forEach(xSide => {
-        lowerWallSegments.forEach(seg => {
+        // Hebel bawah penuh sepanjang 60m sehingga semua jendela geser 2x1m duduk persis di atas hebel
+        addBox(g4d.wallsDoorsWin, 0.22, 1.00, 60.00, xSide, 0.50, WS_Z_CENTER, matHebelBase);
+
+        // Dinding antara atas jendela geser (Y=2.00m) hingga bawah kaca akrilik (Y=4.85m) di luar bukaan pintu
+        wallSegmentsNoDoor.forEach(seg => {
           const len = Math.abs(seg.z2 - seg.z1);
           const zc = (seg.z1 + seg.z2) / 2;
-          addBox(g4d.wallsDoorsWin, 0.22, 1.00, len, xSide, 0.50, zc, matHebelBase);
-          addBox(g4d.wallsDoorsWin, 0.14, acrylicYBottom - 1.00, len, xSide, 1.00 + (acrylicYBottom - 1.00) / 2, zc, matWorkshopCladding);
+          addBox(g4d.wallsDoorsWin, 0.14, acrylicYBottom - winYTop, len, xSide, winYTop + (acrylicYBottom - winYTop) / 2, zc, matWorkshopCladding);
         });
 
+        // Dinding atas di atas kaca akrilik (Y=5.85m .. 7.00m)
         const topBandH = 7.00 - acrylicYTop;
         addBox(g4d.wallsDoorsWin, 0.14, topBandH, 60.00, xSide, acrylicYTop + topBandH / 2, WS_Z_CENTER, matWorkshopCladding);
 
+        // 10 bentang kolom 6m per sisi (total 20 bentang): center setiap bentang memiliki 1 jendela geser 2x1m & 1 akrilik 4x1m
         for (let i = 0; i < 10; i++) {
           const zBayStart = WS_Z_START - i * 6.00;
-          const zBayCenter = zBayStart - 3.00;
-          const pillarZ = (6.00 - acrylicW) / 2;
+          const zBayCenter = zBayStart - 3.00; // Center kolom / bentang 6m
 
+          // Segmen dinding kiri & kanan jendela geser 2x1m (Y = 1.00 .. 2.00 m)
+          const winSideZ = (6.00 - winW) / 2; // 2.00m kiri & 2.00m kanan
+          addBox(g4d.wallsDoorsWin, 0.14, winH, winSideZ, xSide, winYCenter, zBayStart - winSideZ / 2, matWorkshopCladding);
+          addBox(g4d.wallsDoorsWin, 0.14, winH, winSideZ, xSide, winYCenter, zBayStart - 6.00 + winSideZ / 2, matWorkshopCladding);
+          addWorkshopSlidingWindow(xSide, zBayCenter, winW, winH, winYCenter);
+
+          // Segmen dinding kiri & kanan kaca akrilik 4x1m (Y = 4.85 .. 5.85 m)
+          const pillarZ = (6.00 - acrylicW) / 2;
           addBox(g4d.wallsDoorsWin, 0.14, acrylicH, pillarZ, xSide, acrylicYCenter, zBayStart - pillarZ / 2, matWorkshopCladding);
           addBox(g4d.wallsDoorsWin, 0.14, acrylicH, pillarZ, xSide, acrylicYCenter, zBayStart - 6.00 + pillarZ / 2, matWorkshopCladding);
-
           addAcrylicBayWindow(xSide, zBayCenter, acrylicW, acrylicH, acrylicYCenter);
         }
 
+        // Pintu geser 2 daun + kanopi 8x6m (pintu dimulai dari Y=2.00m ke atas agar jendela geser 2x1m di atas hebel Y=1..2m tetap utuh)
         doorZs.forEach(dz => {
           addBox(g4d.wallsDoorsWin, 0.14, acrylicYBottom - 4.60, 4.50, xSide, 4.60 + (acrylicYBottom - 4.60) / 2, dz, matWorkshopCladding);
           addSplitSlidingDoor(xSide, dz);
@@ -1353,8 +1409,34 @@
         });
       });
 
-      addBox(g4d.wallsDoorsWin, 13.0, 1.00, 0.22, BLDG_CX, 0.50, WS_Z_END + 0.05, matHebelBase);
-      addBox(g4d.wallsDoorsWin, 13.0, 6.00, 0.14, BLDG_CX, 4.00, WS_Z_END + 0.05, matWorkshopCladding);
+      // =====================================================================
+      // Dinding belakang workshop (Z = -65,00 m) + 2 jendela akrilik 2,00 m x 1,00 m
+      // (1 buah pada masing-masing kolom gable belakang: X = BLDG_CX - 2.15 & BLDG_CX + 2.15)
+      // =====================================================================
+      const rearZ = WS_Z_END + 0.05;
+      const rearAcrylicW = 2.00;
+      const rearAcrylicH = 1.00;
+      const rearAcrylicY = 5.35; // Y = 4.85 .. 5.85 m
+
+      // Hebel bawah dinding belakang (Y = 0.00 .. 1.00 m)
+      addBox(g4d.wallsDoorsWin, 13.0, 1.00, 0.22, BLDG_CX, 0.50, rearZ, matHebelBase);
+      // Dinding cladding di bawah jendela akrilik gable belakang (Y = 1.00 .. 4.85 m)
+      addBox(g4d.wallsDoorsWin, 13.0, 3.85, 0.14, BLDG_CX, 2.925, rearZ, matWorkshopCladding);
+      // Dinding cladding di atas jendela akrilik gable belakang (Y = 5.85 .. 7.00 m)
+      addBox(g4d.wallsDoorsWin, 13.0, 1.15, 0.14, BLDG_CX, 6.425, rearZ, matWorkshopCladding);
+
+      // Segmen dinding horizontal di antara 2 jendela akrilik 2x1m pada elevasi Y = 4.85 .. 5.85 m
+      // Lebar total 13m: dari BLDG_CX - 6.50 ke BLDG_CX + 6.50
+      // Kolom gable 1 di BLDG_CX - 2.15 (bukaan X: -3.15 .. -1.15 relatif thd BLDG_CX)
+      // Kolom gable 2 di BLDG_CX + 2.15 (bukaan X: +1.15 .. +3.15 relatif thd BLDG_CX)
+      addBox(g4d.wallsDoorsWin, 3.35, rearAcrylicH, 0.14, BLDG_CX - 4.825, rearAcrylicY, rearZ, matWorkshopCladding);
+      addBox(g4d.wallsDoorsWin, 2.30, rearAcrylicH, 0.14, BLDG_CX, rearAcrylicY, rearZ, matWorkshopCladding);
+      addBox(g4d.wallsDoorsWin, 3.35, rearAcrylicH, 0.14, BLDG_CX + 4.825, rearAcrylicY, rearZ, matWorkshopCladding);
+
+      // Pasang 1 unit jendela akrilik 2m x 1m tepat pada masing-masing kolom gable belakang
+      GABLE_MID_OFFSETS_X.forEach(dx => {
+        addRearGableAcrylicWindow(BLDG_CX + dx, rearZ, rearAcrylicW, rearAcrylicH, rearAcrylicY);
+      });
 
       addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, BLDG_CX - 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
       addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, BLDG_CX + 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
@@ -1582,7 +1664,7 @@
       { min: 15, max: 30, label: 'Tahap 2/7: Cakar Ayam 1,5×1,5m & Pedestal 50×50cm (T: 1,0m)', week: 'Minggu ke-3 s/d 4' },
       { min: 30, max: 48, label: 'Tahap 3/7: Struktur Beton Kantor (7,0m) & Lantai Workshop', week: 'Minggu ke-5 s/d 7' },
       { min: 48, max: 66, label: 'Tahap 4/7: Erection WF 250, Gable Depan/Belakang & Gording', week: 'Minggu ke-8 s/d 10' },
-      { min: 66, max: 82, label: 'Tahap 5/7: Dinding 7m, Akrilik 400×100cm & Kanopi Pintu 8×6m', week: 'Minggu ke-11 s/d 12' },
+      { min: 66, max: 82, label: 'Tahap 5/7: 20 Jendela Geser 2×1m, Akrilik & Kanopi 8×6m', week: 'Minggu ke-11 s/d 12' },
       { min: 82, max: 93, label: 'Tahap 6/7: Atap Spandek (+12,0m) & Kanopi Parkir 4×4m', week: 'Minggu ke-13' },
       { min: 93, max: 100, label: 'Tahap 7/7: Blok Plang Fasad & Serah Terima', week: 'Minggu ke-14' }
     ];
@@ -1708,7 +1790,7 @@
 
     // [TAG: CAMERA-PRESETS-50X200]
     const cameraPresets = {
-      'denah_ws':        { modeLabel: 'Mode: Denah Workshop (13×60m)',        ortho: true,  zoom: 0.32, pos: [BLDG_CX, 140.0, WS_Z_CENTER],   target: [BLDG_CX, 0.2, WS_Z_CENTER],   pondasiOnly: false, cutY: 6.20 },
+      'denah_ws':        { modeLabel: 'Mode: Denah Workshop (13×60m)',        ortho: true,  zoom: 0.32, pos: [BLDG_CX, 140.0, WS_Z_CENTER],   target: [BLDG_CX, 0.2, WS_Z_CENTER],   pondasiOnly: false, cutY: 1.80 },
       'denah_kantor_l1': { modeLabel: 'Mode: Denah Kantor Lt. 1 (13×10m)',    ortho: true,  zoom: 0.09, pos: [BLDG_CX, 140.0, OFFICE_Z_MID],  target: [BLDG_CX, 0.2, OFFICE_Z_MID],  pondasiOnly: false, cutY: 2.95 },
       'denah_kantor_l2': { modeLabel: 'Mode: Denah Kantor Lt. 2 (13×10m)',    ortho: true,  zoom: 0.09, pos: [BLDG_CX, 140.0, OFFICE_Z_MID],  target: [BLDG_CX, 3.6, OFFICE_Z_MID],  pondasiOnly: false, cutY: 6.40 },
       '2d_top':          { modeLabel: 'Mode: Siteplan Atas 2D (50×200m)',     ortho: true,  zoom: 1.02, pos: [0.0, 220.0, SITE_Z_CENTER],     target: [0.0, 0.0, SITE_Z_CENTER],     pondasiOnly: false, cutY: null },
