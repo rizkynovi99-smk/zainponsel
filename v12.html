@@ -204,7 +204,7 @@
       <span class="badge">Lt.2: Pimpinan, Manajemen, R. Rapat Utama</span>
       <span class="badge">Pintu Kantor-WS: 1 Unit</span>
       <span class="badge">Jendela Geser WS: 16× (2×1m)</span>
-      <span class="badge">Akrilik Belakang WS: 3× (2×1m)</span>
+      <span class="badge">Akrilik Belakang WS: 3× (2×1m) Kiri-Tengah-Kanan</span>
       <span class="badge" id="view-mode-badge">Mode: 3D Perspektif</span>
     </div>
   </div>
@@ -288,7 +288,7 @@
         <div class="spec-box">
           • <strong>Denah Lantai 1:</strong> Teras Utama &amp; Ramp Akses, Lobi &amp; Resepsionis + Void ke Lt.2, Tangga Utama, Ruang Rapat Kecil, Akses ke Workshop (Belakang), Pantry, Toilet / WC (2,00×2,00 m), &amp; Ruang Staf / Admin.<br/>
           • <strong>Denah Lantai 2:</strong> Ruang Pimpinan, Void Lobi, Ruang Kerja Manajemen &amp; Finance, Ruang Rapat Utama, serta Mushola / Ruang Rehat, Pantry Kecil &amp; Gudang / Storage.<br/>
-          • <strong>Tampak Belakang Workshop:</strong> <strong>3 jendela akrilik (2,00 × 1,00 m)</strong> masing-masing di tengah kolom belakang workshop.<br/>
+          • <strong>Tampak Belakang Workshop:</strong> <strong>3 jendela akrilik (2,00 × 1,00 m)</strong> pada posisi <strong>kiri, tengah, dan kanan</strong> di tengah masing-masing bentang belakang workshop.<br/>
           • <strong>Cakar Ayam &amp; Pancang:</strong> <strong>1,50 × 1,50 m</strong> per titik + pedestal 0,50 × 0,50 m. Total <strong id="spec-pile-count">34 titik (Kantor 8 + Workshop 26)</strong> pancang.<br/>
           • <strong>Jendela Geser Workshop (16 Buah, 2,00 × 1,00 m):</strong> 8 unit per sisi (bentang non-pintu).
         </div>
@@ -1316,14 +1316,12 @@
         addBox(g4d.roofAndInterior, c, 0.05, d, x2 - c / 2, y - 0.04, (z1 + z2) / 2, trimMat, false, false);
       };
 
-      // Plafon Lt.1 (y = 3,12 m): terbuka pada area Void Lobi & Tangga
       const y1 = 3.12;
       panel(xL, xR, zB, -2.90, y1);
       panel(BLDG_CX - 3.30, xR, -2.90, 0.40, y1);
       panel(xL, BLDG_CX - 2.50, 0.40, 4.80, y1);
       panel(BLDG_CX + 0.90, xR, 0.40, 4.80, y1);
 
-      // Plafon Lt.2 (y = 6,62 m): menutup penuh Lantai 2 di bawah rangka atap
       panel(xL, xR, zB, zF, 6.62);
     }
 
@@ -1331,28 +1329,23 @@
       buildOfficeCeiling();
 
       // =====================================================================
-      // A. DENAH LANTAI 1 (Sesuai gambar acuan: Teras Utama & Ramp Akses,
-      //    Lobi & Resepsionis + Void ke Lt.2, Tangga Utama, Ruang Rapat Kecil,
-      //    Akses ke Workshop (Belakang), Pantry, Toilet / WC & Ruang Staf/Admin)
+      // A. DENAH LANTAI 1
       // =====================================================================
       const yF1 = 0.18;
       const wallH1 = 3.10;
       addBox(g4d.roofAndInterior, 12.6, 0.03, 9.6, BLDG_CX, 0.165, OFFICE_Z_MID, matFloorTile);
 
-      // Teras Utama & Ramp Akses di bagian depan (Z = +4,80..+6,10)
       addBox(g4d.roofAndInterior, 9.20, 0.12, 1.25, BLDG_CX - 1.70, 0.06, 5.45, matFloorTile);
       addBox(g4d.roofAndInterior, 3.20, 0.12, 1.35, BLDG_CX + 4.70, 0.06, 5.50, matStructure);
       addRoomLabel(g4d.roofAndInterior, 'TERAS UTAMA', 'Akses Depan', BLDG_CX - 3.60, 0.13, 5.45, 2.30, 0.65);
       addRoomLabel(g4d.roofAndInterior, 'RAMP AKSES', 'Jalur Samping Kanan', BLDG_CX + 4.70, 0.13, 5.50, 2.25, 0.65);
 
-      // Sekat vertikal utama pemisah blok kiri/tengah & blok kanan (X = BLDG_CX + 1,40)
       const colRightX = BLDG_CX + 1.40;
       addWallWithDoors(g4d.roofAndInterior, 'z', colRightX, -0.40, 4.80, [
-        { c: 1.90, w: 1.00 } // Pintu masuk ke Ruang Staf / Admin
+        { c: 1.90, w: 1.00 }
       ], yF1, wallH1);
       addWallWithDoors(g4d.roofAndInterior, 'x', -0.40, colRightX, BLDG_CX + 6.34, [], yF1, wallH1);
 
-      // Ruang Rapat Kecil (belakang-kiri: X BLDG_CX - 4,10..+0,60, Z -4,90..-1,35)
       const rrkLeftX = BLDG_CX - 4.10;
       const rrkRightX = BLDG_CX + 0.60;
       addWallWithDoors(g4d.roofAndInterior, 'z', rrkLeftX, -4.90, -1.35, [], yF1, wallH1);
@@ -1361,21 +1354,17 @@
         { c: BLDG_CX - 1.75, w: 1.00 }
       ], yF1, wallH1);
 
-      // Jalur Akses ke Workshop (Belakang) di sebelah kanan Ruang Rapat Kecil (X: rrkRightX..+2,55)
       const koridorRightX = rrkRightX + 1.95;
       addWallWithDoors(g4d.roofAndInterior, 'z', koridorRightX, -4.90, -1.35, [
         { c: -2.10, w: 0.90 }
       ], yF1, wallH1);
 
-      // Pantry di tengah-belakang (X: koridorRightX..+4,55, Z: -2,90..-1,35)
       const pantryRightX = koridorRightX + 2.00;
       addBox(g4d.roofAndInterior, 1.55, 0.78, 0.56, koridorRightX + 0.95, yF1 + 0.39, -1.68, matParapetWhite);
       addBox(g4d.roofAndInterior, 0.50, 0.45, 0.44, pantryRightX - 0.35, yF1 + 0.98, -2.35, matSanitaryWhite);
 
-      // Toilet / WC (2,00 × 2,00 m) di pojok kanan belakang Lt.1
       buildWCBlock(BLDG_CX + 5.30, -3.90, 2.00, yF1, wallH1, 'front', 'TOILET / WC');
 
-      // Tangga Utama di sisi kiri (X = BLDG_CX - 5,20, Z = -3,80..+0,40)
       const stepCount = 16;
       for (let i = 0; i < stepCount; i++) {
         const sy = yF1 + (i + 0.5) * (3.34 / stepCount);
@@ -1383,13 +1372,11 @@
         addBox(g4d.roofAndInterior, 1.70, 0.16, 0.25, BLDG_CX - 5.20, sy, sz, matStructure);
       }
 
-      // Void ke Lantai 2 di area depan-tengah Lobi (X: BLDG_CX - 2,40..+0,80, Z: +0,40..+4,20)
       addBox(g4d.roofAndInterior, 3.20, 0.06, 0.06, BLDG_CX - 0.80, yF1 + 0.96, 4.20, matDarkFrame);
       addBox(g4d.roofAndInterior, 3.20, 0.90, 0.03, BLDG_CX - 0.80, yF1 + 0.46, 4.20, matGlass, false);
       addBox(g4d.roofAndInterior, 0.06, 0.06, 3.80, BLDG_CX - 2.40, yF1 + 0.96, 2.30, matDarkFrame);
       addBox(g4d.roofAndInterior, 0.03, 0.90, 3.80, BLDG_CX - 2.40, yF1 + 0.46, 2.30, matGlass, false);
 
-      // Furnitur & Label Lantai 1
       buildMeetingSet(BLDG_CX - 1.75, -3.15, yF1, 2.30, 1.00, 3);
       buildOfficeDeskSet(BLDG_CX - 4.75, 1.50, yF1, 0, 1.75, 0.72);
       addBox(g4d.roofAndInterior, 0.70, 0.45, 1.55, BLDG_CX - 5.55, yF1 + 0.225, 3.10, matDarkFrame);
@@ -1407,14 +1394,11 @@
       addRoomLabel(g4d.roofAndInterior, 'AKSES WORKSHOP', '(BELAKANG)', rrkRightX + 0.98, yF1 + 0.04, -3.15, 1.75, 0.75);
 
       // =====================================================================
-      // B. DENAH LANTAI 2 (Sesuai gambar acuan: Ruang Pimpinan, Void Lobi,
-      //    Ruang Kerja Manajemen & Finance, Ruang Rapat Utama, Tangga Utama,
-      //    Mushola / Ruang Rehat, Pantry Kecil & Gudang / Storage)
+      // B. DENAH LANTAI 2
       // =====================================================================
       const yF2 = 3.59;
       const wallH2 = 3.03;
 
-      // Railing Void Lobi di tengah-depan Lt.2 (X: BLDG_CX - 2,40..+0,80, Z: +0,40..+4,20)
       addBox(g4d.roofAndInterior, 3.20, 0.06, 0.06, BLDG_CX - 0.80, yF2 + 0.96, 4.20, matDarkFrame);
       addBox(g4d.roofAndInterior, 3.20, 0.90, 0.03, BLDG_CX - 0.80, yF2 + 0.46, 4.20, matGlass, false);
       addBox(g4d.roofAndInterior, 0.06, 0.06, 3.80, BLDG_CX - 2.40, yF2 + 0.96, 2.30, matDarkFrame);
@@ -1422,7 +1406,6 @@
       addBox(g4d.roofAndInterior, 0.06, 0.06, 3.80, BLDG_CX + 0.80, yF2 + 0.96, 2.30, matDarkFrame);
       addBox(g4d.roofAndInterior, 0.03, 0.90, 3.80, BLDG_CX + 0.80, yF2 + 0.46, 2.30, matGlass, false);
 
-      // Ruang Pimpinan (Kiri-Depan: X BLDG_CX - 6,34..-2,40, Z +0,40..+4,80)
       addWallWithDoors(g4d.roofAndInterior, 'z', BLDG_CX - 2.40, 0.40, 4.80, [
         { c: 1.15, w: 0.95 }
       ], yF2, wallH2);
@@ -1430,35 +1413,29 @@
         { c: BLDG_CX - 3.30, w: 0.95 }
       ], yF2, wallH2);
 
-      // Baris Belakang Lt.2 (Z = -2,80): Mushola / Ruang Rehat, Pantry Kecil & Gudang / Storage
       addWallWithDoors(g4d.roofAndInterior, 'x', -2.80, rrkLeftX, BLDG_CX + 6.34, [
         { c: BLDG_CX - 2.30, w: 1.00 },
         { c: BLDG_CX + 2.30, w: 0.95 },
         { c: BLDG_CX + 4.85, w: 0.95 }
       ], yF2, wallH2);
 
-      // Sekat pembatas antara Mushola, Pantry Kecil & Gudang / Storage
       addWallWithDoors(g4d.roofAndInterior, 'z', rrkLeftX, -4.90, -2.80, [], yF2, wallH2);
       addWallWithDoors(g4d.roofAndInterior, 'z', BLDG_CX + 1.00, -4.90, -2.80, [], yF2, wallH2);
       addWallWithDoors(g4d.roofAndInterior, 'z', BLDG_CX + 3.65, -4.90, -2.80, [], yF2, wallH2);
 
-      // Ruang Rapat Utama di kanan-depan (X: BLDG_CX + 1,00..+6,34, Z +0,20..+4,80)
       addWallWithDoors(g4d.roofAndInterior, 'z', BLDG_CX + 1.00, 0.20, 4.80, [
         { c: 0.95, w: 1.05 }
       ], yF2, wallH2);
       addWallWithDoors(g4d.roofAndInterior, 'x', 0.20, BLDG_CX + 1.00, BLDG_CX + 6.34, [], yF2, wallH2);
 
-      // Furnitur & Label Lantai 2
       buildOfficeDeskSet(BLDG_CX - 4.45, 3.10, yF2, Math.PI, 1.75, 0.80);
       addBox(g4d.roofAndInterior, 1.45, 0.45, 0.72, BLDG_CX - 5.15, yF2 + 0.225, 1.25, matDarkFrame);
 
-      // Ruang Kerja Manajemen & Finance (+3,90)
       buildOfficeDeskSet(BLDG_CX + 3.55, -0.75, yF2, Math.PI, 1.40, 0.68);
       buildOfficeDeskSet(BLDG_CX + 5.15, -0.75, yF2, Math.PI, 1.40, 0.68);
       buildOfficeDeskSet(BLDG_CX + 3.55, -2.05, yF2, 0, 1.40, 0.68);
       buildOfficeDeskSet(BLDG_CX + 5.15, -2.05, yF2, 0, 1.40, 0.68);
 
-      // Meja Ruang Rapat Utama
       buildMeetingSet(BLDG_CX + 3.70, 2.50, yF2, 2.75, 1.15, 4);
 
       addRoomLabel(g4d.roofAndInterior, 'RUANG PIMPINAN', 'Executive Room', BLDG_CX - 4.45, yF2 + 0.04, 2.10, 2.35, 0.84);
@@ -1469,7 +1446,6 @@
       addRoomLabel(g4d.roofAndInterior, 'PANTRY KECIL', 'Pantry Lt. 2', BLDG_CX + 2.32, yF2 + 0.04, -3.85, 1.95, 0.78);
       addRoomLabel(g4d.roofAndInterior, 'GUDANG / STORAGE', 'Penyimpanan Arsip', BLDG_CX + 5.00, yF2 + 0.04, -3.85, 2.10, 0.78);
 
-      // Lantai Workshop
       addBox(g4d.wsSlab, 12.7, 0.20, 59.8, BLDG_CX, 0.10, WS_Z_CENTER, matWorkshopSlab);
       const yellowLineMat = new THREE.MeshBasicMaterial({ color: 0xeab308, clippingPlanes: activeClips });
       addBox(g4d.wsSlab, 0.15, 0.01, 58.0, BLDG_CX - 4.2, 0.21, WS_Z_CENTER, yellowLineMat, false, false);
@@ -1550,26 +1526,14 @@
     }
 
     // [TAG: HELPER-WS-REAR-GABLE-ACRYLIC-2X1M]
-function addRearGableAcrylicWindow(xCenter, zRear, widthX = 2.00, heightY = 1.00, yCenter = 5.35) {
-  addBox(g4d.wallsDoorsWin, widthX - 0.08, heightY - 0.08, 0.04, xCenter, yCenter, zRear, matAcrylicGlass, false);
-  addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter + heightY / 2, zRear, matDarkFrame);
-  addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter - heightY / 2, zRear, matDarkFrame);
-  addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter - widthX / 2, yCenter, zRear, matDarkFrame);
-  addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter + widthX / 2, yCenter, zRear, matDarkFrame);
-  addBox(g4d.wallsDoorsWin, 0.05, heightY, 0.14, xCenter, yCenter, zRear, matDarkFrame);
-}
-
-// [TAG: HELPER-WS-REAR-GABLE-ACRYLIC-3X-2M3]
-function addThreeRearGableAcrylicWindows(centerX = 0, zRear = 0, distFromCenter = 2.30, widthX = 2.00, heightY = 1.00, yCenter = 5.35) {
-  const offsets = [-distFromCenter, 0, distFromCenter];
-
-  for (const offset of offsets) {
-    addRearGableAcrylicWindow(centerX + offset, zRear, widthX, heightY, yCenter);
-  }
-}
-
-// Contoh pemanggilan:
-// addThreeRearGableAcrylicWindows(0, zRear, 2.30);
+    function addRearGableAcrylicWindow(xCenter, zRear, widthX = 2.00, heightY = 1.00, yCenter = 5.35) {
+      addBox(g4d.wallsDoorsWin, widthX - 0.08, heightY - 0.08, 0.04, xCenter, yCenter, zRear, matAcrylicGlass, false);
+      addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter + heightY / 2, zRear, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter - heightY / 2, zRear, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter - widthX / 2, yCenter, zRear, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.07, heightY, 0.18, xCenter + widthX / 2, yCenter, zRear, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.05, heightY, 0.14, xCenter, yCenter, zRear, matDarkFrame);
+    }
 
     // [TAG: HELPER-WS-DOOR-CANOPY-SUSPENDED-8X6M]
     function addWorkshopDoorCanopy(xSide, zCenter) {
@@ -1706,7 +1670,6 @@ function addThreeRearGableAcrylicWindows(centerX = 0, zRear = 0, distFromCenter 
       buildOfficeSideWallWithOpenings(wallLeftX);
       buildOfficeSideWallWithOpenings(wallRightX);
 
-      // Dinding pemisah belakang kantor (Z = -5.00 m): 1 Pintu ke Workshop pada jalur akses belakang
       const singleDoorX = BLDG_CX - 0.77;
       const singleDoorW = 1.10;
       const singleDoorH = 2.25;
@@ -1789,24 +1752,41 @@ function addThreeRearGableAcrylicWindows(centerX = 0, zRear = 0, distFromCenter 
         });
       });
 
-      // Tampak Belakang Workshop: 3 Jendela Akrilik (2,00 × 1,00 m) masing-masing di tengah kolom belakang workshop
+      // Tampak Belakang Workshop: 3 Jendela Akrilik (2,00 × 1,00 m) di tengah masing-masing bentang (Kiri, Tengah, Kanan)
       const rearZ = WS_Z_END + 0.05;
       const rearAcrylicW = 2.00;
       const rearAcrylicH = 1.00;
       const rearAcrylicY = 5.35;
-      const rearWinXs = [BLDG_CX - 6.325, BLDG_CX, BLDG_CX + 6.325];
+
+      const rearLeftEdgeX = BLDG_CX - 6.325;
+      const rearGableLeftX = BLDG_CX + GABLE_MID_OFFSETS_X[0];
+      const rearGableRightX = BLDG_CX + GABLE_MID_OFFSETS_X[1];
+      const rearRightEdgeX = BLDG_CX + 6.325;
+
+      const rearBayLeftCX = (rearLeftEdgeX + rearGableLeftX) / 2;
+      const rearBayMidCX = (rearGableLeftX + rearGableRightX) / 2;
+      const rearBayRightCX = (rearGableRightX + rearRightEdgeX) / 2;
+      const rearWinXs = [rearBayLeftCX, rearBayMidCX, rearBayRightCX];
 
       addBox(g4d.wallsDoorsWin, 13.0, 1.00, 0.22, BLDG_CX, 0.50, rearZ, matHebelBase);
       addBox(g4d.wallsDoorsWin, 13.0, 3.85, 0.14, BLDG_CX, 2.925, rearZ, matWorkshopCladding);
       addBox(g4d.wallsDoorsWin, 13.0, 1.15, 0.14, BLDG_CX, 6.425, rearZ, matWorkshopCladding);
 
-      addBox(g4d.wallsDoorsWin, 4.325, rearAcrylicH, 0.14, BLDG_CX - 4.1625, rearAcrylicY, rearZ, matWorkshopCladding);
-      addBox(g4d.wallsDoorsWin, 4.325, rearAcrylicH, 0.14, BLDG_CX, rearAcrylicY, rearZ, matWorkshopCladding);
-      addBox(g4d.wallsDoorsWin, 4.325, rearAcrylicH, 0.14, BLDG_CX + 4.1625, rearAcrylicY, rearZ, matWorkshopCladding);
-
+      const xBoundaryLeft = BLDG_CX - 6.50;
+      const xBoundaryRight = BLDG_CX + 6.50;
+      let curRearX = xBoundaryLeft;
       rearWinXs.forEach(wx => {
+        const w1 = wx - rearAcrylicW / 2;
+        const w2 = wx + rearAcrylicW / 2;
+        if (w1 > curRearX + 0.01) {
+          addBox(g4d.wallsDoorsWin, w1 - curRearX, rearAcrylicH, 0.14, (curRearX + w1) / 2, rearAcrylicY, rearZ, matWorkshopCladding);
+        }
         addRearGableAcrylicWindow(wx, rearZ, rearAcrylicW, rearAcrylicH, rearAcrylicY);
+        curRearX = w2;
       });
+      if (xBoundaryRight > curRearX + 0.01) {
+        addBox(g4d.wallsDoorsWin, xBoundaryRight - curRearX, rearAcrylicH, 0.14, (curRearX + xBoundaryRight) / 2, rearAcrylicY, rearZ, matWorkshopCladding);
+      }
 
       addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, BLDG_CX - 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
       addBox(g4d.wallsDoorsWin, 0.18, 0.18, 60.2, BLDG_CX + 6.58, 6.95, WS_Z_CENTER, matParapetWhite);
