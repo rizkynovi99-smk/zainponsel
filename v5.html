@@ -188,13 +188,14 @@
   <!-- [TAG: UI-HEADER-INFO] -->
   <div class="top-bar" id="top-bar">
     <h1>4D BIM & SITEPLAN (50×200m) — KANTOR (10×13m) + WORKSHOP WF 250 (13×60m)</h1>
-    <p>Workshop: 26 Pancang • 20 Jendela Geser 2×1m • Akrilik Gable 2×1m • Kanopi Pintu Sistem Gantung Tanpa Tiang</p>
+    <p>Total Pancang: 34 Titik (26 WS + 8 Kantor) • 20 Jendela Geser 2×1m • Kanopi Depan Pakai Tiang • Kanopi WS Gantung</p>
     <div class="badge-row">
-      <span class="badge">Pancang WS: 26 Titik</span>
+      <span class="badge">Total Pancang: 34 Titik</span>
       <span class="badge">Jendela Geser WS: 20× (2×1m)</span>
       <span class="badge">Akrilik Samping: 20× (4×1m)</span>
       <span class="badge">Akrilik Gable: 2× (2×1m)</span>
-      <span class="badge">Kanopi Gantung Tanpa Tiang: 8×6m &amp; 4×4m</span>
+      <span class="badge">Kanopi Depan: Tiang 4×4m</span>
+      <span class="badge">Kanopi WS: Gantung 8×6m</span>
       <span class="badge" id="view-mode-badge">Mode: 3D Perspektif</span>
     </div>
   </div>
@@ -230,7 +231,7 @@
           <input type="checkbox" id="chk-truss" checked onchange="toggleLayer('truss', this.checked)" />
         </label>
         <label class="toggle-item">
-          <span>Dinding, Jendela, Akrilik & Kanopi Gantung</span>
+          <span>Dinding, Jendela, Akrilik & Kanopi</span>
           <input type="checkbox" id="chk-facade" checked onchange="toggleLayer('facade', this.checked)" />
         </label>
         <label class="toggle-item">
@@ -246,7 +247,7 @@
           <input type="checkbox" id="chk-structure" checked onchange="toggleLayer('structure', this.checked)" />
         </label>
         <label class="toggle-item">
-          <span>Cakar Ayam & Pancang (26 Titik WS)</span>
+          <span>Cakar Ayam & Pancang (34 Titik Total)</span>
           <input type="checkbox" id="chk-foundation" checked onchange="toggleLayer('foundation', this.checked)" />
         </label>
         <label class="toggle-item">
@@ -276,11 +277,10 @@
       <div>
         <div class="section-title">Spesifikasi Siteplan & Bangunan</div>
         <div class="spec-box">
-          • <strong>Kanopi Pintu Sistem Gantung Tanpa Tiang:</strong><br/>
-          &nbsp;&nbsp;1. <em>Kanopi Pintu Workshop (8,00 × 6,00 m):</em> Kantilever tanpa tiang &amp; tanpa siku bawah, digantung menggunakan <strong>5 sling tarik baja (tension rod)</strong> ke kolom/ring atas dinding (Y = 6,95 m).<br/>
-          &nbsp;&nbsp;2. <em>Kanopi Pintu Depan Kantor (4,00 × 4,00 m):</em> Kantilever tanpa tiang depan, digantung dengan <strong>3 sling tarik baja</strong> ke balok lantai 2 (Y = 6,825 m).<br/>
-          • <strong>Jendela Geser Workshop (20 Buah, 2,00 × 1,00 m):</strong> Center tiap kolom 6,00 m, persis di atas dinding hebel (Y = 1,00 – 2,00 m).<br/>
-          • <strong>Akrilik Gable Belakang (2 Buah, 2,00 × 1,00 m):</strong> 1 unit per kolom gable belakang (Y = 4,85 – 5,85 m).
+          • <strong>Total Pancang (34 Titik):</strong> 26 titik pada workshop + 8 titik pada struktur kantor (2 titik interior depan kantor menggunakan cakar ayam saja).<br/>
+          • <strong>Kanopi Depan Kantor (4,00 × 4,00 m):</strong> Menggunakan <strong>2 tiang penyangga depan</strong>.<br/>
+          • <strong>Kanopi Pintu Workshop (8,00 × 6,00 m):</strong> Sistem gantung <em>tension rod</em> tanpa tiang.<br/>
+          • <strong>Jendela Geser Workshop (20 Buah, 2,00 × 1,00 m):</strong> Center tiap kolom 6,00 m, persis di atas hebel (Y = 1,00 – 2,00 m) &amp; akrilik gable belakang 2× (2,00 × 1,00 m).
         </div>
       </div>
     </div>
@@ -305,11 +305,11 @@
     </div>
     <input type="range" class="timeline-slider" id="slider-4d" min="0" max="100" value="100" oninput="setProgress4D(this.value)" />
     <div class="phase-pills" id="phase-pills">
-      <div class="phase-pill" onclick="jumpToPhase(0)">1. Site & 26 Pancang WS</div>
+      <div class="phase-pill" onclick="jumpToPhase(0)">1. Site & 34 Pancang</div>
       <div class="phase-pill" onclick="jumpToPhase(1)">2. Cakar Ayam & Pedestal</div>
       <div class="phase-pill" onclick="jumpToPhase(2)">3. Beton Kantor & Lantai</div>
       <div class="phase-pill" onclick="jumpToPhase(3)">4. WF 250 & Gable</div>
-      <div class="phase-pill" onclick="jumpToPhase(4)">5. Jendela, Akrilik & Kanopi Gantung</div>
+      <div class="phase-pill" onclick="jumpToPhase(4)">5. Jendela, Akrilik & Kanopi</div>
       <div class="phase-pill" onclick="jumpToPhase(5)">6. Atap Spandek (+12m)</div>
       <div class="phase-pill" onclick="jumpToPhase(6)">7. Blok Plang & Finishing</div>
     </div>
@@ -341,7 +341,7 @@
       <button class="cam-btn" id="btn-side_l" onclick="setCameraView('side_l', this)">Kiri 3D (12m Setback)</button>
       <button class="cam-btn" id="btn-ws_rear" onclick="setCameraView('ws_rear', this)">Belakang WS (15m Setback)</button>
       <button class="cam-btn" id="btn-ws_int" onclick="setCameraView('ws_int', this)">Interior WF 250</button>
-      <button class="cam-btn" id="btn-found" onclick="setCameraView('found', this)">26 Pancang WS</button>
+      <button class="cam-btn" id="btn-found" onclick="setCameraView('found', this)">34 Pancang Total</button>
     </div>
   </div>
 
@@ -831,7 +831,6 @@
       return mesh;
     }
 
-    // Helper batang penggantung baja (tension rod) dari titik angkur dinding atas ke rangka ujung kanopi
     function addSuspensionRod(group, p1, p2, radius = 0.032, mat = matTensionRod) {
       const v1 = new THREE.Vector3(...p1);
       const v2 = new THREE.Vector3(...p2);
@@ -844,7 +843,6 @@
       rod.castShadow = true;
       group.add(rod);
 
-      // Turnbuckle / selongsong pengencang sling di tengah bentang batang tarik
       const turnbuckle = new THREE.Mesh(new THREE.CylinderGeometry(radius * 1.65, radius * 1.65, 0.36, 12), matJointPlate);
       turnbuckle.position.copy(mid);
       turnbuckle.quaternion.copy(rod.quaternion);
@@ -1012,9 +1010,11 @@
     }
 
     // =========================================================================
-    // [TAG: SEC-07-FOUNDATION-PEDESTAL-50X50-1M]
+    // [TAG: SEC-07-FOUNDATION-PEDESTAL-34-PILES] — Total 34 Titik Pancang (26 WS + 8 Kantor)
     // =========================================================================
     let pointIndexCounter = 1;
+    let totalPileCounter = 0;
+
     function createFoundationPoint(x, z, hasPile = true) {
       const code = 'P' + String(pointIndexCounter++).padStart(2, '0');
       addBox(g4d.footingsPedestals, 1.50, 0.45, 1.50, x, -1.275, z, matFoundation);
@@ -1039,6 +1039,7 @@
       g4d.footingsPedestals.add(labelPlane);
 
       if (hasPile) {
+        totalPileCounter++;
         const pileRadius = 0.16;
         const pileLength = 24.0;
         const pileTopY = -1.50;
@@ -1077,15 +1078,19 @@
 
     function buildFoundation() {
       pointIndexCounter = 1;
+      totalPileCounter = 0;
 
       const outerLeftX = BLDG_CX - 6.325;
       const outerRightX = BLDG_CX + 6.325;
 
-      OFFICE_GRID_X.forEach(x => {
+      // Kantor: 12 titik grid, 2 titik interior depan (OFFICE_GRID_X[1] & [2] di OFFICE_Z_FRONT)
+      // memakai cakar ayam saja (hasPile = false), sehingga pancang kantor = 8 titik.
+      OFFICE_GRID_X.forEach((x, xi) => {
         OFFICE_GRID_Z.forEach(z => {
           const attachedToWorkshop = (z === OFFICE_Z_BACK) && (x === outerLeftX || x === outerRightX);
           if (!attachedToWorkshop) {
-            createFoundationPoint(x, z, true);
+            const isFrontInterior = (z === OFFICE_Z_FRONT) && (xi === 1 || xi === 2);
+            createFoundationPoint(x, z, !isFrontInterior);
           }
         });
       });
@@ -1093,6 +1098,8 @@
       OFFICE_GRID_Z.forEach(z => addBox(g4d.footingsPedestals, 13.0, 0.4, 0.25, BLDG_CX, -0.10, z, matFoundation));
       OFFICE_GRID_X.forEach(x => addBox(g4d.footingsPedestals, 0.25, 0.4, 9.8, x, -0.10, -0.10, matFoundation));
 
+      // Workshop: 22 titik perimeter + 2 titik gable depan + 2 titik gable belakang = 26 titik pancang.
+      // Total keseluruhan = 8 (kantor) + 26 (workshop) = 34 titik pancang.
       const wsGridX = [outerLeftX, outerRightX];
       const wsGridZ = [];
       for (let i = 0; i <= 10; i++) {
@@ -1187,7 +1194,7 @@
       addBox(g4d.wallsDoorsWin, 0.14, heightY, 0.06, xSide + signX * 0.06, yCenter, zCenter, matDarkFrame);
     }
 
-    // [TAG: HELPER-WS-SLIDING-WINDOW-2X1M] — Jendela Geser Workshop 2,00 m × 1,00 m (20 unit: center kolom, persis di atas hebel Y=1.00..2.00m)
+    // [TAG: HELPER-WS-SLIDING-WINDOW-2X1M]
     function addWorkshopSlidingWindow(xSide, zCenter, widthZ = 2.00, heightY = 1.00, yCenter = 1.50) {
       const signX = xSide < BLDG_CX ? -1 : 1;
       const leafW = widthZ / 2 - 0.015;
@@ -1208,7 +1215,7 @@
       addBox(g4d.wallsDoorsWin, 0.06, heightY - 0.08, 0.05, xSide - signX * 0.02, yCenter, leaf2Z + leafW / 2, matDarkFrame);
     }
 
-    // [TAG: HELPER-WS-ACRYLIC-WINDOW-400X100CM] — Kaca Akrilik Samping 400 cm (4,00 m) × 100 cm (1,00 m) tiap bentang kolom 6 m
+    // [TAG: HELPER-WS-ACRYLIC-WINDOW-400X100CM]
     function addAcrylicBayWindow(xSide, zCenter, widthZ = 4.00, heightY = 1.00, yCenter = 5.35) {
       addBox(g4d.wallsDoorsWin, 0.04, heightY - 0.08, widthZ - 0.08, xSide, yCenter, zCenter, matAcrylicGlass, false);
       addBox(g4d.wallsDoorsWin, 0.16, 0.07, widthZ + 0.06, xSide, yCenter + heightY / 2, zCenter, matDarkFrame);
@@ -1218,7 +1225,7 @@
       addBox(g4d.wallsDoorsWin, 0.12, heightY, 0.05, xSide, yCenter, zCenter, matDarkFrame);
     }
 
-    // [TAG: HELPER-WS-REAR-GABLE-ACRYLIC-2X1M] — Jendela Akrilik pada Kolom Gable Belakang 2,00 m × 1,00 m (1 buah per kolom)
+    // [TAG: HELPER-WS-REAR-GABLE-ACRYLIC-2X1M]
     function addRearGableAcrylicWindow(xCenter, zRear, widthX = 2.00, heightY = 1.00, yCenter = 5.35) {
       addBox(g4d.wallsDoorsWin, widthX - 0.08, heightY - 0.08, 0.04, xCenter, yCenter, zRear, matAcrylicGlass, false);
       addBox(g4d.wallsDoorsWin, widthX + 0.06, 0.07, 0.18, xCenter, yCenter + heightY / 2, zRear, matDarkFrame);
@@ -1228,38 +1235,28 @@
       addBox(g4d.wallsDoorsWin, 0.05, heightY, 0.14, xCenter, yCenter, zRear, matDarkFrame);
     }
 
-    // [TAG: HELPER-WS-DOOR-CANOPY-SUSPENDED-8X6M] — Kanopi Pintu Sistem Gantung Tanpa Tiang (8,00 m × 6,00 m)
+    // [TAG: HELPER-WS-DOOR-CANOPY-SUSPENDED-8X6M] — Kanopi Pintu Workshop Sistem Gantung Tanpa Tiang (8,00 m × 6,00 m)
     function addWorkshopDoorCanopy(xSide, zCenter) {
       const signX = xSide < BLDG_CX ? -1 : 1;
       const canopyLenZ = 8.00;
       const canopyProjX = 6.00;
       const canopyY = 4.68;
-      const anchorTopY = 6.95; // Titik angkur sling tarik pada ring/kolom atas dinding workshop
+      const anchorTopY = 6.95;
 
       const xCenterCanopy = xSide + signX * (canopyProjX / 2 + 0.08);
       const xOuterEdge = xSide + signX * (canopyProjX + 0.08);
 
-      // Penutup atap kanopi spandek
       addBox(g4d.wallsDoorsWin, canopyProjX, 0.08, canopyLenZ, xCenterCanopy, canopyY + 0.06, zCenter, matDoorCanopyRoof);
-
-      // Rangka balok utama kantilever (kiri, kanan, dan lisplank luar) tanpa tiang bawah
       addBox(g4d.wallsDoorsWin, canopyProjX + 0.06, 0.20, 0.12, xCenterCanopy, canopyY, zCenter - canopyLenZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, canopyProjX + 0.06, 0.20, 0.12, xCenterCanopy, canopyY, zCenter + canopyLenZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.14, 0.22, canopyLenZ + 0.12, xOuterEdge, canopyY - 0.01, zCenter, matDarkFrame);
-
-      // Balok angkur belakang menempel pada dinding workshop
       addBox(g4d.wallsDoorsWin, 0.14, 0.22, canopyLenZ + 0.12, xSide + signX * 0.07, canopyY, zCenter, matDarkFrame);
 
-      // 5 Balok kantilever melintang & 5 Batang Sling Penggantung Atas (Tension Rod) tanpa penyangga bawah
       [-3.6, -1.8, 0.0, 1.8, 3.6].forEach(bz => {
         const zPos = zCenter + bz;
         addBox(g4d.wallsDoorsWin, canopyProjX - 0.06, 0.10, 0.08, xCenterCanopy, canopyY - 0.05, zPos, matDarkFrame);
-
-        // Pelat simpul (gusset plate) angkur atas dinding & ujung luar kanopi
         addBox(g4d.wallsDoorsWin, 0.12, 0.26, 0.16, xSide + signX * 0.10, anchorTopY, zPos, matJointPlate);
         addBox(g4d.wallsDoorsWin, 0.24, 0.18, 0.14, xSide + signX * (canopyProjX * 0.85), canopyY + 0.12, zPos, matJointPlate);
-
-        // Batang sling baja penggantung diagonal dari atas (Y = 6.95m) ke rangka luar kanopi (Y = 4.78m)
         addSuspensionRod(
           g4d.wallsDoorsWin,
           [xSide + signX * 0.12, anchorTopY, zPos],
@@ -1344,31 +1341,17 @@
 
       addBox(g4d.wallsDoorsWin, 13.15, 0.14, 0.45, BLDG_CX, 12.30, 5.08, matParapetWhite);
 
-      // Kanopi Pintu Depan Kantor (4,00 m × 4,00 m) — Sistem Gantung Tanpa Tiang
+      // Kanopi Pintu Depan Kantor (4,00 m × 4,00 m) — Tetap Menggunakan Tiang Penyangga
       const canopyW = 4.00;
       const canopyD = 4.00;
       const canopyX = BLDG_CX + 4.15;
       const canopyZ = 7.00;
       const canopyY = 3.15;
-      const officeAnchorY = 6.825;
-      const frontEdgeZ = canopyZ + canopyD / 2 - 0.35;
 
-      addBox(g4d.wallsDoorsWin, canopyW, 0.20, canopyD, canopyX, canopyY, canopyZ, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.18, canopyY, 0.18, canopyX - canopyW / 2 + 0.12, canopyY / 2, canopyZ + canopyD / 2 - 0.12, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, 0.18, canopyY, 0.18, canopyX + canopyW / 2 - 0.12, canopyY / 2, canopyZ + canopyD / 2 - 0.12, matDarkFrame);
+      addBox(g4d.wallsDoorsWin, canopyW, 0.22, canopyD, canopyX, canopyY, canopyZ, matDarkFrame);
       addBox(g4d.wallsDoorsWin, canopyW + 0.16, 0.06, canopyD + 0.16, canopyX, canopyY + 0.13, canopyZ, matRoofSheetWS);
-
-      // 3 Batang Sling Tarik Baja (Tension Rod) menggantung kanopi depan kantor ke dak lantai 2 tanpa tiang
-      [-1.65, 0.0, 1.65].forEach(dx => {
-        const rx = canopyX + dx;
-        addBox(g4d.wallsDoorsWin, 0.16, 0.24, 0.12, rx, officeAnchorY, 5.24, matJointPlate);
-        addBox(g4d.wallsDoorsWin, 0.16, 0.16, 0.22, rx, canopyY + 0.14, frontEdgeZ, matJointPlate);
-        addSuspensionRod(
-          g4d.wallsDoorsWin,
-          [rx, officeAnchorY, 5.24],
-          [rx, canopyY + 0.14, frontEdgeZ],
-          0.028,
-          matTensionRod
-        );
-      });
 
       const wallLeftX = BLDG_CX - 6.45;
       const wallRightX = BLDG_CX + 6.45;
@@ -1689,11 +1672,11 @@
     }
 
     const phases4D = [
-      { min: 0,  max: 15, label: 'Tahap 1/7: Pagar Panel (50×200m), Gerbang 10m & 26 Pancang WS', week: 'Minggu ke-1 s/d 2' },
+      { min: 0,  max: 15, label: `Tahap 1/7: Pagar Panel (50×200m), Gerbang 10m & ${totalPileCounter} Pancang Total`, week: 'Minggu ke-1 s/d 2' },
       { min: 15, max: 30, label: 'Tahap 2/7: Cakar Ayam 1,5×1,5m & Pedestal 50×50cm (T: 1,0m)', week: 'Minggu ke-3 s/d 4' },
       { min: 30, max: 48, label: 'Tahap 3/7: Struktur Beton Kantor (7,0m) & Lantai Workshop', week: 'Minggu ke-5 s/d 7' },
       { min: 48, max: 66, label: 'Tahap 4/7: Erection WF 250, Gable Depan/Belakang & Gording', week: 'Minggu ke-8 s/d 10' },
-      { min: 66, max: 82, label: 'Tahap 5/7: Jendela, Akrilik & Kanopi Pintu Gantung Tanpa Tiang', week: 'Minggu ke-11 s/d 12' },
+      { min: 66, max: 82, label: 'Tahap 5/7: Jendela, Akrilik, Kanopi Tiang Depan & Gantung WS', week: 'Minggu ke-11 s/d 12' },
       { min: 82, max: 93, label: 'Tahap 6/7: Atap Spandek (+12,0m)', week: 'Minggu ke-13' },
       { min: 93, max: 100, label: 'Tahap 7/7: Blok Plang Fasad & Serah Terima', week: 'Minggu ke-14' }
     ];
@@ -1835,7 +1818,7 @@
       side_l:            { modeLabel: 'Mode: 3D Kiri (Jarak 12m ke Pagar)',   ortho: false, zoom: 1.0,  pos: [-23.5, 11.0, 8.0],              target: [-19.0, 2.5, -30.0],           pondasiOnly: false, cutY: null },
       ws_rear:           { modeLabel: 'Mode: 3D Belakang (Jarak 15m ke Pagar)',ortho:false, zoom: 1.0,  pos: [14.0, 14.0, -78.5],             target: [BLDG_CX, 3.5, -70.0],         pondasiOnly: false, cutY: null },
       ws_int:            { modeLabel: 'Mode: 3D Interior WF 250',             ortho: false, zoom: 1.0,  pos: [BLDG_CX, 3.2, -10.0],           target: [BLDG_CX, 4.0, -45.0],         pondasiOnly: false, cutY: null },
-      found:             { modeLabel: 'Mode: 3D 26 Pancang Workshop',       ortho: false, zoom: 1.0,  pos: [BLDG_CX + 46.0, -7.5, 10.0],    target: [BLDG_CX, -10.5, -30.0],       pondasiOnly: false, cutY: null }
+      found:             { modeLabel: `Mode: 3D ${totalPileCounter} Pancang Total`,ortho:false,zoom: 1.0,  pos: [BLDG_CX + 46.0, -7.5, 10.0],    target: [BLDG_CX, -10.5, -30.0],       pondasiOnly: false, cutY: null }
     };
 
     let currentOrthoZoom = 1.0;
