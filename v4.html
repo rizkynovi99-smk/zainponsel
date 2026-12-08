@@ -684,24 +684,6 @@
       return new THREE.CanvasTexture(c);
     }
 
-    function createMosaicTexture() {
-      const c = document.createElement('canvas');
-      c.width = 512; c.height = 128;
-      const ctx = c.getContext('2d');
-      const cols = 32, rows = 8;
-      const w = c.width / cols, h = c.height / rows;
-      const palette = ['#334155', '#64748b', '#94a3b8', '#cbd5e1', '#f1f5f9', '#1e293b'];
-      for (let r = 0; r < rows; r++) {
-        for (let col = 0; col < cols; col++) {
-          ctx.fillStyle = palette[(r * 7 + col * 13) % palette.length];
-          ctx.fillRect(col * w + 1, r * h + 1, w - 2, h - 2);
-        }
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      return tex;
-    }
-
     function createHebelTexture(repeatX = 12, repeatY = 14) {
       const c = document.createElement('canvas');
       c.width = 256; c.height = 256;
@@ -775,7 +757,6 @@
     const matHebelBase = new THREE.MeshStandardMaterial({ map: createHebelTexture(40, 2), color: 0xe2e8f0, roughness: 0.8, clippingPlanes: activeClips });
     const matParapetWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.65, clippingPlanes: activeClips });
     const matWorkshopCladding = new THREE.MeshStandardMaterial({ map: createWorkshopWallCladdingTexture(), roughness: 0.52, metalness: 0.28, clippingPlanes: activeClips });
-    const matMosaic = new THREE.MeshStandardMaterial({ map: createMosaicTexture(), roughness: 0.5, clippingPlanes: activeClips });
     const matDarkFrame = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.35, clippingPlanes: activeClips });
     const matWF250 = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.38, metalness: 0.68, clippingPlanes: activeClips });
     const matPedestalWS = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.75, clippingPlanes: activeClips });
@@ -807,7 +788,7 @@
     const matWorkshopSlab = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.7, clippingPlanes: activeClips });
     const matSplitDoorPanel = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45, metalness: 0.25, clippingPlanes: activeClips });
 
-    const facadeMaterials = [matHebelOffice, matHebelBase, matParapetWhite, matWorkshopCladding, matMosaic, matSplitDoorPanel];
+    const facadeMaterials = [matHebelOffice, matHebelBase, matParapetWhite, matWorkshopCladding, matSplitDoorPanel];
 
     // =========================================================================
     // [TAG: SEC-05-GROUPS-AND-COORDINATES]
@@ -1207,15 +1188,15 @@
       addBox(g4d.wallsDoorsWin, 0.07, 0.05, panelWidth, xSide - signX * 0.02, yCenter - panelHeight / 2, backZ, matDarkFrame);
     }
 
-    // [TAG: HELPER-WS-DOOR-CANOPY-10X1.5M] — Kanopi 10,00 m (Z) × 1,50 m (X) di atas pintu masuk workshop
+    // [TAG: HELPER-WS-DOOR-CANOPY-10X1.5M] — Kanopi 10,00 m (Z) × 1,50 m (X) menjorok keluar dinding workshop
     function addWorkshopDoorCanopy(xSide, zCenter) {
-      const signX = xSide < BLDG_CX ? -1 : 1; // arah menjorok keluar dinding workshop
+      const signX = xSide < BLDG_CX ? -1 : 1; // menjorok ke luar dinding workshop (-X di kiri, +X di kanan)
       const canopyLenZ = 10.00;
       const canopyProjX = 1.50;
       const canopyY = 4.68;
 
-      const xCenterCanopy = xSide + signX * (canopyProjX / 2 + 0.06);
-      const xOuterEdge = xSide + signX * (canopyProjX + 0.06);
+      const xCenterCanopy = xSide + signX * (canopyProjX / 2 + 0.08);
+      const xOuterEdge = xSide + signX * (canopyProjX + 0.08);
 
       // Penutup atap kanopi 10m x 1.5m
       addBox(g4d.wallsDoorsWin, canopyProjX, 0.06, canopyLenZ, xCenterCanopy, canopyY + 0.05, zCenter, matDoorCanopyRoof);
@@ -1225,13 +1206,13 @@
       addBox(g4d.wallsDoorsWin, canopyProjX + 0.04, 0.14, 0.08, xCenterCanopy, canopyY, zCenter + canopyLenZ / 2, matDarkFrame);
       addBox(g4d.wallsDoorsWin, 0.08, 0.16, canopyLenZ + 0.08, xOuterEdge, canopyY - 0.01, zCenter, matDarkFrame);
 
-      // Bracket penyangga siku/horizontal di bawah kanopi
+      // Bracket penyangga horizontal & miring di bawah kanopi
       [-4.2, 0.0, 4.2].forEach(bz => {
         const zPos = zCenter + bz;
         addBox(g4d.wallsDoorsWin, canopyProjX - 0.06, 0.07, 0.07, xCenterCanopy, canopyY - 0.05, zPos, matDarkFrame);
         const strut = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.65, 0.06), matDarkFrame);
         strut.position.set(xSide + signX * (canopyProjX * 0.55), canopyY - 0.34, zPos);
-        strut.rotation.z = signX * (-Math.PI / 4);
+        strut.rotation.z = signX * (Math.PI / 4);
         g4d.wallsDoorsWin.add(strut);
       });
     }
@@ -1289,17 +1270,10 @@
       addBox(g4d.wallsDoorsWin, 0.28, 3.35, 0.28, BLDG_CX - 6.75, 1.675, 6.35, matDarkFrame);
 
       addBox(g4d.wallsDoorsWin, 7.6, 5.25, 0.32, BLDG_CX - 2.75, 9.625, 5.05, matHebelOffice);
-      addBox(g4d.wallsDoorsWin, 4.6, 0.42, 0.06, BLDG_CX - 2.4, 8.05, 5.22, matMosaic);
 
       addBox(g4d.wallsDoorsWin, 5.5, 12.25, 0.32, BLDG_CX + 3.75, 6.125, 5.05, matHebelOffice);
       addBox(g4d.wallsDoorsWin, 5.6, 2.55, 0.14, BLDG_CX + 3.75, 10.95, 5.23, matWorkshopCladding);
       addBox(g4d.wallsDoorsWin, 5.68, 0.08, 0.18, BLDG_CX + 3.75, 12.24, 5.24, matParapetWhite);
-
-      addBox(g4d.wallsDoorsWin, 3.6, 0.85, 0.08, BLDG_CX + 3.85, 8.725, 5.23, matWindowGlass, false);
-      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, BLDG_CX + 3.85, 9.15, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 3.68, 0.08, 0.14, BLDG_CX + 3.85, 8.30, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.08, 0.85, 0.14, BLDG_CX + 2.03, 8.725, 5.25, matDarkFrame);
-      addBox(g4d.wallsDoorsWin, 0.08, 0.85, 0.14, BLDG_CX + 5.67, 8.725, 5.25, matDarkFrame);
 
       addBox(g4d.wallsDoorsWin, 5.65, 0.35, 0.75, BLDG_CX + 3.75, 6.825, 5.38, matDarkFrame);
 
