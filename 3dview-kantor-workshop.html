@@ -142,7 +142,7 @@
       font-size: 10.5px; font-weight: 600; color: var(--muted);
     }
     .phase-pills {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 5px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 5px;
     }
     .phase-pill {
       font-size: 10px; font-weight: 600; text-align: center; padding: 3px 4px;
@@ -228,7 +228,7 @@
       <div>
         <div class="section-title">Visibilitas Komponen</div>
         <label class="toggle-item">
-          <span>Blok Plang Fasad </span>
+          <span>Blok Plang Fasad & Signage</span>
           <input type="checkbox" id="chk-signage" checked onchange="toggleLayer('signage', this.checked)" />
         </label>
         <label class="toggle-item">
@@ -307,17 +307,18 @@
       </div>
       <div class="timeline-status-wrap">
         <div>
-          <span class="phase-readout" id="phase-title">Tahap 7/7: Blok Plang Fasad & Serah Terima (100%)</span>
-          <span class="phase-sub" id="phase-week">• Minggu ke-14</span>
+          <span class="phase-readout" id="phase-title">Tahap 5/5: Lantai, Interior Kantor & Finishing (100%)</span>
+          <span class="phase-sub" id="phase-week">• Hari ke-134 s/d 150 • Minggu ke-20 s/d 21 • Hari ke-150/150</span>
         </div>
         <button class="btn-hide-4d" onclick="toggle4DPanel()" title="Sembunyikan Panel 4D">Sembunyikan ✕</button>
       </div>
     </div>
     <input type="range" class="timeline-slider" id="slider-4d" min="0" max="100" value="100" oninput="setProgress4D(this.value)" />
     <div class="phase-pills" id="phase-pills">
-      <div class="phase-pill" id="pill-phase-1" onclick="jumpToPhase(0)">1. Pondasi</div><div class="phase-pill" id="pill-phase-2" onclick="jumpToPhase(1)">2. Rangka Baja</div><div class="phase-pill" id="pill-phase-3" onclick="jumpToPhase(2)">3. Atap</div><div class="phase-pill" id="pill-phase-4" onclick="jumpToPhase(3)">4. Dinding</div><div class="phase-pill" id="pill-phase-5" onclick="jumpToPhase(4)">5. Lantai</div><div class="phase-pill" id="pill-phase-6" onclick="jumpToPhase(5)">6. Kantor</div>
-</div>
-</div>
+      <div class="phase-pill" id="pill-phase-1" onclick="jumpToPhase(0)">1. Pondasi</div><div class="phase-pill" id="pill-phase-2" onclick="jumpToPhase(1)">2. Rangka WS & Kantor</div><div class="phase-pill" id="pill-phase-3" onclick="jumpToPhase(2)">3. Rangka Atap</div><div class="phase-pill" id="pill-phase-4" onclick="jumpToPhase(3)">4. Dinding</div><div class="phase-pill" id="pill-phase-5" onclick="jumpToPhase(4)">5. Lantai</div>
+    </div>
+  </div>
+
 <!-- [TAG: UI-VIEW-BUTTONS] -->
   <div class="bottom-stack" id="bottom-stack">
     <div class="view-bar">
@@ -2120,11 +2121,80 @@ addBox(g4d.wallsDoorsWin, 0.22, 1.00, len, xSide, 0.50, zc, matHebelBase);
       addBox(groups.roof, 0.45, 0.14, TOTAL_Z_LEN + 0.2, BLDG_CX, yPeak + 0.26, TOTAL_Z_CENTER, matDarkFrame);
     }
 
-    buildSite();
+    // =========================================================================
+    // [TAG: SEC-10B-KANOPI-PARKIR-MOTOR] — Kanopi parkir motor karyawan (depan kanan kantor)
+    // =========================================================================
+    function buildMotorcycleCanopy() {
+      // Kanopi pintu utama + parkir motor karyawan: 8,00 m (lebar, Grid 2 s/d Grid 5) x 6,00 m (menjorok ke depan)
+      // Seluruhnya berada di dalam lebar badan kantor (X = -1,50 s/d +6,50 dari sumbu bangunan)
+      const g = g4d.wallsDoorsWin;
+      const x1 = BLDG_CX - 1.50, x2 = BLDG_CX + 6.50;
+      const W = x2 - x1, cx = (x1 + x2) / 2;
+      const zWall = 5.10, zFront = 11.00, D = zFront - zWall, cz = (zWall + zFront) / 2;
+      const yBack = 3.30, yFront = 2.80;
+      const slope = Math.atan2(yBack - yFront, D);
+      const roofLen = Math.hypot(D, yBack - yFront);
+      const yMid = (yBack + yFront) / 2;
+
+      // Pelat beton area parkir (kanan teras)
+      addBox(g, 3.95, 0.05, 5.80, BLDG_CX + 4.525, 0.025, 8.10, matStructure, false, true);
+      const bayMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, clippingPlanes: activeClips });
+      for (let i = 0; i <= 4; i++) {
+        addBox(g, 0.06, 0.01, 5.40, BLDG_CX + 2.60 + i * 0.95, 0.056, 8.10, bayMat, false, false);
+      }
+
+      // Tiang depan + balok depan + balok pengikat dinding
+      [x1 + 0.10, BLDG_CX + 2.50, x2 - 0.10].forEach(px => {
+        addBox(g, 0.16, yFront - 0.08, 0.16, px, (yFront - 0.08) / 2, zFront - 0.10, matDarkFrame);
+      });
+      addBox(g, W, 0.16, 0.12, cx, yFront - 0.06, zFront - 0.10, matDarkFrame);
+      addBox(g, W, 0.16, 0.12, cx, yBack - 0.06, zWall + 0.06, matDarkFrame);
+
+      // Rafter + atap spandek miring ke depan
+      const nRaf = 9;
+      for (let i = 0; i < nRaf; i++) {
+        const rx = x1 + 0.10 + i * ((W - 0.20) / (nRaf - 1));
+        const raf = addBox(g, 0.06, 0.10, roofLen, rx, yMid - 0.10, cz, matDarkFrame);
+        raf.rotation.x = slope;
+      }
+      const roof = addBox(g, W, 0.07, roofLen, cx, yMid, cz, matDoorCanopyRoof);
+      roof.rotation.x = slope;
+
+      // Motor karyawan: 2 baris x 4 unit
+      const bikeColors = [0xdc2626, 0x1d4ed8, 0x111827, 0x16a34a, 0xf59e0b, 0x7c3aed, 0x0f766e, 0xe5e7eb];
+      const tyreMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9, clippingPlanes: activeClips });
+      const metalMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4, metalness: 0.7, clippingPlanes: activeClips });
+      bikeColors.forEach((col, i) => {
+        const row = Math.floor(i / 4), colIdx = i % 4;
+        const bike = new THREE.Group();
+        bike.position.set(BLDG_CX + 3.075 + colIdx * 0.95, 0.05, row === 0 ? 6.90 : 9.20);
+        bike.rotation.y = row === 0 ? 0 : Math.PI;
+        const bodyMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.45, metalness: 0.3, clippingPlanes: activeClips });
+        [-0.62, 0.62].forEach(wz => {
+          const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.10, 18), tyreMat);
+          wheel.rotation.z = Math.PI / 2;
+          wheel.position.set(0, 0.27, wz);
+          wheel.castShadow = true;
+          bike.add(wheel);
+        });
+        addBox(bike, 0.22, 0.28, 0.80, 0, 0.50, 0.02, bodyMat);
+        addBox(bike, 0.22, 0.10, 0.55, 0, 0.74, -0.12, matDarkFrame);
+        addBox(bike, 0.20, 0.34, 0.30, 0, 0.50, -0.45, bodyMat);
+        addBox(bike, 0.06, 0.55, 0.06, 0, 0.58, 0.58, metalMat);
+        addBox(bike, 0.62, 0.04, 0.04, 0, 0.95, 0.52, metalMat);
+        addBox(bike, 0.14, 0.12, 0.10, 0, 0.92, 0.62, matGlass, false);
+        g.add(bike);
+      });
+
+      addRoomLabel(g, 'KANOPI PINTU 8 × 6 m', 'Parkir Motor Karyawan (8 unit)', BLDG_CX + 4.525, 0.08, 10.55, 3.60, 0.80);
+    }
+
+        buildSite();
     buildFoundation();
     buildStructure();
     buildInterior();
     buildFacade();
+    buildMotorcycleCanopy();
     buildCompanySignage();
     buildTriangularRoof();
 
@@ -2147,30 +2217,36 @@ addBox(g4d.wallsDoorsWin, 0.22, 1.00, len, xSide, 0.50, zc, matHebelBase);
     g4d.wallsDoorsWin.children.filter(o => o.position.z > -5.2).forEach(o => officeWalls.add(o));
     groups.facade.add(officeWalls);
 
+    // Rangka atap (rafter, gording, rangka kuda-kuda kantor, nok) dipisah dari kolom WF 250
+    g4d.roofFrame = new THREE.Group();
+    g4d.wfPortal.children.filter(o => o.position.y >= 7.0).forEach(o => g4d.roofFrame.add(o));
+    groups.truss.add(g4d.roofFrame);
+
     function syncGroupVisibility() {
       const p = progress4D;
       const on = name => layerState[name] && !foundationOnlyMode;
       Object.keys(groups).forEach(k => groups[k].visible = on(k));
       groups.foundation.visible = layerState.foundation;
-      g4d.piles.visible = layerState.foundation && p >= 3;
-      g4d.footingsPedestals.visible = layerState.foundation && p >= 10;
-      g4d.wfPortal.visible = on('truss') && p >= 21;
-      groups.roof.visible = on('roof') && p >= 38;
-      g4d.wallsDoorsWin.visible = on('facade') && p >= 53;
-      g4d.wsSlab.visible = on('interior') && p >= 69;
-      g4d.officeConcrete.visible = on('structure') && p >= 81;
-      officeWalls.visible = on('facade') && p >= 87;
-      g4d.roofAndInterior.visible = on('interior') && p >= 92;
-      groups.signage.visible = on('signage') && p >= 96;
+      g4d.piles.visible = layerState.foundation && p >= 4;
+      g4d.footingsPedestals.visible = layerState.foundation && p >= 14;
+      g4d.wfPortal.visible = on('truss') && p >= 31;
+      g4d.officeConcrete.visible = on('structure') && p >= 42;
+      g4d.roofFrame.visible = on('truss') && p >= 58;
+      groups.roof.visible = on('roof') && p >= 66;
+      g4d.wallsDoorsWin.visible = on('facade') && p >= 74;
+      officeWalls.visible = on('facade') && p >= 81;
+      g4d.wsSlab.visible = on('interior') && p >= 89;
+      g4d.roofAndInterior.visible = on('interior') && p >= 93;
+      groups.signage.visible = on('signage') && p >= 97;
     }
 
+    // Total 21 minggu = 150 hari kerja (1% = 1,5 hari)
     const phases4D = [
-      { min: 0,  max: 20,  label: 'Tahap 1/6: Pancang & Pondasi', week: 'Minggu ke-1 s/d 4' },
-      { min: 20, max: 37,  label: 'Tahap 2/6: Rangka Baja WF 250', week: 'Minggu ke-5 s/d 7' },
-      { min: 37, max: 52,  label: 'Tahap 3/6: Atap Spandek', week: 'Minggu ke-8' },
-      { min: 52, max: 68,  label: 'Tahap 4/6: Dinding Workshop', week: 'Minggu ke-9 s/d 10' },
-      { min: 68, max: 80,  label: 'Tahap 5/6: Lantai Workshop', week: 'Minggu ke-11' },
-      { min: 80, max: 100, label: 'Tahap 6/6: Kantor & Finishing', week: 'Minggu ke-12 s/d 14' }
+      { min: 0,  max: 30,  label: 'Tahap 1/5: Pancang & Pondasi', week: 'Hari ke-1 s/d 45 • Minggu ke-1 s/d 7' },
+      { min: 30, max: 57,  label: 'Tahap 2/5: Rangka Workshop (WF 250) & Struktur Kantor', week: 'Hari ke-46 s/d 85 • Minggu ke-7 s/d 13' },
+      { min: 57, max: 73,  label: 'Tahap 3/5: Rangka Atap Workshop & Kantor + Spandek', week: 'Hari ke-86 s/d 110 • Minggu ke-13 s/d 16' },
+      { min: 73, max: 89,  label: 'Tahap 4/5: Dinding Workshop & Kantor', week: 'Hari ke-111 s/d 133 • Minggu ke-16 s/d 19' },
+      { min: 89, max: 100, label: 'Tahap 5/5: Lantai, Interior Kantor & Finishing', week: 'Hari ke-134 s/d 150 • Minggu ke-20 s/d 21' }
     ];
 
     let progress4D = 100;
@@ -2187,7 +2263,7 @@ addBox(g4d.wallsDoorsWin, 0.22, 1.00, len, xSide, 0.50, zc, matHebelBase);
       const currentPhase = phases4D[activeIdx] || phases4D[phases4D.length - 1];
 
       document.getElementById('phase-title').textContent = `${currentPhase.label} (${Math.round(progress4D)}%)`;
-      document.getElementById('phase-week').textContent = `• ${currentPhase.week}`;
+      document.getElementById('phase-week').textContent = `• ${currentPhase.week} • Hari ke-${Math.round(progress4D * 1.5)}/150`;
 
       const pills = document.querySelectorAll('.phase-pill');
       pills.forEach((pill, i) => {
@@ -2216,13 +2292,13 @@ addBox(g4d.wallsDoorsWin, 0.22, 1.00, len, xSide, 0.50, zc, matHebelBase);
         progress4D >= ph.min && (progress4D < ph.max || idx === phases4D.length - 1)
       );
       const nextIdx = Math.max(0, Math.min(phases4D.length - 1, activeIdx + delta));
-      apply4DProgress(phases4D[nextIdx].max - (nextIdx < 5 ? 1 : 0));
+      apply4DProgress(phases4D[nextIdx].max - (nextIdx < 4 ? 1 : 0));
     }
 
     function jumpToPhase(idx) {
       playing4D = false;
       document.getElementById('btn-play').textContent = '▶ Putar 4D';
-      apply4DProgress(phases4D[idx].max - (idx < 5 ? 1 : 0));
+      apply4DProgress(phases4D[idx].max - (idx < 4 ? 1 : 0));
     }
 
     // =========================================================================
